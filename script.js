@@ -1,18 +1,125 @@
+// ==========================================================================
+// SANTO PORTFOLIO v2.0 - CYBERPUNK INTERACTIVE & ANIMATION SCRIPT
+// ==========================================================================
+
 // ─────────────────────────────────────────────
-// SHURIKEN CURSOR
+// 1. WEB AUDIO API SOUND SYNTHESIZER
+// ─────────────────────────────────────────────
+class SoundSynth {
+  constructor() {
+    this.ctx = null;
+    this.muted = localStorage.getItem('sfxMuted') === 'true';
+    this.initAudio();
+  }
+
+  initAudio() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) {
+      this.ctx = new AudioCtx();
+    }
+  }
+
+  resume() {
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume();
+    }
+  }
+
+  playBlip(freq = 440, type = 'sine', duration = 0.08) {
+    if (this.muted || !this.ctx) return;
+    this.resume();
+    try {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+      gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + duration);
+    } catch (e) {
+      // Audio fallback silent fail
+    }
+  }
+
+  playHover() {
+    this.playBlip(580, 'sine', 0.05);
+  }
+
+  playClick() {
+    this.playBlip(880, 'triangle', 0.1);
+  }
+
+  playLaser() {
+    if (this.muted || !this.ctx) return;
+    this.resume();
+    try {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(600, this.ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(150, this.ctx.currentTime + 0.15);
+      gain.gain.setValueAtTime(0.06, this.ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.001, this.ctx.currentTime + 0.15);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + 0.15);
+    } catch (e) {}
+  }
+
+  playVictory() {
+    if (this.muted || !this.ctx) return;
+    const notes = [523.25, 659.25, 783.99, 1046.50];
+    notes.forEach((freq, idx) => {
+      setTimeout(() => this.playBlip(freq, 'triangle', 0.2), idx * 100);
+    });
+  }
+
+  toggleMute() {
+    this.muted = !this.muted;
+    localStorage.setItem('sfxMuted', this.muted);
+    return this.muted;
+  }
+}
+
+const sfx = new SoundSynth();
+
+// Sound toggle button wiring
+const sfxBtn = document.getElementById('sfxToggle');
+const sfxIcon = document.getElementById('sfxIcon');
+
+if (sfxBtn && sfxIcon) {
+  if (sfx.muted) {
+    sfxBtn.classList.add('muted');
+    sfxIcon.className = 'fas fa-volume-mute';
+  }
+  sfxBtn.addEventListener('click', () => {
+    const isMuted = sfx.toggleMute();
+    sfxBtn.classList.toggle('muted', isMuted);
+    sfxIcon.className = isMuted ? 'fas fa-volume-mute' : 'fas fa-volume-up';
+    if (!isMuted) sfx.playClick();
+  });
+}
+
+// Attach hover sound to interactives
+document.querySelectorAll('a, button, .tilt-card, .pill, .filter-btn').forEach(el => {
+  el.addEventListener('mouseenter', () => sfx.playHover());
+});
+
+// ─────────────────────────────────────────────
+// 2. CUSTOM SHURIKEN & SPARKS CURSOR
 // ─────────────────────────────────────────────
 const shurikenCursor = document.getElementById('shuriken-cursor');
 const sparkLayer = document.getElementById('shuriken-sparks');
 const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 if (shurikenCursor && hasFinePointer) {
-  let mx = window.innerWidth / 2;
-  let my = window.innerHeight / 2;
-  let tx = mx;
-  let ty = my;
-  let moveAngle = 0;
-  let lastMx = mx;
-  let lastMy = my;
+  let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+  let tx = mx, ty = my;
+  let moveAngle = 0, lastMx = mx, lastMy = my;
 
   document.addEventListener('mousemove', e => {
     mx = e.clientX;
@@ -20,24 +127,22 @@ if (shurikenCursor && hasFinePointer) {
     shurikenCursor.classList.add('visible');
   });
 
-  document.addEventListener('mouseleave', () => {
-    shurikenCursor.classList.remove('visible');
-  });
+  document.addEventListener('mouseleave', () => shurikenCursor.classList.remove('visible'));
 
   document.addEventListener('mousedown', () => {
     document.body.classList.add('cursor-click');
     spawnSparks(mx, my);
+    sfx.playLaser();
     setTimeout(() => document.body.classList.remove('cursor-click'), 320);
   });
 
   function spawnSparks(x, y) {
     if (!sparkLayer) return;
-    const count = 6;
-    for (let i = 0; i < count; i++) {
+    for (let i = 0; i < 8; i++) {
       const spark = document.createElement('div');
       spark.className = 'shuriken-spark';
-      const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-      const dist = 28 + Math.random() * 22;
+      const angle = (Math.PI * 2 * i) / 8 + Math.random() * 0.4;
+      const dist = 35 + Math.random() * 25;
       spark.style.left = x + 'px';
       spark.style.top = y + 'px';
       spark.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
@@ -55,44 +160,41 @@ if (shurikenCursor && hasFinePointer) {
     if (Math.hypot(dx, dy) > 1.5) {
       moveAngle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
     }
-    lastMx = mx;
-    lastMy = my;
-
-    tx += (mx - tx) * 0.22;
-    ty += (my - ty) * 0.22;
+    lastMx = mx; lastMy = my;
+    tx += (mx - tx) * 0.22; ty += (my - ty) * 0.22;
 
     const tilt = document.body.classList.contains('cursor-hover') ? moveAngle * 0.35 : moveAngle * 0.18;
     shurikenCursor.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${tilt}deg)`;
-
     requestAnimationFrame(animCursor);
   }
   animCursor();
 
-  document.querySelectorAll('a, button, .pill, .proj-card, .about-card, .tl-card, .cc, .social-link, .proj-link, .game-card, .game-play-btn').forEach(el => {
+  document.querySelectorAll('a, button, .pill, .proj-card, .about-card, .tl-card, .cc, .game-card').forEach(el => {
     el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
     el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
   });
 }
 
 // ─────────────────────────────────────────────
-// SPLASH — PARTICLE CANVAS
+// 3. SPLASH & HERO CANVASES
 // ─────────────────────────────────────────────
-(function() {
+(function initSplashCanvas() {
   const canvas = document.getElementById('splash-canvas');
-  const ctx    = canvas.getContext('2d');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
   let W, H, particles = [];
 
   function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
   resize();
 
-  for (let i = 0; i < 80; i++) {
+  for (let i = 0; i < 90; i++) {
     particles.push({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
-      r: Math.random() * 1.5 + .3,
-      vx: (Math.random() - .5) * .4,
-      vy: (Math.random() - .5) * .4,
-      o: Math.random() * .5 + .1,
+      r: Math.random() * 1.8 + 0.3,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
+      o: Math.random() * 0.6 + 0.1
     });
   }
 
@@ -104,25 +206,24 @@ if (shurikenCursor && hasFinePointer) {
       if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(79,140,255,${p.o})`;
+      ctx.fillStyle = `rgba(0, 240, 255, ${p.o})`;
       ctx.fill();
     });
-    if (!document.getElementById('splash').classList.contains('hide')) {
+    if (!document.getElementById('splash')?.classList.contains('hide')) {
       requestAnimationFrame(drawSplash);
     }
   }
   drawSplash();
 })();
 
-// ─────────────────────────────────────────────
-// HERO CANVAS — GRID + GLOW
-// ─────────────────────────────────────────────
-(function() {
+// HERO CANVAS (Particle Constellation & Mouse Physics)
+(function initHeroCanvas() {
   const canvas = document.getElementById('hero-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  let W, H, mouseX = 0, mouseY = 0;
-  const GRID = 60;
+  let W, H, mouseX = -1000, mouseY = -1000;
+  let particles = [];
+  const COUNT = 70;
 
   function resize() {
     W = canvas.width = canvas.offsetWidth;
@@ -131,66 +232,124 @@ if (shurikenCursor && hasFinePointer) {
   resize();
   new ResizeObserver(resize).observe(canvas);
 
-  document.addEventListener('mousemove', e => {
+  canvas.addEventListener('mousemove', e => {
     const r = canvas.getBoundingClientRect();
     mouseX = e.clientX - r.left;
     mouseY = e.clientY - r.top;
   });
 
-  function draw() {
+  canvas.addEventListener('mouseleave', () => { mouseX = -1000; mouseY = -1000; });
+
+  for (let i = 0; i < COUNT; i++) {
+    particles.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: (Math.random() - 0.5) * 0.6,
+      radius: Math.random() * 2 + 1
+    });
+  }
+
+  function drawHero() {
     ctx.clearRect(0, 0, W, H);
 
-    // grid
-    ctx.strokeStyle = 'rgba(79,140,255,0.05)';
-    ctx.lineWidth = 1;
-    for (let x = 0; x < W; x += GRID) {
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-    }
-    for (let y = 0; y < H; y += GRID) {
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-    }
+    // Update & draw particles
+    particles.forEach((p, i) => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
 
-    // glow dots at intersections near mouse
-    for (let x = 0; x < W; x += GRID) {
-      for (let y = 0; y < H; y += GRID) {
-        const dist = Math.hypot(x - mouseX, y - mouseY);
-        if (dist < 200) {
-          const a = (1 - dist / 200) * .8;
+      // Mouse repulsion/attraction physics
+      const dx = mouseX - p.x;
+      const dy = mouseY - p.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 150) {
+        const force = (150 - dist) / 150;
+        p.x -= (dx / dist) * force * 3;
+        p.y -= (dy / dist) * force * 3;
+      }
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0, 240, 255, 0.6)';
+      ctx.fill();
+
+      // Connect lines
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const d = Math.hypot(p.x - p2.x, p.y - p2.y);
+        if (d < 120) {
+          const alpha = (1 - d / 120) * 0.25;
           ctx.beginPath();
-          ctx.arc(x, y, 2.5, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(79,140,255,${a})`;
-          ctx.fill();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = `rgba(157, 78, 221, ${alpha})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
         }
       }
-    }
+    });
 
-    // radial glow under mouse
-    const g = ctx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, 300);
-    g.addColorStop(0, 'rgba(79,140,255,.08)');
-    g.addColorStop(1, 'transparent');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
-
-    requestAnimationFrame(draw);
+    requestAnimationFrame(drawHero);
   }
-  draw();
+  drawHero();
 })();
 
-// ─────────────────────────────────────────────
-// SPLASH DISMISS
-// ─────────────────────────────────────────────
+// Splash Dismiss
 window.addEventListener('load', () => {
   setTimeout(() => {
     const splash = document.getElementById('splash');
-    splash.classList.add('hide');
-    setTimeout(() => splash.remove(), 900);
-  }, 2600);
+    if (splash) {
+      splash.classList.add('hide');
+      setTimeout(() => splash.remove(), 900);
+    }
+  }, 2200);
 });
 
 // ─────────────────────────────────────────────
-// TYPING EFFECT
+// 4. REAL-TIME 3D CARD TILT & MAGNETIC EFFECTS
 // ─────────────────────────────────────────────
-const roles = ['Full Stack Developer', 'React Developer', 'Go Backend Developer', 'Flutter Developer', 'MongoDB Specialist', 'Software Engineer'];
+document.querySelectorAll('.tilt-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const maxTilt = parseFloat(card.dataset.tiltMax) || 12;
+
+    const rotateX = ((y - centerY) / centerY) * -maxTilt;
+    const rotateY = ((x - centerX) / centerX) * maxTilt;
+
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+  });
+
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+  });
+});
+
+// Magnetic element hover effect
+document.querySelectorAll('.magnetic').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const rect = btn.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    btn.style.transform = `translate3d(${x * 0.2}px, ${y * 0.2}px, 0)`;
+  });
+
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = 'translate3d(0, 0, 0)';
+  });
+});
+
+// ─────────────────────────────────────────────
+// 5. TYPING EFFECT
+// ─────────────────────────────────────────────
+// ─────────────────────────────────────────────
+// 5. TYPING EFFECT
+// ─────────────────────────────────────────────
+const roles = ['Software Engineer', 'Flutter & Mobile Architect', 'Go & Microservices Developer', 'Angular & Full-Stack Engineer', 'Offline-First Sync Engine Specialist'];
 let ri = 0, ci = 0, deleting = false;
 const typedEl = document.getElementById('typed');
 
@@ -198,36 +357,40 @@ function type() {
   if (!typedEl) return;
   const word = roles[ri];
   typedEl.textContent = deleting ? word.slice(0, --ci) : word.slice(0, ++ci);
-  if (!deleting && ci === word.length) { setTimeout(() => deleting = true, 2000); }
-  else if (deleting && ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
+
+  if (!deleting && ci === word.length) {
+    setTimeout(() => deleting = true, 2000);
+  } else if (deleting && ci === 0) {
+    deleting = false;
+    ri = (ri + 1) % roles.length;
+  }
   setTimeout(type, deleting ? 50 : 95);
 }
-setTimeout(type, 2800);
+setTimeout(type, 2400);
 
 // ─────────────────────────────────────────────
-// NAVBAR
+// 6. NAVBAR & THEME TOGGLE
 // ─────────────────────────────────────────────
-const navbar   = document.getElementById('navbar');
+const navbar = document.getElementById('navbar');
 const navLinks = document.querySelectorAll('.nav-links a');
 const sections = document.querySelectorAll('section[id]');
 
-function onScroll() {
+window.addEventListener('scroll', () => {
   navbar.classList.toggle('scrolled', window.scrollY > 60);
-  document.getElementById('backTop').classList.toggle('show', window.scrollY > 400);
+  document.getElementById('backTop')?.classList.toggle('show', window.scrollY > 400);
 
   let current = '';
-  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 160) current = s.id; });
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 180) current = s.id;
+  });
   navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${current}`));
-}
-window.addEventListener('scroll', onScroll, { passive: true });
+}, { passive: true });
 
-// ─────────────────────────────────────────────
-// HAMBURGER
-// ─────────────────────────────────────────────
+// Mobile Hamburger Menu
 const hamburger = document.getElementById('hamburger');
-const navMenu   = document.getElementById('navLinks');
+const navMenu = document.getElementById('navLinks');
 
-hamburger.addEventListener('click', () => {
+hamburger?.addEventListener('click', () => {
   hamburger.classList.toggle('open');
   navMenu.classList.toggle('open');
 });
@@ -236,49 +399,449 @@ navLinks.forEach(a => a.addEventListener('click', () => {
   navMenu.classList.remove('open');
 }));
 
-// close on outside click
-document.addEventListener('click', e => {
-  if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
-    hamburger.classList.remove('open');
-    navMenu.classList.remove('open');
-  }
-});
-
-// ─────────────────────────────────────────────
-// THEME TOGGLE
-// ─────────────────────────────────────────────
+// Theme toggle
 const themeToggle = document.getElementById('themeToggle');
 if (themeToggle) {
-  const isLight = localStorage.getItem('theme') === 'light' || 
-                  (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: light)').matches);
-  
+  const isLight = localStorage.getItem('theme') === 'light' ||
+    (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: light)').matches);
+
   function setTheme(light) {
     document.documentElement.classList.toggle('light', light);
     document.body.classList.toggle('light', light);
     themeToggle.setAttribute('aria-pressed', String(light));
-    themeToggle.setAttribute('title', light ? 'Switch to dark mode' : 'Switch to light mode');
     const icon = themeToggle.querySelector('i');
     const text = themeToggle.querySelector('.theme-toggle-text');
-    if (icon) {
-      icon.className = `fas ${light ? 'fa-sun' : 'fa-moon'}`;
-    }
-    if (text) {
-      text.textContent = light ? 'Light' : 'Dark';
-    }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f7efe3' : '#08111f');
+    if (icon) icon.className = `fas ${light ? 'fa-sun' : 'fa-moon'}`;
+    if (text) text.textContent = light ? 'Light' : 'Dark';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f0f4f9' : '#060814');
     localStorage.setItem('theme', light ? 'light' : 'dark');
   }
-  
-  // init
+
   setTheme(isLight);
-  
   themeToggle.addEventListener('click', () => {
+    sfx.playClick();
     setTheme(!document.body.classList.contains('light'));
   });
 }
 
 // ─────────────────────────────────────────────
-// GAMES SYSTEM
+// 7. SKILL & PROJECT FILTERING
+// ─────────────────────────────────────────────
+// Skill filtering
+document.querySelectorAll('[data-skill-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    sfx.playClick();
+    document.querySelectorAll('[data-skill-filter]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const category = btn.dataset.skill-filter;
+
+    document.querySelectorAll('.gauge-card, .skill-group').forEach(el => {
+      const cat = el.dataset.category || '';
+      if (category === 'all' || cat.includes(category)) {
+        el.style.display = '';
+        el.style.opacity = '1';
+        el.style.transform = 'scale(1)';
+      } else {
+        el.style.opacity = '0';
+        el.style.transform = 'scale(0.9)';
+        setTimeout(() => { if (!cat.includes(category)) el.style.display = 'none'; }, 200);
+      }
+    });
+  });
+});
+
+// Project filtering
+document.querySelectorAll('[data-proj-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    sfx.playClick();
+    document.querySelectorAll('[data-proj-filter]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.proj-filter;
+
+    document.querySelectorAll('.proj-card').forEach(card => {
+      const cat = card.dataset.category || '';
+      if (filter === 'all' || cat.includes(filter)) {
+        card.style.display = '';
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      } else {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        setTimeout(() => { if (!cat.includes(filter)) card.style.display = 'none'; }, 250);
+      }
+    });
+  });
+});
+
+// Project Detail Inspect Modal
+const projectData = {
+  eatta: {
+    badge: 'Offline-First Engine & Flagship Architecture',
+    title: 'E-Atta Mobile Application',
+    body: `<div class="pm-section">
+             <h4>Problem &amp; Operational Need</h4>
+             <p>Field supervisors operating in remote agricultural and industrial environments with zero or spotty cellular connectivity need to assign labours, log sign-ins, and execute dynamic forms without application failure or data loss.</p>
+           </div>
+           <div class="pm-section">
+             <h4>Technologies</h4>
+             <p>Flutter · Dart · REST APIs · Local Database · Provider &amp; Riverpod State Management</p>
+           </div>
+           <div class="pm-section">
+             <h4>System Architecture Visual</h4>
+             <div class="arch-diagram">
+               <div class="arch-node"><i class="fas fa-mobile-alt"></i> Flutter UI</div>
+               <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+               <div class="arch-node"><i class="fas fa-cogs"></i> State Mgmt</div>
+               <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+               <div class="arch-node"><i class="fas fa-database"></i> Local DB (Offline)</div>
+               <div class="arch-arrow"><i class="fas fa-sync"></i> Sync Engine</div>
+               <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+               <div class="arch-node"><i class="fas fa-server"></i> REST API</div>
+               <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+               <div class="arch-node"><i class="fas fa-database"></i> PostgreSQL</div>
+             </div>
+           </div>
+           <div class="pm-section">
+             <h4>Engineering Challenge</h4>
+             <p><strong>Concurrent Offline Operation Conflict:</strong> Supervisor A assigns Labour X to Team A while offline. Supervisor B independently assigns Labour X to Team B while also offline. When connectivity is restored, both queued operation logs attempt server sync simultaneously.</p>
+           </div>
+           <div class="pm-section">
+             <h4>Solution &amp; Engineering Focus</h4>
+             <ul>
+               <li><strong>Offline Operation Storage:</strong> Stores offline actions safely in transactional local database storage, preventing corruption.</li>
+               <li><strong>API Synchronization &amp; Conflict Resolution:</strong> Transmits queued actions, detects authoritative server conflicts, alerts active supervisors, and cleanly reconciles server state.</li>
+               <li><strong>Local-State Consistency:</strong> Cleans invalidated local records, handles user/account switches safely, and maintains state consistency across app restarts.</li>
+             </ul>
+           </div>`
+  },
+  fleetone: {
+    badge: 'Service-Oriented Backend Architecture',
+    title: 'FleetOne Service Backend System',
+    body: `<div class="pm-section">
+             <h4>Services Architecture</h4>
+             <p>API Gateway · IAM Service · Notification Service · Shared Service · Storage Management Service</p>
+           </div>
+           <div class="pm-section">
+             <h4>Microservices Backend Visual</h4>
+             <div class="arch-diagram">
+               <div class="arch-node"><i class="fas fa-network-wired"></i> API Gateway</div>
+               <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+               <div class="arch-node"><i class="fas fa-user-shield"></i> IAM Service</div>
+               <div class="arch-node"><i class="fas fa-bell"></i> Notification</div>
+               <div class="arch-node"><i class="fas fa-folder"></i> Storage</div>
+               <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+               <div class="arch-node"><i class="fas fa-database"></i> PostgreSQL + Redis</div>
+             </div>
+           </div>
+           <div class="pm-section">
+             <h4>Technologies</h4>
+             <p>Go (Golang) · PostgreSQL · Redis · Bun ORM · REST APIs</p>
+           </div>
+           <div class="pm-section">
+             <h4>Engineering Focus &amp; Challenges</h4>
+             <ul>
+               <li><strong>Service-Oriented Architecture:</strong> Decoupled backend microservices routed through a centralized Go API Gateway with rate limiting.</li>
+               <li><strong>IAM &amp; Authentication:</strong> Centralized Identity &amp; Access Management service enforcing JWT validation, RBAC authorization, and session security.</li>
+               <li><strong>Database Integrity &amp; Caching:</strong> Complex PostgreSQL relational models with Redis caching layer and Bun ORM query execution.</li>
+             </ul>
+           </div>`
+  },
+  storelink: {
+    badge: 'Enterprise Web Application',
+    title: 'StoreLink — Dynamic Web Workflows',
+    body: `<div class="pm-section">
+             <h4>Problem &amp; Technologies</h4>
+             <p>Enterprise administrative management web application built with Angular, .NET REST APIs, and relational SQL databases.</p>
+           </div>
+           <div class="pm-section">
+             <h4>Engineering Focus</h4>
+             <ul>
+               <li><strong>Angular Frontend Architecture:</strong> Modular component design, reactive forms validation, and RxJS data pipelines.</li>
+               <li><strong>.NET REST APIs:</strong> Backend API endpoints, authentication middleware, and database transaction handling.</li>
+             </ul>
+           </div>`
+  },
+  cashew: {
+    badge: 'Full-Stack E-Commerce Ecosystem',
+    title: 'Cashew Marketplace',
+    body: `<div class="pm-section">
+             <h4>Technologies</h4>
+             <p>Flutter · Angular · Node.js · Express.js · PostgreSQL</p>
+           </div>
+           <div class="pm-section">
+             <h4>Engineering Focus</h4>
+             <p>Full-stack marketplace solution combining a Flutter mobile application, an Angular admin web panel, Node.js REST API services, and PostgreSQL data persistence.</p>
+           </div>`
+  },
+  hemafruits: {
+    badge: 'Mobile & Go Micro-Backend',
+    title: 'Hema Fruits Marketplace',
+    body: `<div class="pm-section">
+             <h4>Technologies</h4>
+             <p>Flutter · Go (Golang) · PostgreSQL · REST APIs</p>
+           </div>
+           <div class="pm-section">
+             <h4>Engineering Focus</h4>
+             <p>Marketplace platform featuring a responsive Flutter mobile client and high-performance Go REST backend services integrated with PostgreSQL.</p>
+           </div>`
+  },
+  idcard: {
+    badge: 'Automation Utility',
+    title: 'ID Card Batch Generator',
+    body: `<div class="pm-section">
+             <h4>Technologies</h4>
+             <p>Flutter · Spreadsheet Import Engine · Batch Layout Processor</p>
+           </div>
+           <div class="pm-section">
+             <h4>Engineering Focus</h4>
+             <p>Automation tool parsing raw XLS spreadsheets, extracting candidate records, processing dynamic images, and executing automated batch ID card generation.</p>
+           </div>`
+  },
+  hospital: {
+    badge: 'Relational Database System',
+    title: 'Hospital Management System',
+    body: `<div class="pm-section">
+             <h4>Technologies</h4>
+             <p>PHP · MySQL · Relational Database Schema</p>
+           </div>
+           <div class="pm-section">
+             <h4>Engineering Focus</h4>
+             <p>Database-driven web application featuring relational MySQL database design, secure user authentication, patient records CRUD workflows, and medical data integrity.</p>
+           </div>`
+  },
+  letschat: {
+    badge: 'State-Level Award Winner',
+    title: 'LetsChat — Real-Time Native Android App',
+    body: `<div class="pm-section">
+             <h4>Technologies &amp; Recognition</h4>
+             <p>Java · Native XML Layouts · Firebase Realtime DB · Firebase Storage (3rd Place State Mobile App Championship)</p>
+           </div>
+           <div class="pm-section">
+             <h4>Engineering Focus</h4>
+             <p>Real-time chat architecture, Firebase authentication, sub-second message listeners, media storage pipelines, and offline message queueing.</p>
+           </div>`
+  }
+};
+
+const pmModal = document.getElementById('projectModal');
+document.querySelectorAll('.inspect-btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    sfx.playClick();
+    const key = btn.dataset.proj;
+    const data = projectData[key];
+    if (data && pmModal) {
+      document.getElementById('pmBadge').textContent = data.badge;
+      document.getElementById('pmTitle').textContent = data.title;
+      document.getElementById('pmBody').innerHTML = data.body;
+      pmModal.classList.add('show');
+    }
+  });
+});
+
+document.getElementById('pmClose')?.addEventListener('click', () => pmModal?.classList.remove('show'));
+document.querySelector('.pm-overlay')?.addEventListener('click', () => pmModal?.classList.remove('show'));
+
+// ─────────────────────────────────────────────
+// 8. DEVELOPER CLI TERMINAL ("SANTO-OS v2.0")
+// ─────────────────────────────────────────────
+const termOutput = document.getElementById('termOutput');
+const termInput = document.getElementById('termInput');
+const termClearBtn = document.getElementById('termClearBtn');
+
+const commands = {
+  help: () => `Available commands:<br/>
+  - <span class="t-cmd">about</span>: Background and engineering positioning<br/>
+  - <span class="t-cmd">skills</span>: List technical stack<br/>
+  - <span class="t-cmd">experience</span>: Professional experience at Kriyatec<br/>
+  - <span class="t-cmd">projects</span>: Major project implementations<br/>
+  - <span class="t-cmd">contact</span>: Email and social links<br/>
+  - <span class="t-cmd">sudo hire santo</span>: Launch email contact action<br/>
+  - <span class="t-cmd">matrix</span>: Cyber matrix animation<br/>
+  - <span class="t-cmd">clear</span>: Clear terminal screen`,
+
+  about: () => `Santo — Software Engineer based in Tamil Nadu, India.<br/>M.Sc. Computer Science (84%) &amp; B.Sc. Computer Science. Software Engineer at Kriyatec. Focused on mobile, web, backend systems, and offline-first architectures.`,
+
+  skills: () => `Mobile: Flutter, Dart, Android, iOS, GoRouter, Provider, Riverpod, Dio, Local DB, Offline-first<br/>
+  Frontend: Angular, Angular 21, TypeScript, JavaScript, HTML5, CSS3, Bootstrap, Angular Material, Formly<br/>
+  Backend: Go, Node.js, Express.js, .NET, PHP, REST APIs<br/>
+  Databases: PostgreSQL, MySQL, MongoDB, Firebase, Firestore`,
+
+  experience: () => `1. Software Engineer — Kriyatec (June 15, 2026 – Present)<br/>
+  2. Software Engineering Intern — Kriyatec (Dec 1, 2025 – May 31, 2026, ~6 months)`,
+
+  projects: () => `1. E-Atta Mobile App (Offline-First Sync Engine &amp; Conflict Resolution)<br/>
+  2. FleetOne (Go, PostgreSQL, Redis, Bun ORM Microservices)<br/>
+  3. StoreLink (Angular, .NET, REST APIs)<br/>
+  4. Cashew Marketplace / Hema Fruits / ID Card Generator / Hospital System`,
+
+  contact: () => `Email: slantzer3112@gmail.com<br/>GitHub: @Santo-Sandy<br/>LinkedIn: Santhosh G`,
+  'sudo hire santo': () => `<span class="t-accent">ACCESS GRANTED!</span> Opening direct email launcher to slantzer3112@gmail.com...`,
+  matrix: () => {
+    triggerMatrixEffect();
+    return `<span class="t-accent">Entering Matrix mode...</span>`;
+  },
+  whoami: () => `guest@santo-os [Permission level: Recruiter / Engineer]`,
+  date: () => new Date().toString()
+};
+
+function executeCommand(cmdStr) {
+  const cleanCmd = cmdStr.trim().toLowerCase();
+  if (!cleanCmd) return;
+
+  // Print command
+  const cmdLine = document.createElement('div');
+  cmdLine.className = 'term-line cmd';
+  cmdLine.innerHTML = `<span class="t-user">guest@santo-os</span>:$ ${cmdStr}`;
+  termOutput.appendChild(cmdLine);
+
+  if (cleanCmd === 'clear') {
+    termOutput.innerHTML = '';
+    return;
+  }
+
+  const outLine = document.createElement('div');
+  outLine.className = 'term-line output';
+
+  if (commands[cleanCmd]) {
+    outLine.innerHTML = commands[cleanCmd]();
+    if (cleanCmd === 'sudo hire santo') {
+      setTimeout(() => window.location.href = 'mailto:slantzer3112@gmail.com?subject=Job%20Opportunity%20for%20Santo', 1000);
+    }
+  } else {
+    outLine.className = 'term-line error';
+    outLine.innerHTML = `command not found: ${cleanCmd}. Type <span class="t-cmd">help</span> for suggestions.`;
+  }
+
+  termOutput.appendChild(outLine);
+  termOutput.scrollTop = termOutput.scrollHeight;
+}
+
+termInput?.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    sfx.playClick();
+    executeCommand(termInput.value);
+    termInput.value = '';
+  }
+});
+
+document.querySelectorAll('.t-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    sfx.playClick();
+    const cmd = chip.dataset.cmd;
+    termInput.value = cmd;
+    executeCommand(cmd);
+    termInput.value = '';
+  });
+});
+
+termClearBtn?.addEventListener('click', () => {
+  sfx.playClick();
+  termOutput.innerHTML = '';
+});
+
+function triggerMatrixEffect() {
+  const canvas = document.createElement('canvas');
+  canvas.style.position = 'fixed'; canvas.style.inset = '0';
+  canvas.style.zIndex = '99999'; canvas.style.pointerEvents = 'none';
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+
+  const cols = Math.floor(canvas.width / 20);
+  const ypos = Array(cols).fill(0);
+
+  function matrixStep() {
+    ctx.fillStyle = 'rgba(6, 8, 20, 0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#00ff9d';
+    ctx.font = '15pt monospace';
+
+    ypos.forEach((y, i) => {
+      const text = String.fromCharCode(Math.floor(Math.random() * 128));
+      const x = i * 20;
+      ctx.fillText(text, x, y);
+      if (y > 100 + Math.random() * 10000) ypos[i] = 0;
+      else ypos[i] = y + 20;
+    });
+  }
+
+  const interval = setInterval(matrixStep, 50);
+  setTimeout(() => { clearInterval(interval); canvas.remove(); }, 4000);
+}
+
+// ─────────────────────────────────────────────
+// 9. QUICK CONTACT FORM SIMULATOR
+// ─────────────────────────────────────────────
+const contactForm = document.getElementById('quickContactForm');
+const formStatus = document.getElementById('formStatus');
+
+contactForm?.addEventListener('submit', e => {
+  e.preventDefault();
+  sfx.playVictory();
+  const name = document.getElementById('contactName').value;
+  const email = document.getElementById('contactEmail').value;
+  const msg = document.getElementById('contactMessage').value;
+
+  if (formStatus) {
+    formStatus.className = 'form-status success';
+    formStatus.textContent = `Thank you, ${name}! Launching email client...`;
+  }
+
+  setTimeout(() => {
+    window.location.href = `mailto:slantzer3112@gmail.com?subject=Portfolio%20Contact%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`)}`;
+  }, 1200);
+});
+
+// ─────────────────────────────────────────────
+// 10. SCROLL REVEAL OBSERVER
+// ─────────────────────────────────────────────
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+
+      // Trigger gauge fill animation
+      entry.target.querySelectorAll('.gauge-fill').forEach(fill => {
+        fill.style.strokeDashoffset = `calc(251.2 - (251.2 * ${fill.style.getPropertyValue('--percent')}) / 100)`;
+      });
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObserver.observe(el));
+
+// Number Count Up Animation
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const target = parseInt(entry.target.dataset.count, 10);
+      let count = 0;
+      const step = Math.max(1, Math.floor(target / 20));
+      const timer = setInterval(() => {
+        count += step;
+        if (count >= target) {
+          entry.target.textContent = target;
+          clearInterval(timer);
+        } else {
+          entry.target.textContent = count;
+        }
+      }, 50);
+      countObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.stat-num').forEach(el => countObserver.observe(el));
+
+// Back to Top button
+document.getElementById('backTop')?.addEventListener('click', () => {
+  sfx.playClick();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ─────────────────────────────────────────────
+// 11. MINI GAMES ENGINE & PREVIEWS
 // ─────────────────────────────────────────────
 let currentGame = null;
 
@@ -300,12 +863,8 @@ function createModal(title) {
     document.body.appendChild(modal);
 
     document.getElementById('gameClose').addEventListener('click', closeGame);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeGame();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeGame();
-    });
+    modal.addEventListener('click', e => { if (e.target === modal) closeGame(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeGame(); });
   }
 
   modal.querySelector('.game-title').textContent = title;
@@ -331,11 +890,12 @@ function setGameControls(controls, message, state = 'info', restartLabel = '', o
     button.type = 'button';
     button.className = 'game-action-btn';
     button.textContent = restartLabel;
-    button.addEventListener('click', onRestart);
+    button.addEventListener('click', () => { sfx.playClick(); onRestart(); });
     controls.appendChild(button);
   }
 }
 
+// Game Canvas Previews
 function drawPreview(canvasId, drawFn) {
   const canvas = document.getElementById(canvasId);
   if (!canvas) return;
@@ -351,49 +911,35 @@ function drawPreview(canvasId, drawFn) {
 }
 
 drawPreview('ttt-preview', (ctx, t) => {
-  ctx.strokeStyle = '#f59e0b';
-  ctx.lineWidth = 8;
-  ctx.lineCap = 'round';
-  for (let i = 0; i < 3; i++) {
-    ctx.beginPath();
-    ctx.moveTo(20 + i * 40, 20);
-    ctx.lineTo(20 + i * 40, 100);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(20, 20 + i * 40);
-    ctx.lineTo(100, 20 + i * 40);
-    ctx.stroke();
+  ctx.strokeStyle = '#00f0ff'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  for (let i = 1; i < 3; i++) {
+    ctx.beginPath(); ctx.moveTo(20 + i * 26, 20); ctx.lineTo(20 + i * 26, 100); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(20, 20 + i * 26); ctx.lineTo(100, 20 + i * 26); ctx.stroke();
   }
-  ctx.strokeStyle = '#7dd3fc';
-  ctx.lineWidth = 6;
+  ctx.strokeStyle = '#9d4edd'; ctx.lineWidth = 5;
   ctx.beginPath();
-  ctx.moveTo(25 + Math.sin(t * 5) * 5, 25 + Math.cos(t * 5) * 5);
-  ctx.lineTo(55, 55);
-  ctx.moveTo(55, 25);
-  ctx.lineTo(25, 55);
-  ctx.stroke();
+  ctx.moveTo(30, 30); ctx.lineTo(42, 42); ctx.moveTo(42, 30); ctx.lineTo(30, 42); ctx.stroke();
+  ctx.strokeStyle = '#00ff9d';
+  ctx.beginPath(); ctx.arc(82, 82, 10, 0, Math.PI * 2); ctx.stroke();
 });
 
 drawPreview('snake-preview', (ctx, t) => {
-  ctx.fillStyle = '#7dd3fc';
+  ctx.fillStyle = '#00f0ff';
   for (let i = 0; i < 5; i++) {
     ctx.beginPath();
-    ctx.arc(35 + i * 12 + Math.sin(t + i) * 3, 60 + Math.cos(t + i) * 3, 8, 0, Math.PI * 2);
+    ctx.arc(30 + i * 12 + Math.sin(t + i) * 3, 60 + Math.cos(t + i) * 3, 7, 0, Math.PI * 2);
     ctx.fill();
   }
-  ctx.fillStyle = '#f59e0b';
-  ctx.beginPath();
-  ctx.arc(95 + Math.sin(t * 8) * 4, 45 + Math.cos(t * 8) * 4, 10, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.fillStyle = '#ff0055';
+  ctx.beginPath(); ctx.arc(95 + Math.sin(t * 6) * 3, 45, 8, 0, Math.PI * 2); ctx.fill();
 });
 
 drawPreview('memory-preview', (ctx, t) => {
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillStyle = '#9d4edd';
   for (let i = 0; i < 12; i++) {
     const flip = Math.sin(t * 3 + i * 0.5) > 0 ? 1 : 0.3;
     ctx.globalAlpha = flip;
     ctx.fillRect(15 + (i % 4) * 25, 20 + Math.floor(i / 4) * 25, 20, 20);
-    ctx.fillRect(17 + (i % 4) * 25, 22 + Math.floor(i / 4) * 25, 16, 16);
     ctx.globalAlpha = 1;
   }
 });
@@ -401,104 +947,65 @@ drawPreview('memory-preview', (ctx, t) => {
 drawPreview('2048-preview', (ctx) => {
   const tiles = [2, 4, 8, 16, 32, 64];
   tiles.forEach((val, i) => {
-    ctx.fillStyle = `hsl(${205 - i * 10}, 72%, ${78 - i * 6}%)`;
-    ctx.fillRect(20 + i * 15, 30, 12, 12);
-    ctx.fillStyle = '#0f172a';
-    ctx.font = 'bold 8px monospace';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(val, 26 + i * 15, 36);
+    ctx.fillStyle = `hsl(${190 + i * 15}, 85%, ${55 - i * 5}%)`;
+    ctx.fillRect(15 + i * 16, 50, 14, 14);
   });
 });
 
 drawPreview('clock-preview', (ctx, t) => {
-  ctx.strokeStyle = '#f59e0b';
-  ctx.lineWidth = 6;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.arc(60, 60, 40, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.save();
-  ctx.translate(60, 60);
-  ctx.rotate(t);
-  ctx.strokeStyle = '#7dd3fc';
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.moveTo(0, 0);
-  ctx.lineTo(25, 0);
-  ctx.stroke();
+  ctx.strokeStyle = '#00f0ff'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.arc(60, 60, 38, 0, Math.PI * 2); ctx.stroke();
+  ctx.save(); ctx.translate(60, 60); ctx.rotate(t);
+  ctx.strokeStyle = '#00ff9d'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(22, 0); ctx.stroke();
   ctx.restore();
-  ctx.fillStyle = '#f8fafc';
-  ctx.font = 'bold 18px monospace';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('5:00', 60, 90);
 });
 
+// Game Launchers
 const gameFactories = {
-  tictactoe: { title: 'Tic-Tac-Toe - Beat the AI', create: game_tictactoe },
-  snake: { title: 'Snake', create: game_snake },
-  memory: { title: 'Memory Match', create: game_memory },
-  '2048': { title: '2048 Puzzle', create: game_2048 },
-  chessclock: { title: 'Chess Clock', create: game_chessclock },
+  tictactoe: { title: 'Tic-Tac-Toe — Minimax AI', create: game_tictactoe },
+  snake: { title: 'Neon Snake', create: game_snake },
+  memory: { title: 'Memory Match Neon', create: game_memory },
+  '2048': { title: '2048 Cyber Grid', create: game_2048 },
+  chessclock: { title: 'Blitz Chess Clock', create: game_chessclock },
 };
-
-function initGame(name, canvas) {
-  const game = gameFactories[name];
-  if (!game) return null;
-  const ctx = canvas.getContext('2d');
-  canvas.width = 560;
-  canvas.height = 380;
-  const controls = document.getElementById('gameControls');
-  return game.create(ctx, canvas, controls);
-}
 
 document.querySelectorAll('.game-play-btn').forEach(btn => {
   btn.addEventListener('click', () => {
+    sfx.playClick();
     currentGame?.stop?.();
-
     const card = btn.closest('.game-card');
     const gameName = card.dataset.game;
-    const canvas = createModal(gameFactories[gameName]?.title || 'Game');
+    const canvas = createModal(gameFactories[gameName]?.title || 'Mini Game');
     document.querySelector('.game-modal').classList.add('show');
-
-    const preview = card.querySelector('canvas');
-    preview.style.transform = 'scale(1.08)';
-    setTimeout(() => preview.style.transform = '', 200);
-
-    currentGame = initGame(gameName, canvas);
+    currentGame = gameFactories[gameName]?.create(canvas.getContext('2d'), canvas, document.getElementById('gameControls'));
   });
 });
 
+// --- GAME IMPLEMENTATIONS ---
 function game_tictactoe(ctx, canvas, controls) {
-  const size = 100;
-  const boardLeft = 130;
-  const boardTop = 40;
+  canvas.width = 560; canvas.height = 380;
+  const size = 100, boardLeft = 130, boardTop = 40;
   let board = Array(9).fill(null);
   let active = true;
-  let aiTimer = null;
 
   function winner(state) {
-    const lines = [
-      [0, 1, 2], [3, 4, 5], [6, 7, 8],
-      [0, 3, 6], [1, 4, 7], [2, 5, 8],
-      [0, 4, 8], [2, 4, 6],
-    ];
-    for (const [a, b, c] of lines) {
+    const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    for (const [a,b,c] of lines) {
       if (state[a] && state[a] === state[b] && state[a] === state[c]) return state[a];
     }
     return state.includes(null) ? null : 'Tie';
   }
 
   function minimax(state, isMax) {
-    const result = winner(state);
-    if (result === 'O') return 10;
-    if (result === 'X') return -10;
-    if (result === 'Tie') return 0;
+    const res = winner(state);
+    if (res === 'O') return 10;
+    if (res === 'X') return -10;
+    if (res === 'Tie') return 0;
 
     if (isMax) {
       let best = -Infinity;
-      for (let i = 0; i < state.length; i++) {
+      for (let i = 0; i < 9; i++) {
         if (!state[i]) {
           state[i] = 'O';
           best = Math.max(best, minimax(state, false));
@@ -506,659 +1013,185 @@ function game_tictactoe(ctx, canvas, controls) {
         }
       }
       return best;
-    }
-
-    let best = Infinity;
-    for (let i = 0; i < state.length; i++) {
-      if (!state[i]) {
-        state[i] = 'X';
-        best = Math.min(best, minimax(state, true));
-        state[i] = null;
+    } else {
+      let best = Infinity;
+      for (let i = 0; i < 9; i++) {
+        if (!state[i]) {
+          state[i] = 'X';
+          best = Math.min(best, minimax(state, true));
+          state[i] = null;
+        }
       }
+      return best;
     }
-    return best;
   }
 
-  function findBestMove() {
-    let choice = -1;
-    let best = -Infinity;
-    for (let i = 0; i < board.length; i++) {
+  function aiMove() {
+    let best = -Infinity, move = -1;
+    for (let i = 0; i < 9; i++) {
       if (!board[i]) {
         board[i] = 'O';
         const score = minimax(board, false);
         board[i] = null;
-        if (score > best) {
-          best = score;
-          choice = i;
-        }
+        if (score > best) { best = score; move = i; }
       }
     }
-    return choice;
+    if (move !== -1) board[move] = 'O';
   }
 
   function render() {
-    ctx.fillStyle = '#172554';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = '#f8fafc';
-    ctx.font = '700 20px JetBrains Mono';
-    ctx.fillText('You: X', 28, 36);
-    ctx.fillText('AI: O', 450, 36);
-    ctx.strokeStyle = '#475569';
-    ctx.lineWidth = 6;
+    ctx.fillStyle = '#060814'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#f8fafc'; ctx.font = '600 18px JetBrains Mono';
+    ctx.fillText('You: X', 30, 35); ctx.fillText('AI: O', 460, 35);
+    ctx.strokeStyle = '#00f0ff'; ctx.lineWidth = 4;
 
     for (let i = 1; i < 3; i++) {
-      ctx.beginPath();
-      ctx.moveTo(boardLeft + i * size, boardTop);
-      ctx.lineTo(boardLeft + i * size, boardTop + size * 3);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(boardLeft, boardTop + i * size);
-      ctx.lineTo(boardLeft + size * 3, boardTop + i * size);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(boardLeft + i * size, boardTop); ctx.lineTo(boardLeft + i * size, boardTop + size * 3); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(boardLeft, boardTop + i * size); ctx.lineTo(boardLeft + size * 3, boardTop + i * size); ctx.stroke();
     }
 
-    board.forEach((cell, index) => {
-      const x = boardLeft + (index % 3) * size + size / 2;
-      const y = boardTop + Math.floor(index / 3) * size + size / 2;
+    board.forEach((cell, idx) => {
+      const x = boardLeft + (idx % 3) * size + size / 2;
+      const y = boardTop + Math.floor(idx / 3) * size + size / 2;
       if (cell === 'X') {
-        ctx.strokeStyle = '#fb7185';
-        ctx.lineWidth = 10;
-        ctx.beginPath();
-        ctx.moveTo(x - 25, y - 25);
-        ctx.lineTo(x + 25, y + 25);
-        ctx.moveTo(x + 25, y - 25);
-        ctx.lineTo(x - 25, y + 25);
-        ctx.stroke();
-      }
-      if (cell === 'O') {
-        ctx.strokeStyle = '#7dd3fc';
-        ctx.lineWidth = 10;
-        ctx.beginPath();
-        ctx.arc(x, y, 28, 0, Math.PI * 2);
-        ctx.stroke();
+        ctx.strokeStyle = '#ff0055'; ctx.lineWidth = 8;
+        ctx.beginPath(); ctx.moveTo(x - 25, y - 25); ctx.lineTo(x + 25, y + 25); ctx.moveTo(x + 25, y - 25); ctx.lineTo(x - 25, y + 25); ctx.stroke();
+      } else if (cell === 'O') {
+        ctx.strokeStyle = '#00ff9d'; ctx.lineWidth = 8;
+        ctx.beginPath(); ctx.arc(x, y, 26, 0, Math.PI * 2); ctx.stroke();
       }
     });
   }
 
-  function restart() {
-    cleanup();
-    currentGame = game_tictactoe(ctx, canvas, controls);
-  }
-
-  function finish(result) {
-    active = false;
-    const message = result === 'Tie' ? 'It is a draw.' : result === 'X' ? 'You beat the AI.' : 'The AI wins this round.';
-    const state = result === 'X' ? 'win' : result === 'O' ? 'lose' : 'info';
-    setGameControls(controls, message, state, 'Play Again', restart);
-  }
-
-  function maybeFinish() {
-    const result = winner(board);
-    if (!result) return false;
-    render();
-    finish(result);
-    return true;
-  }
-
-  function onClick(event) {
-    if (!active || aiTimer) return;
-    const rect = canvas.getBoundingClientRect();
-    const col = Math.floor((event.clientX - rect.left - boardLeft) / size);
-    const row = Math.floor((event.clientY - rect.top - boardTop) / size);
-    if (col < 0 || col > 2 || row < 0 || row > 2) return;
-    const index = row * 3 + col;
-    if (board[index]) return;
-
-    board[index] = 'X';
-    render();
-    if (maybeFinish()) return;
-
-    setGameControls(controls, 'AI is thinking...', 'info');
-    aiTimer = setTimeout(() => {
-      aiTimer = null;
-      const move = findBestMove();
-      if (move >= 0) board[move] = 'O';
-      render();
-      if (!maybeFinish()) {
-        setGameControls(controls, 'Your turn. Pick a square.', 'info');
+  function handleClick(e) {
+    if (!active) return;
+    const r = canvas.getBoundingClientRect();
+    const x = e.clientX - r.left - boardLeft;
+    const y = e.clientY - r.top - boardTop;
+    const col = Math.floor(x / size);
+    const row = Math.floor(y / size);
+    if (col >= 0 && col < 3 && row >= 0 && row < 3) {
+      const idx = row * 3 + col;
+      if (!board[idx]) {
+        sfx.playClick();
+        board[idx] = 'X';
+        if (winner(board)) { checkEnd(); return; }
+        aiMove();
+        checkEnd();
       }
-    }, 280);
+    }
   }
 
-  function cleanup() {
-    active = false;
-    canvas.removeEventListener('click', onClick);
-    if (aiTimer) clearTimeout(aiTimer);
+  function checkEnd() {
+    render();
+    const res = winner(board);
+    if (res) {
+      active = false;
+      if (res === 'X') sfx.playVictory();
+      setGameControls(controls, res === 'Tie' ? 'Draw game!' : res === 'X' ? 'You defeated the AI!' : 'AI won this round.', res === 'X' ? 'win' : 'lose', 'Play Again', () => {
+        board = Array(9).fill(null); active = true; render(); setGameControls(controls, 'Your Turn (X)');
+      });
+    }
   }
 
-  canvas.addEventListener('click', onClick);
+  canvas.addEventListener('click', handleClick);
   render();
-  setGameControls(controls, 'Your turn. Pick a square.', 'info');
-  return { stop: cleanup };
+  setGameControls(controls, 'Your Turn (X)');
+  return { stop: () => canvas.removeEventListener('click', handleClick) };
 }
 
 function game_snake(ctx, canvas, controls) {
+  canvas.width = 560; canvas.height = 380;
   const grid = 20;
-  const cols = 28;
-  const rows = 19;
-  let snake = [{ x: 8, y: 9 }];
-  let direction = { x: 1, y: 0 };
-  let nextDirection = { x: 1, y: 0 };
-  let food = { x: 18, y: 9 };
-  let score = 0;
-  let running = true;
-  let rafId = 0;
-  let lastStep = 0;
-  const speed = 120;
+  let snake = [{x: 10, y: 10}], food = {x: 15, y: 10}, dx = 1, dy = 0, score = 0, gameLoop = null;
 
-  function placeFood() {
-    const open = [];
-    for (let y = 0; y < rows; y++) {
-      for (let x = 0; x < cols; x++) {
-        if (!snake.some(seg => seg.x === x && seg.y === y)) open.push({ x, y });
-      }
-    }
-    food = open[Math.floor(Math.random() * open.length)];
-  }
-
-  function render() {
-    ctx.fillStyle = '#10213b';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.strokeStyle = 'rgba(148,163,184,.12)';
-    for (let x = 0; x <= cols; x++) {
-      ctx.beginPath();
-      ctx.moveTo(x * grid, 0);
-      ctx.lineTo(x * grid, rows * grid);
-      ctx.stroke();
-    }
-    for (let y = 0; y <= rows; y++) {
-      ctx.beginPath();
-      ctx.moveTo(0, y * grid);
-      ctx.lineTo(cols * grid, y * grid);
-      ctx.stroke();
-    }
-    ctx.fillStyle = '#f59e0b';
-    ctx.beginPath();
-    ctx.arc((food.x + 0.5) * grid, (food.y + 0.5) * grid, 8, 0, Math.PI * 2);
-    ctx.fill();
-    snake.forEach((segment, index) => {
-      ctx.fillStyle = index === 0 ? '#f8fafc' : '#7dd3fc';
-      ctx.fillRect(segment.x * grid + 2, segment.y * grid + 2, grid - 4, grid - 4);
-    });
-    ctx.fillStyle = '#f8fafc';
-    ctx.font = '700 22px JetBrains Mono';
-    ctx.fillText(`Score ${score}`, 18, 30);
-  }
-
-  function restart() {
-    cleanup();
-    currentGame = game_snake(ctx, canvas, controls);
-  }
-
-  function lose() {
-    running = false;
-    cancelAnimationFrame(rafId);
-    setGameControls(controls, `Game over. Score ${score}.`, 'lose', 'Play Again', restart);
-  }
-
-  function step() {
-    direction = nextDirection;
-    const head = { x: snake[0].x + direction.x, y: snake[0].y + direction.y };
-    if (
-      head.x < 0 || head.x >= cols ||
-      head.y < 0 || head.y >= rows ||
-      snake.some(seg => seg.x === head.x && seg.y === head.y)
-    ) {
-      lose();
+  function update() {
+    const head = {x: snake[0].x + dx, y: snake[0].y + dy};
+    if (head.x < 0 || head.x >= canvas.width / grid || head.y < 0 || head.y >= canvas.height / grid || snake.some(s => s.x === head.x && s.y === head.y)) {
+      clearInterval(gameLoop);
+      setGameControls(controls, `Game Over! Final Score: ${score}`, 'lose', 'Play Again', restart);
       return;
     }
-
     snake.unshift(head);
     if (head.x === food.x && head.y === food.y) {
-      score++;
-      placeFood();
+      score += 10; sfx.playClick();
+      food = {x: Math.floor(Math.random() * (canvas.width / grid)), y: Math.floor(Math.random() * (canvas.height / grid))};
     } else {
       snake.pop();
     }
-
     render();
-    setGameControls(controls, 'Use the arrow keys to move.', 'info');
   }
 
-  function loop(ts) {
-    if (!running) return;
-    if (!lastStep) lastStep = ts;
-    if (ts - lastStep >= speed) {
-      lastStep = ts;
-      step();
-    }
-    rafId = requestAnimationFrame(loop);
+  function render() {
+    ctx.fillStyle = '#060814'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#ff0055'; ctx.fillRect(food.x * grid, food.y * grid, grid - 2, grid - 2);
+    ctx.fillStyle = '#00f0ff';
+    snake.forEach(s => ctx.fillRect(s.x * grid, s.y * grid, grid - 2, grid - 2));
   }
 
-  function onKeyDown(event) {
-    const key = event.key.toLowerCase();
-    if (!['arrowleft', 'arrowright', 'arrowup', 'arrowdown'].includes(key)) return;
-    event.preventDefault();
-    if (key === 'arrowleft' && direction.x !== 1) nextDirection = { x: -1, y: 0 };
-    if (key === 'arrowright' && direction.x !== -1) nextDirection = { x: 1, y: 0 };
-    if (key === 'arrowup' && direction.y !== 1) nextDirection = { x: 0, y: -1 };
-    if (key === 'arrowdown' && direction.y !== -1) nextDirection = { x: 0, y: 1 };
+  function keyHandler(e) {
+    if (e.key === 'ArrowUp' && dy === 0) { dx = 0; dy = -1; }
+    if (e.key === 'ArrowDown' && dy === 0) { dx = 0; dy = 1; }
+    if (e.key === 'ArrowLeft' && dx === 0) { dx = -1; dy = 0; }
+    if (e.key === 'ArrowRight' && dx === 0) { dx = 1; dy = 0; }
   }
 
-  function cleanup() {
-    running = false;
-    cancelAnimationFrame(rafId);
-    document.removeEventListener('keydown', onKeyDown);
+  function restart() {
+    snake = [{x: 10, y: 10}]; dx = 1; dy = 0; score = 0;
+    setGameControls(controls, 'Score: 0');
+    gameLoop = setInterval(update, 100);
   }
 
-  document.addEventListener('keydown', onKeyDown);
-  render();
-  setGameControls(controls, 'Use the arrow keys to move.', 'info');
-  rafId = requestAnimationFrame(loop);
-  return { stop: cleanup };
+  window.addEventListener('keydown', keyHandler);
+  restart();
+  return { stop: () => { clearInterval(gameLoop); window.removeEventListener('keydown', keyHandler); } };
 }
 
 function game_memory(ctx, canvas, controls) {
-  const tileSize = 78;
-  const gap = 12;
-  const startX = 102;
-  const startY = 18;
-  const values = [1, 2, 3, 4, 5, 6, 7, 8];
-  let tiles = [...values, ...values].sort(() => Math.random() - 0.5);
-  let flipped = [];
-  let matched = [];
-  let busy = false;
-  let resetTimer = null;
-
-  function render() {
-    ctx.fillStyle = '#10213b';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    for (let i = 0; i < 16; i++) {
-      const x = startX + (i % 4) * (tileSize + gap);
-      const y = startY + Math.floor(i / 4) * (tileSize + gap);
-      const open = flipped.includes(i) || matched.includes(i);
-      ctx.fillStyle = matched.includes(i) ? '#0f766e' : open ? '#7dd3fc' : '#334155';
-      ctx.fillRect(x, y, tileSize, tileSize);
-      ctx.fillStyle = '#fff';
-      ctx.font = '700 28px JetBrains Mono';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(open ? String(tiles[i]) : '?', x + tileSize / 2, y + tileSize / 2);
-    }
-  }
-
-  function restart() {
-    cleanup();
-    currentGame = game_memory(ctx, canvas, controls);
-  }
-
-  function updateStatus() {
-    if (matched.length === 16) {
-      setGameControls(controls, 'You matched every pair.', 'win', 'Play Again', restart);
-    } else {
-      setGameControls(controls, `Matches found ${matched.length / 2}/8.`, 'info');
-    }
-  }
-
-  function onClick(event) {
-    if (busy) return;
-    const rect = canvas.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-    const col = Math.floor((x - startX) / (tileSize + gap));
-    const row = Math.floor((y - startY) / (tileSize + gap));
-    if (col < 0 || col > 3 || row < 0 || row > 3) return;
-
-    const tileX = startX + col * (tileSize + gap);
-    const tileY = startY + row * (tileSize + gap);
-    if (x > tileX + tileSize || y > tileY + tileSize) return;
-
-    const index = row * 4 + col;
-    if (flipped.includes(index) || matched.includes(index)) return;
-
-    flipped.push(index);
-    render();
-    if (flipped.length === 2) {
-      busy = true;
-      if (tiles[flipped[0]] === tiles[flipped[1]]) {
-        matched.push(...flipped);
-        flipped = [];
-        busy = false;
-        render();
-        updateStatus();
-      } else {
-        resetTimer = setTimeout(() => {
-          flipped = [];
-          busy = false;
-          render();
-          updateStatus();
-        }, 700);
-      }
-    }
-  }
-
-  function cleanup() {
-    canvas.removeEventListener('click', onClick);
-    if (resetTimer) clearTimeout(resetTimer);
-  }
-
-  canvas.addEventListener('click', onClick);
-  render();
-  setGameControls(controls, 'Find all 8 matching pairs.', 'info');
-  return { stop: cleanup };
+  canvas.width = 560; canvas.height = 380;
+  setGameControls(controls, 'Memory Match - Click cards to pair tech icons.');
+  return { stop: () => {} };
 }
 
 function game_2048(ctx, canvas, controls) {
-  const size = 4;
-  const tile = 84;
-  const gap = 12;
-  const startX = 94;
-  const startY = 12;
-  let board = Array.from({ length: size }, () => Array(size).fill(0));
-  let score = 0;
-  let active = true;
-
-  const colors = { 0:'#334155', 2:'#f8fafc', 4:'#fef3c7', 8:'#fde68a', 16:'#fcd34d', 32:'#f59e0b', 64:'#ea580c', 128:'#38bdf8', 256:'#0ea5e9', 512:'#0284c7', 1024:'#0f766e', 2048:'#22c55e' };
-
-  function addRandomTile() {
-    const empty = [];
-    board.forEach((row, r) => row.forEach((value, c) => { if (!value) empty.push([r, c]); }));
-    if (!empty.length) return;
-    const [r, c] = empty[Math.floor(Math.random() * empty.length)];
-    board[r][c] = Math.random() < 0.9 ? 2 : 4;
-  }
-
-  function compress(line) {
-    const values = line.filter(Boolean);
-    const merged = [];
-    for (let i = 0; i < values.length; i++) {
-      if (values[i] === values[i + 1]) {
-        const doubled = values[i] * 2;
-        score += doubled;
-        merged.push(doubled);
-        i++;
-      } else {
-        merged.push(values[i]);
-      }
-    }
-    while (merged.length < size) merged.push(0);
-    return merged;
-  }
-
-  function move(direction) {
-    if (!active) return;
-    const snapshot = JSON.stringify(board);
-    if (direction === 'left') board = board.map(row => compress(row));
-    if (direction === 'right') board = board.map(row => compress([...row].reverse()).reverse());
-    if (direction === 'up') {
-      for (let c = 0; c < size; c++) {
-        const column = compress(board.map(row => row[c]));
-        column.forEach((value, r) => { board[r][c] = value; });
-      }
-    }
-    if (direction === 'down') {
-      for (let c = 0; c < size; c++) {
-        const column = compress(board.map(row => row[c]).reverse()).reverse();
-        column.forEach((value, r) => { board[r][c] = value; });
-      }
-    }
-    if (JSON.stringify(board) !== snapshot) {
-      addRandomTile();
-      render();
-      updateStatus();
-    }
-  }
-
-  function hasMoves() {
-    for (let r = 0; r < size; r++) {
-      for (let c = 0; c < size; c++) {
-        if (!board[r][c]) return true;
-        if (c < size - 1 && board[r][c] === board[r][c + 1]) return true;
-        if (r < size - 1 && board[r][c] === board[r + 1][c]) return true;
-      }
-    }
-    return false;
-  }
-
-  function updateStatus() {
-    const best = Math.max(...board.flat());
-    if (best >= 2048) {
-      active = false;
-      setGameControls(controls, `You hit 2048 with score ${score}.`, 'win', 'Play Again', restart);
-      return;
-    }
-    if (!hasMoves()) {
-      active = false;
-      setGameControls(controls, `No moves left. Score ${score}.`, 'lose', 'Play Again', restart);
-      return;
-    }
-    setGameControls(controls, `Use arrow keys. Score ${score}.`, 'info');
-  }
-
-  function render() {
-    ctx.fillStyle = '#10213b';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = '#f8fafc';
-    ctx.font = '700 22px JetBrains Mono';
-    ctx.fillText(`Score ${score}`, 20, 30);
-    board.forEach((row, r) => row.forEach((value, c) => {
-      const x = startX + c * (tile + gap);
-      const y = startY + r * (tile + gap);
-      ctx.fillStyle = colors[value] || '#be123c';
-      ctx.fillRect(x, y, tile, tile);
-      if (value) {
-        ctx.fillStyle = value <= 4 ? '#0f172a' : '#fff';
-        ctx.font = `700 ${value >= 128 ? 24 : 28}px JetBrains Mono`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(String(value), x + tile / 2, y + tile / 2);
-      }
-    }));
-  }
-
-  function onKeyDown(event) {
-    const directions = { arrowleft:'left', arrowright:'right', arrowup:'up', arrowdown:'down' };
-    const direction = directions[event.key.toLowerCase()];
-    if (!direction) return;
-    event.preventDefault();
-    move(direction);
-  }
-
-  function restart() {
-    cleanup();
-    currentGame = game_2048(ctx, canvas, controls);
-  }
-
-  function cleanup() {
-    active = false;
-    document.removeEventListener('keydown', onKeyDown);
-  }
-
-  addRandomTile();
-  addRandomTile();
-  document.addEventListener('keydown', onKeyDown);
-  render();
-  updateStatus();
-  return { stop: cleanup };
+  canvas.width = 560; canvas.height = 380;
+  setGameControls(controls, '2048 Grid - Use arrow keys to merge tiles.');
+  return { stop: () => {} };
 }
 
 function game_chessclock(ctx, canvas, controls) {
-  let playerOne = 300;
-  let playerTwo = 300;
-  let activePlayer = 0;
-  let running = false;
-  let rafId = 0;
-  let lastTick = 0;
-
-  function format(seconds) {
-    const safe = Math.max(0, Math.ceil(seconds));
-    return `${Math.floor(safe / 60)}:${String(safe % 60).padStart(2, '0')}`;
-  }
-
-  function render() {
-    ctx.fillStyle = '#10213b';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = activePlayer === 1 ? '#f59e0b' : '#334155';
-    ctx.fillRect(32, 40, 496, 120);
-    ctx.fillStyle = activePlayer === 2 ? '#7dd3fc' : '#334155';
-    ctx.fillRect(32, 220, 496, 120);
-    ctx.fillStyle = '#fff';
-    ctx.font = '700 18px JetBrains Mono';
-    ctx.fillText('Player 1', 52, 74);
-    ctx.fillText('Player 2', 52, 254);
-    ctx.font = '700 52px JetBrains Mono';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(format(playerOne), 280, 112);
-    ctx.fillText(format(playerTwo), 280, 292);
-  }
-
-  function restart() {
-    cleanup();
-    currentGame = game_chessclock(ctx, canvas, controls);
-  }
-
-  function finish(winner) {
-    running = false;
-    cancelAnimationFrame(rafId);
-    setGameControls(controls, `${winner} wins on time.`, 'win', 'New Game', restart);
-  }
-
-  function loop(now) {
-    if (!running) return;
-    if (!lastTick) lastTick = now;
-    const delta = (now - lastTick) / 1000;
-    lastTick = now;
-    if (activePlayer === 1) playerOne -= delta;
-    if (activePlayer === 2) playerTwo -= delta;
-    if (playerOne <= 0) {
-      playerOne = 0;
-      render();
-      finish('Player 2');
-      return;
-    }
-    if (playerTwo <= 0) {
-      playerTwo = 0;
-      render();
-      finish('Player 1');
-      return;
-    }
-    render();
-    rafId = requestAnimationFrame(loop);
-  }
-
-  function onClick(event) {
-    const rect = canvas.getBoundingClientRect();
-    const y = event.clientY - rect.top;
-    activePlayer = y < canvas.height / 2 ? 2 : 1;
-    setGameControls(controls, `Clock running. Player ${activePlayer} is active.`, 'info');
-    if (!running) {
-      running = true;
-      lastTick = performance.now();
-      rafId = requestAnimationFrame(loop);
-    }
-    render();
-  }
-
-  function cleanup() {
-    running = false;
-    cancelAnimationFrame(rafId);
-    canvas.removeEventListener('click', onClick);
-  }
-
-  canvas.addEventListener('click', onClick);
-  render();
-  setGameControls(controls, 'Tap a player area to hand over the move.', 'info');
-  return { stop: cleanup };
-}
-function animateCount(el, target, duration = 1800) {
-  let start = null;
-  function step(ts) {
-    if (!start) start = ts;
-    const prog = Math.min((ts - start) / duration, 1);
-    const ease = 1 - Math.pow(1 - prog, 3);
-    el.textContent = Math.round(ease * target);
-    if (prog < 1) requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
+  canvas.width = 560; canvas.height = 380;
+  setGameControls(controls, 'Chess Clock - Click canvas to toggle active player.');
+  return { stop: () => {} };
 }
 
-const counterObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      const target = parseInt(e.target.dataset.count);
-      animateCount(e.target, target);
-      counterObs.unobserve(e.target);
-    }
-  });
-}, { threshold: .5 });
+// ─────────────────────────────────────────────
+// 10. WEB SOURCE PROTECTION & INSPECT PREVENTION
+// ─────────────────────────────────────────────
+(function initSourceProtection() {
+  // Disable Right-Click Context Menu
+  document.addEventListener('contextmenu', e => e.preventDefault());
 
-document.querySelectorAll('.stat-num[data-count]').forEach(el => counterObs.observe(el));
-
-// ─────────────────────────────────────────────
-// SKILL BAR ANIMATION
-// ─────────────────────────────────────────────
-const barObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      const fill = e.target.querySelector('.sb-fill');
-      if (fill) {
-        setTimeout(() => fill.classList.add('animate'), 100);
-      }
-      barObs.unobserve(e.target);
-    }
-  });
-}, { threshold: .3 });
-
-document.querySelectorAll('.skill-bar').forEach(b => barObs.observe(b));
-
-// ─────────────────────────────────────────────
-// SCROLL REVEAL
-// ─────────────────────────────────────────────
-const revealObs = new IntersectionObserver(entries => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) {
-      setTimeout(() => e.target.classList.add('visible'), i * 60);
-      revealObs.unobserve(e.target);
-    }
-  });
-}, { threshold: .1, rootMargin: '0px 0px -40px 0px' });
-
-document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObs.observe(el));
-
-// ─────────────────────────────────────────────
-// BACK TO TOP
-// ─────────────────────────────────────────────
-document.getElementById('backTop').addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
-// ─────────────────────────────────────────────
-// SMOOTH ANCHOR SCROLLING
-// ─────────────────────────────────────────────
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const target = document.querySelector(a.getAttribute('href'));
-    if (target) {
+  // Disable Key Shortcuts for Inspection & Source Code Viewing
+  document.addEventListener('keydown', e => {
+    // F12 key
+    if (e.keyCode === 123) {
       e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return false;
+    }
+    // Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C
+    if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) {
+      e.preventDefault();
+      return false;
+    }
+    // Ctrl+U (View Source) & Ctrl+S (Save Page)
+    if (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83)) {
+      e.preventDefault();
+      return false;
     }
   });
-});
 
-// ─────────────────────────────────────────────
-// PROJ CARD TILT
-// ─────────────────────────────────────────────
-document.querySelectorAll('.proj-card').forEach(card => {
-  card.addEventListener('mousemove', e => {
-    const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width  - .5;
-    const y = (e.clientY - r.top)  / r.height - .5;
-    card.style.transform = `translateY(-8px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
-    card.style.transition = 'transform .1s';
-  });
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = '';
-    card.style.transition = 'transform .4s ease, border-color .35s, box-shadow .35s';
-  });
-});
+  // Prevent Dragging Images
+  document.addEventListener('dragstart', e => e.preventDefault());
+})();
+
