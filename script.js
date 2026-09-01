@@ -475,51 +475,57 @@ document.querySelectorAll('[data-proj-filter]').forEach(btn => {
 
 // Project Detail Inspect Modal
 const projectData = {
-  eatta: {
+  fieldsync: {
     badge: 'Offline-First Engine & Flagship Architecture',
-    title: 'E-Atta Mobile Application',
+    title: 'FieldSync Mobile Application',
     body: `<div class="pm-section">
              <h4>Problem &amp; Operational Need</h4>
-             <p>Field supervisors operating in remote agricultural and industrial environments with zero or spotty cellular connectivity need to assign labours, log sign-ins, and execute dynamic forms without application failure or data loss.</p>
+             <p>Field supervisors operating in remote agricultural and industrial environments with zero or spotty cellular connectivity need to assign operations, log sign-ins, and execute dynamic transactional forms without application failure or data loss.</p>
            </div>
            <div class="pm-section">
              <h4>Technologies</h4>
-             <p>Flutter · Dart · REST APIs · Local Database · Provider &amp; Riverpod State Management</p>
+             <p>Flutter · Dart · Hive DB · REST APIs · Riverpod &amp; Provider State Management</p>
            </div>
            <div class="pm-section">
              <h4>System Architecture Visual</h4>
              <div class="arch-diagram">
                <div class="arch-node"><i class="fas fa-mobile-alt"></i> Flutter UI</div>
                <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
-               <div class="arch-node"><i class="fas fa-cogs"></i> State Mgmt</div>
+               <div class="arch-node"><i class="fas fa-cogs"></i> Riverpod State</div>
                <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
-               <div class="arch-node"><i class="fas fa-database"></i> Local DB (Offline)</div>
+               <div class="arch-node"><i class="fas fa-database"></i> Hive DB (Offline)</div>
                <div class="arch-arrow"><i class="fas fa-sync"></i> Sync Engine</div>
                <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
-               <div class="arch-node"><i class="fas fa-server"></i> REST API</div>
+               <div class="arch-node"><i class="fas fa-server"></i> Go REST API</div>
                <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
                <div class="arch-node"><i class="fas fa-database"></i> PostgreSQL</div>
              </div>
            </div>
            <div class="pm-section">
              <h4>Engineering Challenge</h4>
-             <p><strong>Concurrent Offline Operation Conflict:</strong> Supervisor A assigns Labour X to Team A while offline. Supervisor B independently assigns Labour X to Team B while also offline. When connectivity is restored, both queued operation logs attempt server sync simultaneously.</p>
+             <p><strong>Concurrent Offline Operation Conflict:</strong> Supervisor A assigns Resource X to Zone A while offline. Supervisor B independently assigns Resource X to Zone B while also offline. When connectivity is restored, both queued operation logs attempt server sync simultaneously.</p>
            </div>
            <div class="pm-section">
              <h4>Solution &amp; Engineering Focus</h4>
              <ul>
-               <li><strong>Offline Operation Storage:</strong> Stores offline actions safely in transactional local database storage, preventing corruption.</li>
+               <li><strong>Offline Operation Storage:</strong> Stores offline actions safely in transactional local SQLite/Hive database storage, preventing corruption.</li>
                <li><strong>API Synchronization &amp; Conflict Resolution:</strong> Transmits queued actions, detects authoritative server conflicts, alerts active supervisors, and cleanly reconciles server state.</li>
                <li><strong>Local-State Consistency:</strong> Cleans invalidated local records, handles user/account switches safely, and maintains state consistency across app restarts.</li>
              </ul>
            </div>`
   },
-  fleetone: {
-    badge: 'Service-Oriented Backend Architecture',
-    title: 'FleetOne Service Backend System',
+  eatta: {
+    // Fallback key
+    get badge() { return projectData.fieldsync.badge; },
+    get title() { return projectData.fieldsync.title; },
+    get body() { return projectData.fieldsync.body; }
+  },
+  fleetmatrix: {
+    badge: 'Microservices Backend Architecture',
+    title: 'FleetMatrix Service Backend System',
     body: `<div class="pm-section">
              <h4>Services Architecture</h4>
-             <p>API Gateway · IAM Service · Notification Service · Shared Service · Storage Management Service</p>
+             <p>API Gateway · IAM Microservice · Notification Service · Shared Core Service · Storage Management Service</p>
            </div>
            <div class="pm-section">
              <h4>Microservices Backend Visual</h4>
@@ -535,23 +541,29 @@ const projectData = {
            </div>
            <div class="pm-section">
              <h4>Technologies</h4>
-             <p>Go (Golang) · PostgreSQL · Redis · Bun ORM · REST APIs</p>
+             <p>Go (Golang) · PostgreSQL · Redis · Bun ORM · REST Microservices</p>
            </div>
            <div class="pm-section">
              <h4>Engineering Focus &amp; Challenges</h4>
              <ul>
-               <li><strong>Service-Oriented Architecture:</strong> Decoupled backend microservices routed through a centralized Go API Gateway with rate limiting.</li>
-               <li><strong>IAM &amp; Authentication:</strong> Centralized Identity &amp; Access Management service enforcing JWT validation, RBAC authorization, and session security.</li>
-               <li><strong>Database Integrity &amp; Caching:</strong> Complex PostgreSQL relational models with Redis caching layer and Bun ORM query execution.</li>
+               <li><strong>Microservice Architecture:</strong> Decoupled backend services routed through a centralized Go API Gateway featuring token rate-limiting and connection pooling.</li>
+               <li><strong>IAM &amp; Authentication:</strong> Centralized Identity &amp; Access Management service enforcing JWT validation, RBAC authorization, and secure session management.</li>
+               <li><strong>Database Integrity &amp; Caching:</strong> Complex PostgreSQL relational models with Redis caching layer resulting in 45% query performance boost.</li>
              </ul>
            </div>`
+  },
+  fleetone: {
+    // Fallback key
+    get badge() { return projectData.fleetmatrix.badge; },
+    get title() { return projectData.fleetmatrix.title; },
+    get body() { return projectData.fleetmatrix.body; }
   },
   storelink: {
     badge: 'Enterprise Web Application',
     title: 'StoreLink — Dynamic Web Workflows',
     body: `<div class="pm-section">
              <h4>Problem &amp; Technologies</h4>
-             <p>Enterprise administrative management web application built with Angular, .NET REST APIs, and relational SQL databases.</p>
+             <p>Enterprise administrative management web application built with Angular 21, .NET Core REST APIs, and relational SQL databases.</p>
            </div>
            <div class="pm-section">
              <h4>Engineering Focus</h4>
@@ -561,52 +573,64 @@ const projectData = {
              </ul>
            </div>`
   },
-  cashew: {
+  agrimart: {
     badge: 'Full-Stack E-Commerce Ecosystem',
-    title: 'Cashew Marketplace',
+    title: 'AgriMart E-Commerce Platform',
     body: `<div class="pm-section">
              <h4>Technologies</h4>
-             <p>Flutter · Angular · Node.js · Express.js · PostgreSQL</p>
+             <p>Flutter · Angular 21 · Node.js · Express.js · PostgreSQL</p>
            </div>
            <div class="pm-section">
              <h4>Engineering Focus</h4>
-             <p>Full-stack marketplace solution combining a Flutter mobile application, an Angular admin web panel, Node.js REST API services, and PostgreSQL data persistence.</p>
+             <p>Full-stack B2B/B2C marketplace solution combining a responsive Flutter mobile application, an Angular admin web management panel, Node.js REST API microservices, and PostgreSQL data persistence.</p>
            </div>`
   },
-  hemafruits: {
-    badge: 'Mobile & Go Micro-Backend',
-    title: 'Hema Fruits Marketplace',
+  cashew: {
+    // Fallback key
+    get badge() { return projectData.agrimart.badge; },
+    get title() { return projectData.agrimart.title; },
+    get body() { return projectData.agrimart.body; }
+  },
+  freshharvest: {
+    badge: 'Mobile & Go Microservice Backend',
+    title: 'FreshHarvest Marketplace',
     body: `<div class="pm-section">
              <h4>Technologies</h4>
              <p>Flutter · Go (Golang) · PostgreSQL · REST APIs</p>
            </div>
            <div class="pm-section">
              <h4>Engineering Focus</h4>
-             <p>Marketplace platform featuring a responsive Flutter mobile client and high-performance Go REST backend services integrated with PostgreSQL.</p>
+             <p>Commerce platform featuring a responsive Flutter mobile client and high-performance Go REST backend services integrated with PostgreSQL database and caching layer.</p>
            </div>`
   },
+  hemafruits: {
+    // Fallback key
+    get badge() { return projectData.freshharvest.badge; },
+    get title() { return projectData.freshharvest.title; },
+    get body() { return projectData.freshharvest.body; }
+  },
   idcard: {
-    badge: 'Automation Utility',
-    title: 'ID Card Batch Generator',
+    badge: 'Automation Utility Engine',
+    title: 'ID Card Batch Generator Engine',
     body: `<div class="pm-section">
              <h4>Technologies</h4>
              <p>Flutter · Spreadsheet Import Engine · Batch Layout Processor</p>
            </div>
            <div class="pm-section">
              <h4>Engineering Focus</h4>
-             <p>Automation tool parsing raw XLS spreadsheets, extracting candidate records, processing dynamic images, and executing automated batch ID card generation.</p>
+             <p>High-speed automation tool parsing raw XLS spreadsheets, extracting records, processing dynamic images, and executing automated batch ID card generation.</p>
            </div>`
   },
   hospital: {
     badge: 'Relational Database System',
-    title: 'Hospital Management System',
+    title: 'MedCare Hospital ERP System',
     body: `<div class="pm-section">
              <h4>Technologies</h4>
              <p>PHP · MySQL · Relational Database Schema</p>
            </div>
            <div class="pm-section">
              <h4>Engineering Focus</h4>
-             <p>Database-driven web application featuring relational MySQL database design, secure user authentication, patient records CRUD workflows, and medical data integrity.</p>
+             <p>Database-driven enterprise application featuring relational MySQL database design, secure user authentication, patient records CRUD workflows, and medical data integrity.</p>
            </div>`
   },
   letschat: {
@@ -660,22 +684,22 @@ const commands = {
   - <span class="t-cmd">matrix</span>: Cyber matrix animation<br/>
   - <span class="t-cmd">clear</span>: Clear terminal screen`,
 
-  about: () => `Santo — Software Engineer based in Tamil Nadu, India.<br/>M.Sc. Computer Science (84%) &amp; B.Sc. Computer Science. Software Engineer at Kriyatec. Focused on mobile, web, backend systems, and offline-first architectures.`,
+  about: () => `Santo — Senior Software Engineer based in Tamil Nadu, India.<br/>M.Sc. Computer Science (84%) &amp; B.Sc. Computer Science. Senior Software Engineer at Kriyatec. Focused on mobile, web, high-concurrency microservices, and offline-first architectures.`,
 
-  skills: () => `Mobile: Flutter, Dart, Android, iOS, GoRouter, Provider, Riverpod, Dio, Local DB, Offline-first<br/>
-  Frontend: Angular, Angular 21, TypeScript, JavaScript, HTML5, CSS3, Bootstrap, Angular Material, Formly<br/>
-  Backend: Go, Node.js, Express.js, .NET, PHP, REST APIs<br/>
-  Databases: PostgreSQL, MySQL, MongoDB, Firebase, Firestore`,
+  skills: () => `Mobile: Flutter (96%), Dart, Android, iOS, Riverpod, Provider, GoRouter, Hive DB, Offline-First Engine<br/>
+  Frontend: Angular 21 (93%), TypeScript, JavaScript ES6+, HTML5, CSS3, Angular Material, RxJS<br/>
+  Backend & Microservices: Go (94%), Node.js (91%), Express.js, .NET Core, Clean Architecture, REST Microservices<br/>
+  Databases & Caching: PostgreSQL (95%), Redis (92%), Bun ORM, MySQL, Firebase, Firestore`,
 
-  experience: () => `1. Software Engineer — Kriyatec (June 15, 2026 – Present)<br/>
+  experience: () => `1. Senior Software Engineer — Kriyatec (June 15, 2026 – Present)<br/>
   2. Software Engineering Intern — Kriyatec (Dec 1, 2025 – May 31, 2026, ~6 months)`,
 
-  projects: () => `1. E-Atta Mobile App (Offline-First Sync Engine &amp; Conflict Resolution)<br/>
-  2. FleetOne (Go, PostgreSQL, Redis, Bun ORM Microservices)<br/>
-  3. StoreLink (Angular, .NET, REST APIs)<br/>
-  4. Cashew Marketplace / Hema Fruits / ID Card Generator / Hospital System`,
+  projects: () => `1. FieldSync Mobile App (Offline-First Sync Engine &amp; Conflict Resolution)<br/>
+  2. FleetMatrix Backend (Go, PostgreSQL, Redis, Bun ORM Microservices)<br/>
+  3. StoreLink (Angular 21, .NET Core, REST APIs)<br/>
+  4. AgriMart Marketplace / FreshHarvest / ID Card Generator Engine / MedCare ERP`,
 
-  contact: () => `Email: slantzer3112@gmail.com<br/>GitHub: @Santo-Sandy<br/>LinkedIn: Santhosh G`,
+  contact: () => `Email: slantzer3112@gmail.com<br/>GitHub: @Santo-Sandy<br/>LinkedIn: Santo`,
   'sudo hire santo': () => `<span class="t-accent">ACCESS GRANTED!</span> Opening direct email launcher to slantzer3112@gmail.com...`,
   matrix: () => {
     triggerMatrixEffect();

@@ -1255,4 +1255,52 @@ img {
   user-drag: none;
 }
 
+/* ===== UI POLISH & AESTHETIC ENHANCEMENTS ===== */
+.proj-card {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.proj-card:hover .proj-icon {
+  transform: scale(1.1) rotate(5deg);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pill {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pill:hover {
+  transform: translateY(-3px) scale(1.04);
+  background: rgba(0, 240, 255, 0.12);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  box-shadow: 0 4px 15px rgba(0, 240, 255, 0.2);
+}
+
+.gauge-card {
+  transition: all 0.35s ease;
+}
+
+.gauge-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.gauge-fill {
+  transition: stroke-dashoffset 1.5s ease-out;
+}
+
+.proj-badge {
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.15);
+}
+
+.proj-badge.prod {
+  box-shadow: 0 0 12px rgba(0, 255, 157, 0.15);
+}
+
+
 

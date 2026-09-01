@@ -1,62 +1,40 @@
-# 👋 Hi, I'm Santhosh G
+# 👋 Hi, I'm Santo .
 
-🎓 **Student at L.N Government College**  
-♟️ Passionate about logical programming, with a special love for chess and building chess-related projects.
+🎓 **Master of Science in Computer Science (84%)**  
+🚀 **Senior Software Engineer** specializing in mobile, web, and high-concurrency microservices.
 
 ---
 
 ## 📁 Project: It-s-about-me
 
-This repository contains a personal portfolio website built with **HTML**, **CSS**, and **JavaScript**. It showcases profile information, skills, and key projects, with a focus on chess-related logic and coding practice.
+This repository contains my personal developer portfolio built with **HTML5**, **CSS3 (Obsidian Glassmorphic Design)**, and **JavaScript (ES6+)**. It showcases engineering identity, skills, career highlights, interactive terminal, and key project implementations.
 
 ---
 
-## 🧑‍💻 About Me
+## 🧑‍💻 Engineering Identity
 
-- 👨‍🎓 Currently pursuing my studies at **L.N Government College**
-- 💡 I enjoy solving logical problems, especially in the context of chess
-- 🧩 Building smart chess games using **Java** and **XML**
-- 🧐 Always exploring new tech and tools to expand my programming skills
-
----
-
-## 🚀 Tech Stack
-
-- **Languages:**  
-  ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=java&logoColor=white) 
-  ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) 
-  ![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat&logo=php&logoColor=white) 
-  ![C++](https://img.shields.io/badge/C++-00599C?style=flat&logo=c%2B%2B&logoColor=white)
-
-- **Tools & IDEs:**  
-  ![Android Studio](https://img.shields.io/badge/Android%20Studio-3DDC84?style=flat&logo=android-studio&logoColor=white)
-  ![Eclipse](https://img.shields.io/badge/Eclipse-2C2255?style=flat&logo=eclipse-ide&logoColor=white)
-  ![NetBeans](https://img.shields.io/badge/NetBeans-1B6AC6?style=flat&logo=apache-netbeans-ide&logoColor=white)
-  ![XAMPP](https://img.shields.io/badge/XAMPP-FB7A24?style=flat&logo=xampp&logoColor=white)
+- 💡 **Architecting Resilient Systems:** Deep experience building offline-first mobile synchronization engines, microservice API gateways, and distributed database models.
+- ⚙️ **Core Tech Stack:** Flutter, Dart, Go (Golang), Angular 21, TypeScript, Node.js, .NET Core, PostgreSQL, and Redis.
+- 🧩 **Root-Cause Problem Solving:** Tracing complex cross-layer issues across client state management, network protocols, database query efficiency, and infrastructure.
 
 ---
 
-## ♟️ Featured Project
+## 🚀 Key Project Implementations
 
-### Chess Game (Java & XML)
-A logical chess game developed using **Java** and **XML**.  
-- Implements advanced chess logic
-- Designed for both beginners and enthusiasts
-- Built with a focus on clean code and modularity
-
-> _“Chess is the gymnasium of the mind.” – Blaise Pascal_
+- **FieldSync Mobile Application:** Offline-first mobile engine with local transactional DB and multi-user conflict resolution.
+- **FleetMatrix Microservice Backend:** Go microservices architecture with API Gateway, IAM RBAC auth, Redis caching, and PostgreSQL.
+- **StoreLink Enterprise Web:** Modular Angular frontend with reactive RxJS pipelines and .NET REST APIs.
+- **AgriMart E-Commerce Platform:** Full-stack multi-tenant ecosystem spanning Flutter mobile, Angular web admin, Node.js, and PostgreSQL.
 
 ---
 
 ## 📫 Connect With Me
 
-- [GitHub Profile](https://github.com/Santo2711)
-<!-- Add your email, LinkedIn, or other contact links below if desired -->
-<!-- - Email: your.email@example.com -->
-<!-- - LinkedIn: [Your LinkedIn](https://linkedin.com/in/yourprofile) -->
+- **GitHub:** [@Santo-Sandy](https://github.com/Santo-Sandy)
+- **LinkedIn:** [Santo G.](https://www.linkedin.com/in/santhosh-g-584398276)
+- **Email:** slantzer3112@gmail.com
 
 ---
 
-<br/>
+<p align="center"><i>Building resilient software with clean architecture and continuous innovation.</i></p>
 
-<p align="center"><i>Keep learning, keep coding, and enjoy the journey!</i></p>
