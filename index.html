@@ -10,7 +10,11 @@
   <link rel="icon" type="image/jpeg" href="icon.jpeg"/>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="css/variables.css"/>
+  <link rel="stylesheet" href="css/layout.css"/>
+  <link rel="stylesheet" href="css/sections.css"/>
+  <link rel="stylesheet" href="css/games.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
 </head>
 <body>
 
@@ -60,7 +64,7 @@
         <span class="theme-toggle-text">Dark</span>
       </button>
       <a href="mailto:slantzer3112@gmail.com" class="nav-cta magnetic">Hire Me <i class="fas fa-arrow-right"></i></a>
-      <button class="hamburger" id="hamburger" aria-label="Menu">
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
         <span></span><span></span>
       </button>
     </div>
@@ -391,7 +395,7 @@
           </div>
 
           <!-- 6. Developer Tools -->
-          <div class="skill-group reveal" data-category="tools">
+          <div class="skill-group reveal" data-category="frontend tools">
             <h4><span class="sg-dot" style="--c:#ffb703"></span> Developer Tools</h4>
             <div class="skill-pills">
               <span class="pill magnetic">Git</span>
@@ -899,7 +903,7 @@
           <p class="contact-pitch">Open to <strong>Software Developer, Full Stack, &amp; Mobile Engineer</strong> positions leveraging Flutter, React, Angular &amp; Go. Let's create impactful products together!</p>
 
           <!-- Live Quick Message Simulator Form -->
-          <form class="contact-form tilt-card" id="quickContactForm" onsubmit="return false;">
+          <form class="contact-form tilt-card" id="quickContactForm">
             <h3><i class="fas fa-paper-plane"></i> Quick Message</h3>
             <div class="form-group">
               <input type="text" id="contactName" placeholder="Your Name" required/>
@@ -989,7 +993,7 @@
   <!-- PROJECT INSPECT MODAL -->
   <div class="project-modal" id="projectModal" aria-hidden="true">
     <div class="pm-overlay"></div>
-    <div class="pm-content tilt-card">
+    <div class="pm-content">
       <button class="pm-close" id="pmClose">&times;</button>
       <div class="pm-header">
         <span class="pm-badge" id="pmBadge">Project</span>
@@ -1004,6 +1008,20 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script defer src="js/data/portfolio-data.js"></script>
+  <script defer src="js/core/sound.js"></script>
+  <script defer src="js/core/effects.js"></script>
+  <script defer src="js/modules/navigation.js"></script>
+  <script defer src="js/modules/filters-modal.js"></script>
+  <script defer src="js/modules/terminal.js"></script>
+  <script defer src="js/modules/contact.js"></script>
+  <script defer src="js/modules/protection.js"></script>
+  <script defer src="js/games/game-manager.js"></script>
+  <script defer src="js/games/tic-tac-toe.js"></script>
+  <script defer src="js/games/snake.js"></script>
+  <script defer src="js/games/memory-match.js"></script>
+  <script defer src="js/games/game-2048.js"></script>
+  <script defer src="js/games/chess-clock.js"></script>
+  <script defer src="js/main.js"></script>
 </body>
 </html>
