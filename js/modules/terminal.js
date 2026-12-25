@@ -71,14 +71,14 @@
         - <span class="t-cmd">clear</span>: Clear terminal screen`,
 
       about: () =>
-        `Santo — Senior Software Engineer based in Tamil Nadu, India.<br/>M.Sc. Computer Science (84%) &amp; B.Sc. Computer Science. Senior Software Engineer at Kriyatec. Focused on mobile, web, high-concurrency microservices, and offline-first architectures.`,
+        `Santo — Junior Software Engineer based in Tamil Nadu, India.<br/>M.Sc. Computer Science (84%) &amp; B.Sc. Computer Science. Junior Software Engineer at Kriyatec. Focused on mobile, web, high-concurrency microservices, and offline-first architectures.`,
 
       skills: () => `Mobile: Flutter (96%), Dart, Android, iOS, Riverpod, Provider, GoRouter, Hive DB, Offline-First Engine<br/>
         Frontend: Angular 21 (93%), TypeScript, JavaScript ES6+, HTML5, CSS3, Angular Material, RxJS<br/>
         Backend &amp; Microservices: Go (94%), Node.js (91%), Express.js, .NET Core, Clean Architecture, REST Microservices<br/>
         Databases &amp; Caching: PostgreSQL (95%), Redis (92%), Bun ORM, MySQL, Firebase, Firestore`,
 
-      experience: () => `1. Senior Software Engineer — Kriyatec (June 15, 2026 – Present)<br/>
+      experience: () => `1. Junior Software Engineer — Kriyatec (June 15, 2026 – Present)<br/>
         2. Software Engineering Intern — Kriyatec (Dec 1, 2025 – May 31, 2026, ~6 months)`,
 
       projects: () => `1. FieldSync Mobile App (Offline-First Sync Engine &amp; Conflict Resolution)<br/>
