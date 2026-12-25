@@ -10,7 +10,7 @@
     profile: {
       fullName: 'Santhosh G',
       shortName: 'Santo',
-      role: 'Senior Software Engineer',
+      role: 'Junior Software Engineer',
       company: 'Kriyatec',
       location: 'Gummidipoondi, Tamil Nadu, India',
       email: 'slantzer3112@gmail.com',
@@ -18,7 +18,7 @@
       phoneHref: 'tel:+919894789376',
       github: 'https://github.com/Santo-Sandy',
       linkedin: 'https://www.linkedin.com/in/santhosh-g-584398276',
-      availability: 'Open to Senior Full-Stack, Mobile & Backend roles',
+      availability: 'Open to Junior Full-Stack, Mobile & Backend roles',
     },
 
     lenses: {
@@ -27,7 +27,7 @@
         headline: 'Shipping reliable mobile, web, and backend systems at scale.',
         headlineAccent: 'at scale.',
         copy:
-          'Senior Software Engineer at Kriyatec with an M.Sc. in Computer Science (84%). I deliver end-to-end products across Flutter, Angular 21, Go microservices, Node.js, .NET Core, PostgreSQL, and Redis—focused on uptime, faster APIs, and field-ready software that teams depend on.',
+          'Junior Software Engineer at Kriyatec with an M.Sc. in Computer Science (84%). I deliver end-to-end products across Flutter, Angular 21, Go microservices, Node.js, .NET Core, PostgreSQL, and Redis—focused on uptime, faster APIs, and field-ready software that teams depend on.',
         proof: [
           { val: '99.9%', label: 'System Uptime', note: 'Mission-critical field & API platforms' },
           { val: '+45%', label: 'Throughput Gain', note: 'Go gateway, Redis & SQL tuning' },
