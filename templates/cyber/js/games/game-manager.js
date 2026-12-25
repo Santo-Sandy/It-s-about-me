@@ -182,23 +182,49 @@
     }
   }
 
+  function getPreviewPalette() {
+    const light = document.documentElement.classList.contains('light');
+    return light
+      ? { cyan: '#0369a1', violet: '#6d28d9', emerald: '#047857', rose: '#be123c', tileHue: 200 }
+      : { cyan: '#22d3ee', violet: '#a78bfa', emerald: '#10e5a0', rose: '#fb7185', tileHue: 190 };
+  }
+
   function drawPreview(canvasId, drawFn) {
     const canvas = document.getElementById(canvasId);
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     let time = 0;
+    let visible = true;
+    let running = false;
+
     function loop() {
+      if (!visible) {
+        running = false;
+        return;
+      }
+      running = true;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      drawFn(ctx, time);
-      time += 0.05;
+      drawFn(ctx, time, getPreviewPalette());
+      time += 0.045;
       requestAnimationFrame(loop);
     }
-    loop();
+
+    if ('IntersectionObserver' in global) {
+      new IntersectionObserver(
+        (entries) => {
+          visible = entries[0]?.isIntersecting ?? true;
+          if (visible && !running) loop();
+        },
+        { threshold: 0 }
+      ).observe(canvas);
+    } else {
+      loop();
+    }
   }
 
   function initPreviews() {
-    drawPreview('ttt-preview', (ctx) => {
-      ctx.strokeStyle = '#00f0ff';
+    drawPreview('ttt-preview', (ctx, _t, pal) => {
+      ctx.strokeStyle = pal.cyan;
       ctx.lineWidth = 6;
       ctx.lineCap = 'round';
       for (let i = 1; i < 3; i++) {
@@ -211,7 +237,7 @@
         ctx.lineTo(100, 20 + i * 26);
         ctx.stroke();
       }
-      ctx.strokeStyle = '#9d4edd';
+      ctx.strokeStyle = pal.violet;
       ctx.lineWidth = 5;
       ctx.beginPath();
       ctx.moveTo(30, 30);
@@ -219,44 +245,44 @@
       ctx.moveTo(42, 30);
       ctx.lineTo(30, 42);
       ctx.stroke();
-      ctx.strokeStyle = '#00ff9d';
+      ctx.strokeStyle = pal.emerald;
       ctx.beginPath();
       ctx.arc(82, 82, 10, 0, Math.PI * 2);
       ctx.stroke();
     });
 
-    drawPreview('snake-preview', (ctx, t) => {
-      ctx.fillStyle = '#00f0ff';
+    drawPreview('snake-preview', (ctx, t, pal) => {
+      ctx.fillStyle = pal.cyan;
       for (let i = 0; i < 5; i++) {
         ctx.beginPath();
         ctx.arc(30 + i * 12 + Math.sin(t + i) * 3, 60 + Math.cos(t + i) * 3, 7, 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.fillStyle = '#ff0055';
+      ctx.fillStyle = pal.rose;
       ctx.beginPath();
       ctx.arc(95 + Math.sin(t * 6) * 3, 45, 8, 0, Math.PI * 2);
       ctx.fill();
     });
 
-    drawPreview('memory-preview', (ctx, t) => {
-      ctx.fillStyle = '#9d4edd';
+    drawPreview('memory-preview', (ctx, t, pal) => {
+      ctx.fillStyle = pal.violet;
       for (let i = 0; i < 12; i++) {
-        ctx.globalAlpha = Math.sin(t * 3 + i * 0.5) > 0 ? 1 : 0.3;
+        ctx.globalAlpha = Math.sin(t * 3 + i * 0.5) > 0 ? 1 : 0.28;
         ctx.fillRect(15 + (i % 4) * 25, 20 + Math.floor(i / 4) * 25, 20, 20);
         ctx.globalAlpha = 1;
       }
     });
 
-    drawPreview('2048-preview', (ctx) => {
+    drawPreview('2048-preview', (ctx, _t, pal) => {
       const tiles = [2, 4, 8, 16, 32, 64];
       tiles.forEach((_, i) => {
-        ctx.fillStyle = `hsl(${190 + i * 15}, 85%, ${55 - i * 5}%)`;
+        ctx.fillStyle = `hsl(${pal.tileHue + i * 14}, 78%, ${52 - i * 4}%)`;
         ctx.fillRect(15 + i * 16, 50, 14, 14);
       });
     });
 
-    drawPreview('clock-preview', (ctx, t) => {
-      ctx.strokeStyle = '#00f0ff';
+    drawPreview('clock-preview', (ctx, t, pal) => {
+      ctx.strokeStyle = pal.cyan;
       ctx.lineWidth = 5;
       ctx.beginPath();
       ctx.arc(60, 60, 38, 0, Math.PI * 2);
@@ -264,7 +290,7 @@
       ctx.save();
       ctx.translate(60, 60);
       ctx.rotate(t);
-      ctx.strokeStyle = '#00ff9d';
+      ctx.strokeStyle = pal.emerald;
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(0, 0);

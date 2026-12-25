@@ -1,5 +1,5 @@
 /**
- * Tic-Tac-Toe with depth-weighted unbeatable Minimax AI & winning line highlight.
+ * Tic-Tac-Toe with depth-weighted unbeatable Minimax Solver & winning line highlight.
  */
 (function (global) {
   const { games, sfx } = global.Portfolio;
@@ -87,11 +87,11 @@
 
       ctx.fillStyle = '#94a3b8';
       ctx.textAlign = 'center';
-      ctx.fillText(`W:${stats.wins}  D:${stats.draws}  AI:${stats.losses}`, canvas.width / 2, 32);
+      ctx.fillText(`W:${stats.wins}  D:${stats.draws}  O:${stats.losses}`, canvas.width / 2, 32);
 
       ctx.fillStyle = '#00ff9d';
       ctx.textAlign = 'right';
-      ctx.fillText('AI: O', canvas.width - 28, 32);
+      ctx.fillText('CPU: O', canvas.width - 28, 32);
       ctx.textAlign = 'left';
 
       ctx.strokeStyle = 'rgba(0, 240, 255, 0.7)';
@@ -177,8 +177,8 @@
             res.winner === 'Tie'
               ? 'Draw game! Minimax held the line.'
               : res.winner === 'X'
-                ? 'You defeated the AI!'
-                : 'AI won this round.',
+                ? 'You defeated the solver!'
+                : 'Minimax solver won this round.',
           state: res.winner === 'X' ? 'win' : res.winner === 'O' ? 'lose' : 'info',
           buttons: [{ label: 'Play Again', onClick: resetBoard }],
         });
@@ -216,5 +216,5 @@
     };
   }
 
-  games.register('tictactoe', 'Tic-Tac-Toe — Minimax AI', createTicTacToe);
+  games.register('tictactoe', 'Tic-Tac-Toe — Minimax Solver', createTicTacToe);
 })(window);

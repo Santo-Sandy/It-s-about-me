@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Santhosh G (Santo) — Engineering Dossier &amp; Architecture Portfolio</title>
+  <meta name="description" content="Architectural engineering dossier of Santhosh G (Santo) — Junior Software Engineer at Kriyatec specializing in offline-first mobile sync, Go microservices, Angular 21, PostgreSQL, and Redis."/>
+  <meta name="theme-color" content="#fafafa"/>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('dossier_theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#0b0d12' : '#fafafa');
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="icon" type="image/jpeg" href="../../icon.jpeg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/tokens.css"/>
+  <link rel="stylesheet" href="css/layout.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+  <link rel="stylesheet" href="css/sandbox.css"/>
+  <link rel="stylesheet" href="css/motion.css"/>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Top Hairline Scroll Progress Bar -->
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill"></div>
+  </div>
+
+  <!-- Mobile Top Header (< 1024px) -->
+  <header class="mobile-topbar">
+    <a href="#overview" class="mobile-brand">
+      <span class="mono-dot" aria-hidden="true"></span>
+      <span>SANTO // DOSSIER</span>
+    </a>
+    <div class="mobile-controls">
+      <button type="button" class="icon-control" data-open-palette aria-label="Open command palette">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button type="button" class="icon-control" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false">
+        <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+      </button>
+      <button type="button" class="icon-control" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="dossierRail">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer-scrim" id="drawerScrim" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Persistent Left Dossier Rail -->
+    <aside class="dossier-rail" id="dossierRail" aria-label="Portfolio index and identity">
+      <div class="rail-top">
+        <div class="identity-head">
+          <img src="../../profile.jpeg" alt="Santhosh G portrait" class="identity-photo" width="52" height="52"/>
+          <div class="identity-meta">
+            <div class="identity-name">Santhosh G</div>
+            <div class="identity-role">Jr. SWE @ Kriyatec</div>
+          </div>
+        </div>
+
+        <div class="rail-telemetry">
+          <div class="telemetry-cell">
+            <span class="telemetry-label">Local Time</span>
+            <span class="telemetry-val" id="istClock">--:--:-- IST</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">Section</span>
+            <span class="telemetry-val" id="railPos">01 / 06</span>
+          </div>
+        </div>
+
+        <button type="button" class="cmd-trigger" data-open-palette aria-label="Open command palette">
+          <span class="cmd-trigger-left">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span>Quick Jump...</span>
+          </span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+
+        <nav aria-label="Primary sections">
+          <div class="rail-nav-label">Index (Keys 1–6)</div>
+          <div class="rail-nav">
+            <a href="#overview" class="active"><span>Overview &amp; Thesis</span><span class="nav-idx">01</span></a>
+            <a href="#systems"><span>Selected Systems</span><span class="nav-idx">02</span></a>
+            <a href="#matrix"><span>Capability Matrix</span><span class="nav-idx">03</span></a>
+            <a href="#ledger"><span>Career Ledger</span><span class="nav-idx">04</span></a>
+            <a href="#sandbox"><span>Live Sandbox</span><span class="nav-idx">05</span></a>
+            <a href="#inquiry"><span>Direct Inquiry</span><span class="nav-idx">06</span></a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="rail-bottom">
+        <div class="rail-status">
+          <span class="status-square" aria-hidden="true"></span>
+          <span>Available for roles</span>
+        </div>
+        <div class="rail-actions-row">
+          <button type="button" class="theme-pill-toggle rail-util-theme" data-theme-toggle aria-pressed="false" aria-label="Switch theme">
+            <span class="theme-pill-badge" aria-hidden="true">
+              <svg class="theme-icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              <svg class="theme-icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+            </span>
+            <span data-theme-label>Light</span>
+          </button>
+          <button type="button" class="rail-util-btn" onclick="window.print()">
+            <span>Print Brief</span>
+          </button>
+        </div>
+        <div class="rail-links">
+          <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:slantzer3112@gmail.com">Email</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Swiss Architectural Canvas -->
+    <main class="main-canvas" id="main">
+      <!-- 01. OVERVIEW & THESIS -->
+      <section id="overview" class="doc-section surface-band hero-section">
+        <div class="doc-inner">
+          <div class="hero-top-bar hero-enter" style="--hero-delay: 0ms;">
+            <span class="hero-doc-ref" id="heroDocRef"><strong>DOSSIER // SYSTEM ARCHITECTURE</strong> · SANTHOSH G</span>
+            <div class="hero-bar-controls">
+              <div class="lens-switch" role="group" aria-label="Choose reading perspective">
+                <button type="button" class="lens-btn" data-lens="architect" aria-pressed="true">Architect View</button>
+                <button type="button" class="lens-btn" data-lens="recruiter" aria-pressed="false">Recruiter View</button>
+              </div>
+              <button type="button" class="theme-pill-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch theme">
+                <span class="theme-pill-badge" aria-hidden="true">
+                  <svg class="theme-icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                  <svg class="theme-icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+                </span>
+                <span data-theme-label>Light</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-grid">
+            <div>
+              <h1 class="hero-title hero-enter" id="heroTitle" style="--hero-delay: 60ms;">
+                Distributed systems, built to stay <span class="accent-mark">consistent offline.</span>
+              </h1>
+              <p class="hero-copy hero-enter" id="heroCopy" style="--hero-delay: 120ms;">
+                Specializing in local-first mobile sync engines, transactional conflict reconciliation, Go API gateways with centralized IAM/RBAC, Redis cache invalidation strategies, and normalized PostgreSQL schemas engineered for predictable latency under intermittent networks.
+              </p>
+              <div class="hero-actions hero-enter" style="--hero-delay: 180ms;">
+                <a href="#systems" class="btn btn-accent">Inspect Case Studies →</a>
+                <a href="#sandbox" class="btn btn-outline">Run Sync Simulator</a>
+                <button type="button" class="btn btn-ghost" data-copy="slantzer3112@gmail.com" data-copy-label="Email">Copy Email</button>
+              </div>
+            </div>
+
+            <aside class="hero-spec-card hero-enter" style="--hero-delay: 140ms;" aria-label="Engineer specification sheet">
+              <div class="spec-card-head">
+                <span>Engineer Spec</span>
+                <span>REV 2026.12</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-k">Name</span>
+                <span class="spec-v">Santhosh G (Santo)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-k">Role</span>
+                <span class="spec-v">Junior Software Engineer</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-k">Company</span>
+                <span class="spec-v">Kriyatec</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-k">Core Stack</span>
+                <span class="spec-v">Flutter · Go · Angular · PG</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-k">Degree</span>
+                <span class="spec-v">M.Sc. CS (84%)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-k">Location</span>
+                <span class="spec-v">Tamil Nadu, India</span>
+              </div>
+            </aside>
+          </div>
+
+          <div class="proof-strip hero-enter" id="proofStrip" style="--hero-delay: 220ms;"></div>
+          <div class="pillars-grid hero-enter" id="pillarsGrid" style="--hero-delay: 280ms;"></div>
+        </div>
+      </section>
+
+      <!-- 02. SELECTED SYSTEMS (MASTER-DETAIL INDEX) -->
+      <section id="systems" class="doc-section">
+        <div class="doc-inner">
+          <div class="sec-eyebrow">
+            <span class="sec-code">02 // Selected Systems</span>
+            <span>Master–Detail Architecture Index (08 Records)</span>
+          </div>
+          <h2 class="sec-heading anim">Production systems &amp; decision records</h2>
+          <p class="sec-lead anim">Filter by domain or search by stack, then select any row to open its Architecture Dossier with interactive node topology, failure modes, and ADRs.</p>
+
+          <div class="index-toolbar anim">
+            <div class="filter-tabs" role="group" aria-label="Filter systems by domain">
+              <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-tab" data-filter="offline" aria-pressed="false">Offline-First</button>
+              <button type="button" class="filter-tab" data-filter="microservices" aria-pressed="false">Microservices</button>
+              <button type="button" class="filter-tab" data-filter="mobile" aria-pressed="false">Mobile</button>
+              <button type="button" class="filter-tab" data-filter="web" aria-pressed="false">Web</button>
+              <button type="button" class="filter-tab" data-filter="backend" aria-pressed="false">Backend</button>
+              <button type="button" class="filter-tab" data-filter="award" aria-pressed="false">Award</button>
+            </div>
+            <div class="index-search-wrap">
+              <label for="systemsSearch" class="sr-only">Search systems</label>
+              <svg class="index-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="systemsSearch" class="index-search" placeholder="Filter stack (Go, Hive, Redis)"/>
+            </div>
+          </div>
+
+          <div class="systems-table anim">
+            <div class="sys-head-row" aria-hidden="true">
+              <span>No.</span>
+              <span>System &amp; Scope</span>
+              <span>Domain</span>
+              <span>Primary Stack</span>
+              <span>Year</span>
+              <span style="text-align:right;">Dossier</span>
+            </div>
+            <div id="systemsRows"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. CAPABILITY MATRIX -->
+      <section id="matrix" class="doc-section surface-band">
+        <div class="doc-inner">
+          <div class="sec-eyebrow">
+            <span class="sec-code">03 // Capability Matrix</span>
+            <span>Skill Tiers Backed by Shipped Systems</span>
+          </div>
+          <h2 class="sec-heading anim">Technical depth mapped to proof</h2>
+          <p class="sec-lead anim">Select any architectural layer to inspect production fluency and jump directly to the system dossiers that exercised those technologies.</p>
+
+          <div class="matrix-layout anim">
+            <div class="matrix-table" id="matrixRows" role="group" aria-label="Technical capability layers"></div>
+
+            <aside class="matrix-inspector" aria-live="polite">
+              <div class="inspector-head" id="capInspectorHead">LAYER // MOBILE &amp; OFFLINE</div>
+              <div class="inspector-body">
+                <h3 id="capInspectorTitle">Mobile &amp; Offline</h3>
+                <p id="capInspectorSummary"></p>
+                <div class="depth-bars" id="capDepthBars"></div>
+                <div>
+                  <div class="rail-nav-label" style="margin-bottom:0.5rem;">Referenced Systems</div>
+                  <div class="proof-links" id="capProofLinks"></div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. CAREER & ACADEMIC LEDGER -->
+      <section id="ledger" class="doc-section">
+        <div class="doc-inner">
+          <div class="sec-eyebrow">
+            <span class="sec-code">04 // Career Ledger</span>
+            <span>Chronological Roles, Education &amp; Recognition</span>
+          </div>
+          <h2 class="sec-heading anim">Engineering track record</h2>
+          <p class="sec-lead anim">Structured timeline from competitive university foundations through full-time distributed systems and mobile architecture.</p>
+
+          <div class="ledger-list" id="ledgerList"></div>
+          <div class="awards-strip" id="awardsStrip"></div>
+        </div>
+      </section>
+
+      <!-- 05. LIVE ENGINEERING SANDBOX -->
+      <section id="sandbox" class="doc-section surface-band">
+        <div class="doc-inner">
+          <div class="sec-eyebrow">
+            <span class="sec-code">05 // Live Sandbox</span>
+            <span>Interactive Proof-of-Skill Demos</span>
+          </div>
+          <h2 class="sec-heading anim">Test the engineering logic live</h2>
+          <p class="sec-lead anim">Three working state machines modeled directly on production systems in this dossier—run them in your browser with no external calls.</p>
+
+          <div class="sandbox-shell anim">
+            <div class="sandbox-tabs" role="tablist" aria-label="Interactive engineering demos">
+              <button type="button" class="sandbox-tab" role="tab" id="tab-sync" aria-selected="true" aria-controls="panel-sync">01 Offline Conflict Engine</button>
+              <button type="button" class="sandbox-tab" role="tab" id="tab-mm" aria-selected="false" aria-controls="panel-mm" tabindex="-1">02 Minimax Tree Telemetry</button>
+              <button type="button" class="sandbox-tab" role="tab" id="tab-rl" aria-selected="false" aria-controls="panel-rl" tabindex="-1">03 Gateway Rate Limiter</button>
+            </div>
+
+            <!-- Demo 1: Offline Conflict Simulator -->
+            <div class="sandbox-panel active" role="tabpanel" id="panel-sync" aria-labelledby="tab-sync">
+              <p class="sim-intro">Modeled on <strong>FieldSync</strong>: Two supervisors edit <code>Resource X</code> while disconnected. Queue both offline commits, choose a conflict resolution strategy, and reconnect to trace deterministic reconciliation.</p>
+              <div class="sync-grid">
+                <div class="node-panel">
+                  <div class="node-head">
+                    <span class="node-title">Client A · Lead (P2)</span>
+                    <span class="state-chip offline" id="simChipA">OFFLINE</span>
+                  </div>
+                  <label for="simZoneA" class="sr-only">Supervisor A zone assignment</label>
+                  <select id="simZoneA" class="zone-select">
+                    <option value="Zone A">Assign → Zone A</option>
+                    <option value="Zone B">Assign → Zone B</option>
+                    <option value="Zone D">Assign → Zone D</option>
+                  </select>
+                </div>
+                <div class="node-panel">
+                  <div class="node-head">
+                    <span class="node-title">Client B · Field (P1)</span>
+                    <span class="state-chip offline" id="simChipB">OFFLINE</span>
+                  </div>
+                  <label for="simZoneB" class="sr-only">Supervisor B zone assignment</label>
+                  <select id="simZoneB" class="zone-select">
+                    <option value="Zone B" selected>Assign → Zone B</option>
+                    <option value="Zone A">Assign → Zone A</option>
+                    <option value="Zone E">Assign → Zone E</option>
+                  </select>
+                </div>
+                <div class="node-panel">
+                  <div class="node-head">
+                    <span class="node-title">Authoritative Server</span>
+                    <span class="state-chip online" id="simChipSrv">ONLINE v1</span>
+                  </div>
+                  <div class="server-state-val" id="simServerState">Resource X → Zone C (Baseline v1)</div>
+                </div>
+              </div>
+
+              <div class="sim-controls-bar">
+                <div class="strategy-row">
+                  <label for="simStrategy">Strategy</label>
+                  <select id="simStrategy" class="strategy-select">
+                    <option value="lww">Last-Write-Wins (Timestamp)</option>
+                    <option value="priority">Authoritative Priority Lock (P2 &gt; P1)</option>
+                    <option value="manual">Manual Merge Queue (No Overwrite)</option>
+                  </select>
+                </div>
+                <div class="sim-actions">
+                  <button type="button" class="btn btn-outline" id="simQueueBtn">1. Queue Offline Edits</button>
+                  <button type="button" class="btn btn-accent" id="simSyncBtn">2. Reconnect &amp; Sync</button>
+                  <button type="button" class="btn btn-ghost" id="simResetBtn">Reset</button>
+                </div>
+              </div>
+
+              <div class="sim-log" id="simLog" role="log" aria-live="polite" aria-label="Sync reconciliation log"></div>
+            </div>
+
+            <!-- Demo 2: Minimax Game-Tree Solver -->
+            <div class="sandbox-panel" role="tabpanel" id="panel-mm" aria-labelledby="tab-mm">
+              <p class="sim-intro">An unbeatable depth-weighted Minimax solver. Toggle <strong>Show Scores</strong> to inspect how the decision tree evaluates every open cell before your move.</p>
+              <div class="minimax-grid">
+                <div class="ttt-board" id="tttBoard" role="grid" aria-label="Tic-Tac-Toe Minimax board"></div>
+                <div class="mm-side">
+                  <div class="mm-status" id="mmStatus" aria-live="polite">Your turn (X).</div>
+                  <div class="mm-metrics">
+                    <div class="mm-metric"><span>Tree Nodes</span><strong id="mmNodes">0</strong></div>
+                    <div class="mm-metric"><span>Your Wins</span><strong id="mmWins">0</strong></div>
+                    <div class="mm-metric"><span>Draws</span><strong id="mmDraws">0</strong></div>
+                  </div>
+                  <label class="toggle-check">
+                    <input type="checkbox" id="mmShowScores" checked/>
+                    <span>Show Minimax evaluation scores on empty cells</span>
+                  </label>
+                  <div>
+                    <button type="button" class="btn btn-outline" id="mmResetBtn">Reset Board</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Demo 3: API Gateway Rate Limiter -->
+            <div class="sandbox-panel" role="tabpanel" id="panel-rl" aria-labelledby="tab-rl">
+              <p class="sim-intro">Modeled on <strong>FleetMatrix</strong>: Adjust bucket capacity and token refill rate, then trigger single calls or a burst of 5 requests to observe HTTP <code>200</code> vs <code>429</code> throttling.</p>
+              <div class="rl-layout">
+                <div class="bucket-box">
+                  <div class="node-head">
+                    <span class="node-title">Redis Token Bucket</span>
+                    <span class="mono" id="rlAvail" style="font-size:0.74rem;">8/8</span>
+                  </div>
+                  <div class="bucket-tokens" id="rlTokens" aria-label="Available rate limit tokens"></div>
+                  <div class="rl-sliders">
+                    <div class="slider-field">
+                      <label for="rlCapacity"><span>Capacity</span><span id="rlCapacityVal">8</span></label>
+                      <input type="range" id="rlCapacity" min="3" max="14" value="8"/>
+                    </div>
+                    <div class="slider-field">
+                      <label for="rlRefill"><span>Refill Rate</span><span id="rlRefillVal">2/s</span></label>
+                      <input type="range" id="rlRefill" min="1" max="5" value="2"/>
+                    </div>
+                  </div>
+                  <div class="sim-actions">
+                    <button type="button" class="btn btn-outline" id="rlSendOne">Send 1 Request</button>
+                    <button type="button" class="btn btn-accent" id="rlBurst">Burst ×5 Requests</button>
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:1rem;">
+                  <div class="rl-counts">
+                    <div class="rl-count-cell ok"><span>HTTP 200</span><strong id="rlOk">0</strong></div>
+                    <div class="rl-count-cell err"><span>HTTP 429</span><strong id="rlErr">0</strong></div>
+                    <div class="rl-count-cell"><span>Policy</span><strong>Token</strong></div>
+                  </div>
+                  <div class="sim-log" id="rlLog" role="log" aria-live="polite" aria-label="Gateway rate limit log" style="margin-top:0;min-height:175px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. DIRECT INQUIRY -->
+      <section id="inquiry" class="doc-section">
+        <div class="doc-inner">
+          <div class="sec-eyebrow">
+            <span class="sec-code">06 // Direct Inquiry</span>
+            <span>Contact &amp; Availability</span>
+          </div>
+          <h2 class="sec-heading anim">Start a technical conversation</h2>
+          <p class="sec-lead anim">Open to Junior Software Engineer, Full-Stack, Flutter Mobile, and Go Microservices roles. Use direct channels or draft a scoped note below.</p>
+
+          <div class="contact-grid">
+            <div class="direct-list anim">
+              <div class="direct-row">
+                <div>
+                  <span class="direct-label">Email</span>
+                  <a href="mailto:slantzer3112@gmail.com" class="direct-val">slantzer3112@gmail.com</a>
+                </div>
+                <button type="button" class="copy-btn" data-copy="slantzer3112@gmail.com" data-copy-label="Email">Copy</button>
+              </div>
+              <div class="direct-row">
+                <div>
+                  <span class="direct-label">Phone</span>
+                  <a href="tel:+919894789376" class="direct-val">+91 98947 89376</a>
+                </div>
+                <button type="button" class="copy-btn" data-copy="+919894789376" data-copy-label="Phone">Copy</button>
+              </div>
+              <div class="direct-row">
+                <div>
+                  <span class="direct-label">GitHub</span>
+                  <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="direct-val">github.com/Santo-Sandy</a>
+                </div>
+                <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="copy-btn">Open ↗</a>
+              </div>
+              <div class="direct-row">
+                <div>
+                  <span class="direct-label">LinkedIn</span>
+                  <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer" class="direct-val">santhosh-g-584398276</a>
+                </div>
+                <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer" class="copy-btn">Open ↗</a>
+              </div>
+              <div class="direct-row">
+                <div>
+                  <span class="direct-label">Base Location</span>
+                  <span class="direct-val">Gummidipoondi, Tamil Nadu 601201</span>
+                </div>
+              </div>
+            </div>
+
+            <form class="inquiry-form anim" id="inquiryForm" novalidate>
+              <div class="error-summary" id="errorSummary" role="alert" tabindex="-1"></div>
+              <div class="field">
+                <label for="inqName">Your Name</label>
+                <input type="text" id="inqName" name="name" autocomplete="name" required/>
+                <span class="field-error" id="errName"></span>
+              </div>
+              <div class="field">
+                <label for="inqEmail">Email Address</label>
+                <input type="email" id="inqEmail" name="email" autocomplete="email" required/>
+                <span class="field-error" id="errEmail"></span>
+              </div>
+              <div class="field">
+                <label for="inqRole">Role / Discussion Scope</label>
+                <select id="inqRole" name="scope">
+                  <option value="Junior Full-Stack">Junior Full-Stack Engineering</option>
+                  <option value="Flutter Mobile">Flutter / Offline-First Mobile</option>
+                  <option value="Go Backend">Go Microservices &amp; Backend</option>
+                  <option value="Advisory / Freelance">Architecture Review / Collaboration</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="inqMsg">Project or Role Brief</label>
+                <textarea id="inqMsg" name="message" rows="4" required placeholder="Share context, team stack, or timeline..."></textarea>
+                <span class="field-error" id="errMsg"></span>
+              </div>
+              <button type="submit" class="btn btn-primary">Prepare Email Draft →</button>
+              <div class="form-feedback" id="formFeedback" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <footer class="doc-footer">
+        <div class="footer-grid">
+          <span>© 2026 Santhosh G (Santo) · Engineering Dossier</span>
+          <div class="footer-links">
+            <a href="#overview">Top</a>
+            <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="mailto:slantzer3112@gmail.com">Email</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Back-to-Top Hairline Utility -->
+  <button type="button" class="back-top" id="backTop" aria-label="Scroll back to top">
+    <span aria-hidden="true">↑</span>
+    <span id="backTopPct">0%</span>
+    <span>TOP</span>
+  </button>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Slide-Over Architecture Dossier Drawer -->
+  <div class="dossier-backdrop" id="dossierBackdrop" aria-hidden="true">
+    <div class="dossier-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-header">
+        <span class="drawer-kicker" id="drawerKicker">SYSTEM 01</span>
+        <div class="drawer-nav-btns">
+          <button type="button" class="icon-control" id="drawerPrev" aria-label="Previous system">←</button>
+          <button type="button" class="icon-control" id="drawerNext" aria-label="Next system">→</button>
+          <button type="button" class="icon-control" id="drawerClose" aria-label="Close dossier">✕</button>
+        </div>
+      </div>
+      <div class="drawer-body">
+        <div>
+          <h2 class="drawer-title" id="drawerTitle">System Title</h2>
+          <p class="drawer-subtitle" id="drawerSubtitle"></p>
+        </div>
+        <div class="drawer-meta-grid" id="drawerMeta"></div>
+        <div class="drawer-section">
+          <h3>Operational Context</h3>
+          <p id="drawerContext"></p>
+        </div>
+        <div class="drawer-section">
+          <h3>Core Engineering Problem</h3>
+          <p id="drawerProblem"></p>
+        </div>
+        <div class="drawer-section">
+          <h3>Interactive System Topology (Click any node)</h3>
+          <div class="topo-wrap">
+            <div class="topo-nodes" id="topoNodes" role="group" aria-label="Architecture nodes"></div>
+            <div class="topo-detail">
+              <div>
+                <div class="topo-detail-label">Layer Responsibility</div>
+                <p id="topoRole"></p>
+              </div>
+              <div>
+                <div class="topo-detail-label">Key Failure Mode</div>
+                <p id="topoRisk"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="drawer-section">
+          <h3>Architecture Decision Records (ADRs)</h3>
+          <div class="adr-list" id="drawerAdrs"></div>
+        </div>
+        <div class="drawer-section">
+          <h3>Stack &amp; Components</h3>
+          <div class="drawer-tags" id="drawerTags"></div>
+        </div>
+      </div>
+      <div class="drawer-footer">
+        <span class="mono" style="font-size:0.68rem;color:var(--fg-muted);">Keys: ← / → switch · Esc close</span>
+        <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" id="drawerRepo" class="btn btn-primary">View GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal (Ctrl/Cmd + K) -->
+  <div class="palette-backdrop" id="paletteBackdrop" aria-hidden="true">
+    <div class="palette-dialog" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" id="paletteInput" class="palette-input" placeholder="Search dossiers, jump to section, toggle theme..." autocomplete="off"/>
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="palette-list" id="paletteList"></div>
+      <div class="palette-foot">
+        <span>↑↓ Navigate · Enter Select</span>
+        <span>SANTO // DOSSIER</span>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/sandbox.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/motion.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="../../theme-bridge.js"></script>
+</body>
+</html>
