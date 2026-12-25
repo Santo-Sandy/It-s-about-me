@@ -1,7 +1,7 @@
 # 👋 Hi, I'm Santo .
 
 🎓 **Master of Science in Computer Science (84%)**  
-🚀 **Senior Software Engineer** specializing in mobile, web, and high-concurrency microservices.
+🚀 **Junior Software Engineer** specializing in mobile, web, and high-concurrency microservices.
 
 ---
 

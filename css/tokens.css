@@ -1,0 +1,167 @@
+/* ==========================================================================
+   ATELIER FOLIO — WARM EDITORIAL DESIGN TOKENS
+   Ivory (Light) & Espresso (Dark) with Terracotta & Botanical Sage Accents
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Warm Ivory Palette (Light Default) */
+  --bg:           #f6f2ea;
+  --bg-elev:      #fdfbf7;
+  --bg-band:      #ece5d8;
+  --bg-quote:     #1e1a16;
+  --quote-ink:    #f6f0e6;
+  --quote-muted:  #cbbda9;
+  --bg-nav:       rgba(253, 251, 247, 0.86);
+
+  --ink:          #1c1917;
+  --ink-sub:      #44403c;
+  --ink-muted:    #5c554e; /* >= 6.4:1 on #f6f2ea & #fdfbf7 */
+
+  --accent:       #9a3412; /* burnt terracotta, >= 6.4:1 on ivory */
+  --accent-hover: #7c2d12;
+  --accent-soft:  rgba(154, 52, 18, 0.09);
+  --accent-2:     #145345; /* botanical sage-forest, >= 8.2:1 on ivory */
+  --accent-2-soft:rgba(20, 83, 69, 0.09);
+  --on-accent:    #fdfbf7;
+
+  --rule:         rgba(28, 25, 23, 0.13);
+  --rule-strong:  rgba(28, 25, 23, 0.28);
+  --scrim:        rgba(22, 18, 15, 0.54);
+
+  --plate-a:      #efe5d4;
+  --plate-b:      #dde7e2;
+  --plate-c:      #ebe2dc;
+  --plate-d:      #e5e1ea;
+
+  --shadow-nav:   0 10px 30px rgba(28, 25, 23, 0.07);
+  --shadow-soft:  0 18px 46px rgba(28, 25, 23, 0.08);
+  --shadow-sheet: 0 -16px 60px rgba(28, 25, 23, 0.22);
+
+  /* Typography */
+  --font-serif:   'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans:    'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii */
+  --r-sm:   10px;
+  --r-md:   18px;
+  --r-lg:   26px;
+  --r-pill: 999px;
+
+  /* Easing */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --scroll-progress: 0;
+  --spine-progress: 0;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Espresso Night Palette (Dark Mode) */
+  --bg:           #141210;
+  --bg-elev:      #1d1a17;
+  --bg-band:      #24201c;
+  --bg-quote:     #0d0b0a;
+  --quote-ink:    #f5f0e8;
+  --quote-muted:  #b8aea0;
+  --bg-nav:       rgba(29, 26, 23, 0.86);
+
+  --ink:          #f5f0e8;
+  --ink-sub:      #d6cec2;
+  --ink-muted:    #b3a89a; /* >= 6.8:1 on #141210 */
+
+  --accent:       #e38562; /* sunlit terracotta, >= 6.7:1 on #141210 */
+  --accent-hover: #ee9a7b;
+  --accent-soft:  rgba(227, 133, 98, 0.14);
+  --accent-2:     #7cc8a8; /* muted sage, >= 8.4:1 on #141210 */
+  --accent-2-soft:rgba(124, 200, 168, 0.13);
+  --on-accent:    #141210;
+
+  --rule:         rgba(245, 240, 232, 0.13);
+  --rule-strong:  rgba(245, 240, 232, 0.28);
+  --scrim:        rgba(0, 0, 0, 0.68);
+
+  --plate-a:      #2b231d;
+  --plate-b:      #1f2c27;
+  --plate-c:      #292220;
+  --plate-d:      #25232b;
+
+  --shadow-nav:   0 12px 34px rgba(0, 0, 0, 0.42);
+  --shadow-soft:  0 20px 50px rgba(0, 0, 0, 0.45);
+  --shadow-sheet: 0 -18px 64px rgba(0, 0, 0, 0.62);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth crossfade when toggling Light / Dark */
+html.theme-animating,
+html.theme-animating *,
+html.theme-animating *::before,
+html.theme-animating *::after {
+  transition: background-color 320ms ease, color 280ms ease, border-color 300ms ease, fill 280ms ease, stroke 280ms ease !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: none; cursor: pointer; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 1rem;
+  z-index: 1200;
+  padding: 0.6rem 1rem;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.skip-link:focus { top: 1rem; }
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 7px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
