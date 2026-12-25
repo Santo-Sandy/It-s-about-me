@@ -4,9 +4,23 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Santo | Software Engineer Portfolio</title>
-  <meta name="theme-color" content="#060814"/>
-  <meta name="msapplication-navbutton-color" content="#060814"/>
+  <meta name="description" content="Senior Software Engineer portfolio of Santo — Flutter, Angular 21, Go microservices, Node.js, .NET Core, PostgreSQL, Redis, interactive terminal, and mini-games arcade."/>
+  <meta name="theme-color" content="#070b14"/>
+  <meta name="msapplication-navbutton-color" content="#070b14"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var isLight = stored ? stored === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches;
+        if (isLight) {
+          document.documentElement.classList.add('light');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', '#f6f8fc');
+        }
+      } catch (_) {}
+    })();
+  </script>
   <link rel="icon" type="image/jpeg" href="icon.jpeg"/>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
@@ -14,9 +28,27 @@
   <link rel="stylesheet" href="css/layout.css"/>
   <link rel="stylesheet" href="css/sections.css"/>
   <link rel="stylesheet" href="css/games.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
   <link rel="stylesheet" href="css/responsive.css"/>
 </head>
 <body>
+
+  <!-- TOP SCROLL PROGRESS BAR -->
+  <div id="scrollProgress" aria-hidden="true">
+    <div class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- FLOATING DESKTOP SECTION RAIL -->
+  <aside class="section-rail" id="sectionRail" aria-label="Section navigation">
+    <a href="#home" data-label="01 Home" aria-label="Jump to Home"></a>
+    <a href="#about" data-label="02 About" aria-label="Jump to About"></a>
+    <a href="#skills" data-label="03 Skills" aria-label="Jump to Skills"></a>
+    <a href="#experience" data-label="04 Experience" aria-label="Jump to Experience"></a>
+    <a href="#projects" data-label="05 Projects" aria-label="Jump to Projects"></a>
+    <a href="#terminal" data-label="06 Terminal" aria-label="Jump to Terminal"></a>
+    <a href="#games" data-label="07 Games" aria-label="Jump to Games"></a>
+    <a href="#contact" data-label="08 Contact" aria-label="Jump to Contact"></a>
+  </aside>
 
   <!-- SHURIKEN & LASER CURSOR -->
   <div id="shuriken-cursor" aria-hidden="true">
@@ -76,19 +108,19 @@
     <div class="hero-noise"></div>
     <div class="hero-content">
       <div class="hero-left">
-        <div class="hero-badge magnetic">
+        <div class="hero-badge magnetic hero-anim" style="--hero-delay: 40ms;">
           <span class="badge-dot"></span>
           <span>Senior Software Engineer @ Kriyatec</span>
         </div>
         <h1 class="hero-name">
-          <span class="hn-hello">Hello, World! I'm</span>
-          <span class="hn-main">Santo</span>
-          <span class="hn-role"><span id="typed"></span><span class="cursor">|</span></span>
+          <span class="hn-hello hero-anim" style="--hero-delay: 110ms;">Hello, World! I'm</span>
+          <span class="hn-main hero-anim" style="--hero-delay: 180ms;">Santo</span>
+          <span class="hn-role hero-anim" style="--hero-delay: 260ms;"><span id="typed"></span><span class="cursor">|</span></span>
         </h1>
-        <p class="hero-desc">
+        <p class="hero-desc hero-anim" style="--hero-delay: 340ms;">
           Senior Software Engineer architecting high-performance mobile, web, and distributed backend systems with a focus on microservice scalability, offline-first sync engines, and robust relational data models. Experienced across Flutter, Angular 21, Go, Node.js, .NET Core, PostgreSQL, and Redis.
         </p>
-        <div class="hero-stats">
+        <div class="hero-stats hero-anim" style="--hero-delay: 420ms;">
           <div class="stat tilt-card" data-tilt-max="10">
             <span class="stat-num" data-count="84">0</span><span class="stat-plus">%</span>
             <span class="stat-label">M.Sc. CS Mark</span>
@@ -104,7 +136,7 @@
             <span class="stat-label">Degrees</span>
           </div>
         </div>
-        <div class="hero-actions">
+        <div class="hero-actions hero-anim" style="--hero-delay: 500ms;">
           <a href="#projects" class="btn-primary magnetic">
             <span>View Projects</span>
             <div class="btn-glow"></div>
@@ -112,7 +144,7 @@
           <a href="#terminal" class="btn-outline magnetic"><i class="fas fa-terminal"></i> Open Terminal</a>
           <a href="#contact" class="btn-outline magnetic">Let's Talk <i class="fas fa-arrow-up-right-from-square"></i></a>
         </div>
-        <div class="hero-socials">
+        <div class="hero-socials hero-anim" style="--hero-delay: 580ms;">
           <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="social-link magnetic" data-tooltip="GitHub">
             <i class="fab fa-github"></i>
           </a>
@@ -125,7 +157,7 @@
         </div>
       </div>
       <div class="hero-right">
-        <div class="avatar-system tilt-card" data-tilt-max="15">
+        <div class="avatar-system tilt-card hero-anim hero-anim-scale" style="--hero-delay: 260ms;" data-tilt-max="15">
           <div class="avatar-bg-ring"></div>
           <div class="avatar-mid-ring"></div>
           <div class="avatar-frame">
@@ -191,7 +223,7 @@
         <div class="about-cards reveal-right">
           <div class="about-card tilt-card ac-glow">
             <div class="ac-top">
-              <div class="ac-icon"><i class="fas fa-wifi-slash"></i></div>
+              <div class="ac-icon"><i class="fas fa-cloud-arrow-down"></i></div>
               <span class="ac-tag">System Architecture</span>
             </div>
             <h3>Offline-First Systems</h3>
@@ -256,60 +288,60 @@
         <!-- SVG Domain Focus Gauges -->
         <div class="skills-gauges-col reveal-left">
           <div class="gauges-grid">
-            <div class="gauge-card tilt-card" data-category="core mobile">
+            <div class="gauge-card tilt-card reveal-scale" data-category="core mobile">
               <svg class="gauge-svg" viewBox="0 0 100 100">
                 <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
-                <circle class="gauge-fill" cx="50" cy="50" r="40" style="--percent: 96; --color: #7dd3fc;"></circle>
+                <circle class="gauge-fill" cx="50" cy="50" r="40" style="--percent: 96; --color: var(--g-flutter);"></circle>
               </svg>
               <div class="gauge-info">
                 <span class="gauge-val">EXPERT</span>
                 <span class="gauge-name">Flutter &amp; Dart</span>
               </div>
             </div>
-            <div class="gauge-card tilt-card" data-category="core backend">
+            <div class="gauge-card tilt-card reveal-scale" data-category="core backend">
               <svg class="gauge-svg" viewBox="0 0 100 100">
                 <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
-                <circle class="gauge-fill" cx="50" cy="50" r="40" style="--percent: 94; --color: #0bf580;"></circle>
+                <circle class="gauge-fill" cx="50" cy="50" r="40" style="--percent: 94; --color: var(--g-go);"></circle>
               </svg>
               <div class="gauge-info">
                 <span class="gauge-val">EXPERT</span>
                 <span class="gauge-name">Go (Golang)</span>
               </div>
             </div>
-            <div class="gauge-card tilt-card" data-category="core frontend">
+            <div class="gauge-card tilt-card reveal-scale" data-category="core frontend">
               <svg class="gauge-svg" viewBox="0 0 100 100">
                 <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
-                <circle class="gauge-fill" cx="50" cy="50" r="40" style="--percent: 93; --color: #61dafb;"></circle>
+                <circle class="gauge-fill" cx="50" cy="50" r="40" style="--percent: 93; --color: var(--g-angular);"></circle>
               </svg>
               <div class="gauge-info">
                 <span class="gauge-val">EXPERT</span>
                 <span class="gauge-name">Angular &amp; TS</span>
               </div>
             </div>
-            <div class="gauge-card tilt-card" data-category="core backend">
+            <div class="gauge-card tilt-card reveal-scale" data-category="core backend">
               <svg class="gauge-svg" viewBox="0 0 100 100">
                 <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
-                <circle class="gauge-fill" cx="50" cy="50" r="40" style="--percent: 91; --color: #dd0031;"></circle>
+                <circle class="gauge-fill" cx="50" cy="50" r="40" style="--percent: 91; --color: var(--g-node);"></circle>
               </svg>
               <div class="gauge-info">
                 <span class="gauge-val">ADVANCED</span>
                 <span class="gauge-name">Node.js &amp; .NET</span>
               </div>
             </div>
-            <div class="gauge-card tilt-card" data-category="core databases">
+            <div class="gauge-card tilt-card reveal-scale" data-category="core databases">
               <svg class="gauge-svg" viewBox="0 0 100 100">
                 <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
-                <circle class="gauge-fill" cx="50" cy="50" r="40" style="--percent: 95; --color: #00add8;"></circle>
+                <circle class="gauge-fill" cx="50" cy="50" r="40" style="--percent: 95; --color: var(--g-pg);"></circle>
               </svg>
               <div class="gauge-info">
                 <span class="gauge-val">EXPERT</span>
                 <span class="gauge-name">PostgreSQL</span>
               </div>
             </div>
-            <div class="gauge-card tilt-card" data-category="databases">
+            <div class="gauge-card tilt-card reveal-scale" data-category="databases">
               <svg class="gauge-svg" viewBox="0 0 100 100">
                 <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
-                <circle class="gauge-fill" cx="50" cy="50" r="40" style="--percent: 92; --color: #47a248;"></circle>
+                <circle class="gauge-fill" cx="50" cy="50" r="40" style="--percent: 92; --color: var(--g-redis);"></circle>
               </svg>
               <div class="gauge-info">
                 <span class="gauge-val">ADVANCED</span>
@@ -323,7 +355,7 @@
         <div class="skill-cloud-col reveal-right">
           <!-- 1. Core Technologies -->
           <div class="skill-group reveal" data-category="core">
-            <h4><span class="sg-dot" style="--c:#7dd3fc"></span> Core Technologies</h4>
+            <h4><span class="sg-dot" style="--c:var(--g-flutter)"></span> Core Technologies</h4>
             <div class="skill-pills">
               <span class="pill magnetic">Flutter</span>
               <span class="pill magnetic">Dart</span>
@@ -337,7 +369,7 @@
 
           <!-- 2. Mobile -->
           <div class="skill-group reveal" data-category="mobile">
-            <h4><span class="sg-dot" style="--c:#0bf580"></span> Mobile Architecture</h4>
+            <h4><span class="sg-dot" style="--c:var(--g-go)"></span> Mobile Architecture</h4>
             <div class="skill-pills">
               <span class="pill magnetic">Flutter</span>
               <span class="pill magnetic">Dart</span>
@@ -354,7 +386,7 @@
 
           <!-- 3. Backend & APIs -->
           <div class="skill-group reveal" data-category="backend">
-            <h4><span class="sg-dot" style="--c:#fb7185"></span> Backend &amp; Microservices</h4>
+            <h4><span class="sg-dot" style="--c:var(--g-node)"></span> Backend &amp; Microservices</h4>
             <div class="skill-pills">
               <span class="pill magnetic">Go (Golang)</span>
               <span class="pill magnetic">Microservices</span>
@@ -369,7 +401,7 @@
 
           <!-- 4. Databases -->
           <div class="skill-group reveal" data-category="databases">
-            <h4><span class="sg-dot" style="--c:#a855f7"></span> Databases</h4>
+            <h4><span class="sg-dot" style="--c:var(--g-db)"></span> Databases</h4>
             <div class="skill-pills">
               <span class="pill magnetic">PostgreSQL</span>
               <span class="pill magnetic">MySQL</span>
@@ -382,7 +414,7 @@
 
           <!-- 5. Frontend -->
           <div class="skill-group reveal" data-category="frontend">
-            <h4><span class="sg-dot" style="--c:#61dafb"></span> Frontend</h4>
+            <h4><span class="sg-dot" style="--c:var(--g-angular)"></span> Frontend</h4>
             <div class="skill-pills">
               <span class="pill magnetic">Angular</span>
               <span class="pill magnetic">Angular Material</span>
@@ -396,7 +428,7 @@
 
           <!-- 6. Developer Tools -->
           <div class="skill-group reveal" data-category="frontend tools">
-            <h4><span class="sg-dot" style="--c:#ffb703"></span> Developer Tools</h4>
+            <h4><span class="sg-dot" style="--c:var(--g-tools)"></span> Developer Tools</h4>
             <div class="skill-pills">
               <span class="pill magnetic">Git</span>
               <span class="pill magnetic">GitHub</span>
@@ -423,8 +455,8 @@
         <span class="sec-label">// 04 - My Journey</span>
         <h2 class="sec-title">Experience &amp; <span>Education</span></h2>
       </div>
-      <div class="timeline">
-        <div class="tl-line"></div>
+      <div class="timeline" id="timelineTrack">
+        <div class="tl-line"><div class="tl-line-fill"></div></div>
 
         <!-- 1. Kriyatec - Software Engineer -->
         <div class="tl-item reveal">
@@ -988,7 +1020,14 @@
   </footer>
 
   <!-- BACK TO TOP -->
-  <button id="backTop" title="Back to top" class="magnetic"><i class="fas fa-arrow-up"></i></button>
+  <button id="backTop" title="Back to top" aria-label="Back to top" class="magnetic">
+    <svg class="bt-ring" viewBox="0 0 56 56" aria-hidden="true">
+      <circle class="bt-ring-track" cx="28" cy="28" r="25"></circle>
+      <circle class="bt-ring-fill" id="btRingFill" cx="28" cy="28" r="25"></circle>
+    </svg>
+    <span class="bt-pct" id="btPct">0%</span>
+    <i class="fas fa-arrow-up bt-arrow" aria-hidden="true"></i>
+  </button>
 
   <!-- PROJECT INSPECT MODAL -->
   <div class="project-modal" id="projectModal" aria-hidden="true">
