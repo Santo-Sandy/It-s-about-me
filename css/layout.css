@@ -261,6 +261,61 @@
   color: var(--fg);
   background: var(--surface-alt);
 }
+
+/* Prominent Sun/Moon Theme Toggle Button (similar to main branch) */
+.theme-pill-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.72rem 0.25rem 0.28rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-snap);
+}
+.theme-pill-toggle:hover {
+  border-color: var(--accent);
+  background: var(--surface-alt);
+  transform: translateY(-1px);
+}
+.theme-pill-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 380ms var(--ease-arch), background-color var(--dur-fast) ease;
+}
+.theme-pill-toggle:hover .theme-pill-badge {
+  transform: rotate(22deg) scale(1.06);
+}
+.theme-pill-toggle.is-flipping .theme-pill-badge {
+  transform: rotate(360deg) scale(0.88);
+}
+.theme-icon-moon { display: none; }
+.theme-icon-sun  { display: block; }
+:root[data-theme="dark"] .theme-icon-sun  { display: none; }
+:root[data-theme="dark"] .theme-icon-moon { display: block; }
+.hero-bar-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.rail-util-theme {
+  width: 100%;
+  justify-content: flex-start;
+}
 .rail-links {
   display: flex;
   align-items: center;

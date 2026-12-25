@@ -578,18 +578,26 @@
 
   /* Theme Switcher */
   function initTheme() {
+    let flipTimer = null;
+
     function apply(dark, animate = false) {
       if (animate) {
         document.documentElement.classList.add('theme-switching');
-        setTimeout(() => document.documentElement.classList.remove('theme-switching'), 260);
+        document.querySelectorAll('[data-theme-toggle]').forEach((btn) => btn.classList.add('is-flipping'));
+        clearTimeout(flipTimer);
+        flipTimer = setTimeout(() => {
+          document.documentElement.classList.remove('theme-switching');
+          document.querySelectorAll('[data-theme-toggle]').forEach((btn) => btn.classList.remove('is-flipping'));
+        }, 380);
       }
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
       localStorage.setItem('dossier_theme', dark ? 'dark' : 'light');
-      const label = dark ? 'Slate' : 'Paper';
+      const label = dark ? 'Dark' : 'Light';
       document.querySelectorAll('[data-theme-label]').forEach((el) => (el.textContent = label));
       document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
         btn.setAttribute('aria-pressed', String(dark));
-        btn.setAttribute('aria-label', `Switch to ${dark ? 'Paper Light' : 'Slate Dark'} theme`);
+        btn.setAttribute('aria-label', `Switch to ${dark ? 'Light' : 'Dark'} theme`);
+        btn.setAttribute('title', `Switch to ${dark ? 'Light' : 'Dark'} theme`);
       });
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0b0d12' : '#fafafa');
     }
@@ -601,7 +609,7 @@
     Dossier.toggleTheme = () => {
       const nextDark = document.documentElement.getAttribute('data-theme') !== 'dark';
       apply(nextDark, true);
-      showToast(`Theme: ${nextDark ? 'Slate Dark' : 'Paper Light'}`);
+      showToast(`Theme: ${nextDark ? 'Dark (Slate)' : 'Light (Paper)'}`);
     };
 
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {

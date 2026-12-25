@@ -46,7 +46,8 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
       <button type="button" class="icon-control" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
       </button>
       <button type="button" class="icon-control" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="dossierRail">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -106,8 +107,12 @@
           <span>Available for roles</span>
         </div>
         <div class="rail-actions-row">
-          <button type="button" class="rail-util-btn" data-theme-toggle aria-pressed="false">
-            <span data-theme-label>Paper</span>
+          <button type="button" class="theme-pill-toggle rail-util-theme" data-theme-toggle aria-pressed="false" aria-label="Switch theme">
+            <span class="theme-pill-badge" aria-hidden="true">
+              <svg class="theme-icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              <svg class="theme-icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+            </span>
+            <span data-theme-label>Light</span>
           </button>
           <button type="button" class="rail-util-btn" onclick="window.print()">
             <span>Print Brief</span>
@@ -128,9 +133,18 @@
         <div class="doc-inner">
           <div class="hero-top-bar hero-enter" style="--hero-delay: 0ms;">
             <span class="hero-doc-ref" id="heroDocRef"><strong>DOSSIER // SYSTEM ARCHITECTURE</strong> · SANTHOSH G</span>
-            <div class="lens-switch" role="group" aria-label="Choose reading perspective">
-              <button type="button" class="lens-btn" data-lens="architect" aria-pressed="true">Architect View</button>
-              <button type="button" class="lens-btn" data-lens="recruiter" aria-pressed="false">Recruiter View</button>
+            <div class="hero-bar-controls">
+              <div class="lens-switch" role="group" aria-label="Choose reading perspective">
+                <button type="button" class="lens-btn" data-lens="architect" aria-pressed="true">Architect View</button>
+                <button type="button" class="lens-btn" data-lens="recruiter" aria-pressed="false">Recruiter View</button>
+              </div>
+              <button type="button" class="theme-pill-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch theme">
+                <span class="theme-pill-badge" aria-hidden="true">
+                  <svg class="theme-icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                  <svg class="theme-icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+                </span>
+                <span data-theme-label>Light</span>
+              </button>
             </div>
           </div>
 
