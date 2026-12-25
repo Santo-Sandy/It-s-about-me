@@ -14,7 +14,7 @@
     { label: 'JS', color: '#ffb703' },
     { label: 'TS', color: '#61dafb' },
     { label: 'UI', color: '#ff0055' },
-    { label: 'AI', color: '#a855f7' },
+    { label: 'CLI', color: '#a855f7' },
   ];
 
   function createMemoryMatch(ctx, canvas, controls) {

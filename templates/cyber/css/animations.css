@@ -1,0 +1,195 @@
+/* ==========================================================================
+   SCROLL, BOTTOM-TO-TOP, STAGGER & HERO CHOREOGRAPHY ANIMATIONS
+   Uses individual `translate` / `scale` properties so reveal transitions
+   NEVER fight 3D tilt, hover lift, or magnetic button `transform` effects.
+   ========================================================================== */
+
+/* 1. Hero Entrance Choreography (plays cleanly once splash lifts) */
+.hero-anim {
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity 0.78s var(--ease-out-expo),
+    translate 0.85s var(--ease-out-expo),
+    scale 0.85s var(--ease-out-expo);
+  transition-delay: var(--hero-delay, 0ms);
+}
+.hero-anim-scale {
+  scale: 0.9;
+  translate: 0 34px;
+}
+body.is-ready .hero-anim {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+/* 2. Bi-Directional Scroll Reveal System
+   - Scrolling down: elements glide UP from below (+32px -> 0)
+   - Scrolling back up (bottom-to-top): elements glide DOWN smoothly (-24px -> 0)
+   - Uses `translate` and `scale` (separate from `transform` used by tilt/hover) */
+.reveal,
+.reveal-up,
+.reveal-left,
+.reveal-right,
+.reveal-scale,
+.reveal-fade {
+  opacity: 0;
+  will-change: opacity, translate, scale;
+  transition:
+    opacity 0.5s var(--ease-out-expo),
+    translate 0.56s var(--ease-out-expo),
+    scale 0.56s var(--ease-out-expo),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease,
+    background-color 0.3s ease;
+  transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms, 0ms;
+}
+
+.reveal,
+.reveal-up {
+  translate: 0 32px;
+}
+.reveal-left {
+  translate: -34px 10px;
+}
+.reveal-right {
+  translate: 34px 10px;
+}
+.reveal-scale {
+  translate: 0 26px;
+  scale: 0.93;
+}
+.reveal-fade {
+  translate: 0 18px;
+}
+
+/* Alternate resting origin when scrolling back up (bottom-to-top re-entry) */
+.reveal.from-top,
+.reveal-up.from-top {
+  translate: 0 -24px;
+}
+.reveal-left.from-top {
+  translate: -26px -14px;
+}
+.reveal-right.from-top {
+  translate: 26px -14px;
+}
+.reveal-scale.from-top {
+  translate: 0 -18px;
+  scale: 0.95;
+}
+.reveal-fade.from-top {
+  translate: 0 -14px;
+}
+
+/* Visible state */
+.reveal.visible,
+.reveal-up.visible,
+.reveal-left.visible,
+.reveal-right.visible,
+.reveal-scale.visible,
+.reveal-fade.visible {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+/* Reset delay once revealed so interactive hovers remain instant */
+.reveal.settled,
+.reveal-up.settled,
+.reveal-left.settled,
+.reveal-right.settled,
+.reveal-scale.settled,
+.reveal-fade.settled {
+  transition-delay: 0ms;
+}
+
+/* 3. Section Header Split Reveal */
+.sec-header .sec-label {
+  display: inline-block;
+  opacity: 0;
+  translate: -18px 0;
+  transition: opacity 0.55s var(--ease-out-expo), translate 0.65s var(--ease-out-expo);
+}
+.sec-header .sec-title {
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity 0.68s var(--ease-out-expo) 0.08s, translate 0.76s var(--ease-out-expo) 0.08s;
+}
+.sec-header.visible .sec-label,
+.sec-header.visible .sec-title {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* 4. Skill Pills Soft Cascade inside Visible Skill Groups */
+.skill-group .pill {
+  opacity: 0;
+  translate: 0 12px;
+  scale: 0.94;
+  transition:
+    opacity 0.42s var(--ease-out-expo),
+    translate 0.45s var(--ease-out-expo),
+    scale 0.45s var(--ease-out-expo),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s var(--ease-spring);
+  transition-delay: var(--pill-delay, 0ms), var(--pill-delay, 0ms), var(--pill-delay, 0ms), 0ms, 0ms, 0ms, 0ms, 0ms;
+}
+.skill-group.visible .pill {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+.skill-group.settled .pill {
+  transition-delay: 0ms;
+}
+
+/* 5. About Highlights Cascade */
+.about-highlights .ah-item {
+  opacity: 0;
+  translate: -16px 0;
+  transition:
+    opacity 0.5s var(--ease-out-expo),
+    translate 0.55s var(--ease-out-expo),
+    border-color 0.25s ease,
+    transform 0.25s var(--ease-out-expo);
+  transition-delay: var(--ah-delay, 0ms), var(--ah-delay, 0ms), 0ms, 0ms;
+}
+.about-text.visible .ah-item {
+  opacity: 1;
+  translate: 0 0;
+}
+.about-text.settled .ah-item {
+  transition-delay: 0ms;
+}
+
+/* 6. Filter Bar Gentle Lift */
+.filter-bar.visible .filter-btn {
+  animation: filterPop 0.45s var(--ease-spring) backwards;
+  animation-delay: var(--btn-delay, 0ms);
+}
+@keyframes filterPop {
+  from { opacity: 0; translate: 0 12px; scale: 0.92; }
+  to   { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+/* 7. Scroll-Active Card Subtle Lift for Filtered Items */
+.is-filtered-out {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* 8. Scroll Bounce Hint on Bottom-to-Top Reveal (Footer) */
+footer .footer-inner {
+  opacity: 0;
+  translate: 0 22px;
+  transition: opacity 0.65s var(--ease-out-expo), translate 0.72s var(--ease-out-expo);
+}
+footer.visible .footer-inner {
+  opacity: 1;
+  translate: 0 0;
+}

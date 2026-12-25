@@ -34,10 +34,16 @@
 
           if (matches) {
             item.style.display = '';
+            item.classList.remove('from-top');
+            item.classList.add('visible', 'settled');
             // Force reflow so opacity/transform transitions play cleanly from hidden state
             void item.offsetWidth;
             item.style.opacity = '1';
             item.style.transform = '';
+            item.querySelectorAll('.gauge-fill').forEach((fill) => {
+              const pct = fill.style.getPropertyValue('--percent') || '0';
+              fill.style.strokeDashoffset = `calc(251.2 - (251.2 * ${pct}) / 100)`;
+            });
           } else {
             item.style.opacity = '0';
             item.style.transform = hideTransform;

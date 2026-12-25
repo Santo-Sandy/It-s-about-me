@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Santhosh G (Santo) — Portfolio Monograph</title>
+  <meta name="description" content="Editorial portfolio of Santhosh G (Santo), Junior Software Engineer at Kriyatec specializing in Flutter offline-first mobile apps, Go microservices, Angular 21, PostgreSQL, and Redis."/>
+  <meta name="theme-color" content="#f6f2ea"/>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('atelier_theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', dark ? '#141210' : '#f6f2ea');
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="icon" type="image/jpeg" href="../../icon.jpeg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/tokens.css"/>
+  <link rel="stylesheet" href="css/layout.css"/>
+  <link rel="stylesheet" href="css/editorial.css"/>
+  <link rel="stylesheet" href="css/motion.css"/>
+</head>
+<body>
+  <a href="#story" class="skip-link">Skip to content</a>
+
+  <div class="read-progress" aria-hidden="true">
+    <div class="read-progress-fill"></div>
+  </div>
+
+  <!-- Floating Rounded Magazine Header -->
+  <header class="site-header">
+    <a href="#story" class="wordmark">Santhosh<em>.</em></a>
+
+    <nav class="chapter-nav" aria-label="Chapters">
+      <a href="#story" class="active">Story</a>
+      <a href="#works">Works</a>
+      <a href="#craft">Craft</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="theme-toggle-pill" data-theme-toggle aria-pressed="false" aria-label="Switch theme">
+        <span class="theme-badge-icon" aria-hidden="true">
+          <svg class="ico-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="ico-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        </span>
+        <span class="theme-lbl" data-theme-label>Light</span>
+      </button>
+      <a href="#contact" class="nav-cta-pill">Say Hello</a>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="#story" class="active">Story</a>
+    <a href="#works">Selected Works</a>
+    <a href="#craft">Craft &amp; Sync Storyboard</a>
+    <a href="#journey">Journey</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <!-- CHAPTER 01: COVER STORY -->
+    <section id="story" class="band cover-hero">
+      <div class="wrap cover-grid">
+        <div>
+          <p class="cover-eyebrow cover-in" style="--hd: 40ms;">Junior Software Engineer · Kriyatec</p>
+          <h1 class="cover-headline cover-in" style="--hd: 110ms;">
+            Thoughtful software that stays <em>steady</em> when the signal fades.
+          </h1>
+          <p class="cover-lead cover-in" style="--hd: 190ms;">
+            I'm Santhosh G (Santo), a Junior Software Engineer crafting offline-first Flutter apps, clean Go microservices, Angular 21 dashboards, and resilient PostgreSQL data models from Tamil Nadu, India.
+          </p>
+          <div class="cover-actions cover-in" style="--hd: 260ms;">
+            <a href="#works" class="pill-btn">Explore Selected Works →</a>
+            <a href="#craft" class="text-link">See how offline sync works</a>
+          </div>
+          <div class="cover-meta-row cover-in" style="--hd: 330ms;">
+            <div><strong>Kriyatec</strong>Software Engineer</div>
+            <div><strong>M.Sc. CS (84%)</strong>Univ. of Madras Alumnus</div>
+            <div><strong>Tamil Nadu</strong>India · Remote-friendly</div>
+          </div>
+        </div>
+
+        <figure class="portrait-stage cover-in" style="--hd: 210ms;">
+          <div class="portrait-arch">
+            <img src="../../profile.jpeg" alt="Santhosh G — Junior Software Engineer portrait"/>
+          </div>
+          <figcaption class="portrait-caption">
+            <span>Santhosh G · Santo</span>
+            <span>Vol. 2026</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PULL QUOTE & QUIET PROOF BAND -->
+    <section class="quote-band" aria-label="Engineering philosophy and highlights">
+      <div class="quote-grid">
+        <div class="reveal">
+          <blockquote class="pull-quote">
+            “Good engineering feels quiet on the surface: offline edits persist safely, conflicts resolve clearly, and every API call carries only what matters.”
+          </blockquote>
+          <p class="pull-attr">— Engineering focus across mobile, web &amp; backend layers</p>
+        </div>
+        <div class="quiet-stats reveal">
+          <div>
+            <div class="q-stat-val">99.9%</div>
+            <div class="q-stat-lbl">Platform Uptime Target</div>
+          </div>
+          <div>
+            <div class="q-stat-val">+45%</div>
+            <div class="q-stat-lbl">Gateway Throughput Gain</div>
+          </div>
+          <div>
+            <div class="q-stat-val">−35%</div>
+            <div class="q-stat-lbl">Leaner API Payloads</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02: SELECTED WORKS -->
+    <section id="works" class="band">
+      <div class="wrap">
+        <div class="chapter-kicker reveal">Chapter 02 · Selected Works</div>
+        <h2 class="chapter-title reveal">Systems shaped by real <em>constraints</em></h2>
+        <p class="chapter-intro reveal">Featured case studies presented as editorial spreads—each balancing clear user experience with durable state, caching, and relational integrity.</p>
+
+        <div class="works-filter reveal" role="group" aria-label="Filter projects by focus">
+          <button type="button" class="wf-btn" data-filter="all" aria-pressed="true">All Works</button>
+          <button type="button" class="wf-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
+          <button type="button" class="wf-btn" data-filter="backend" aria-pressed="false">Backend</button>
+          <button type="button" class="wf-btn" data-filter="web" aria-pressed="false">Web</button>
+          <button type="button" class="wf-btn" data-filter="award" aria-pressed="false">Awards</button>
+        </div>
+
+        <div class="spreads-list" id="spreadsList"></div>
+
+        <div class="archive-head reveal">Additional Projects &amp; Archive</div>
+        <div class="archive-grid" id="archiveGrid"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03: CRAFT & INTERACTIVE SYNC STORYBOARD -->
+    <section id="craft" class="band linen">
+      <div class="wrap">
+        <div class="chapter-kicker reveal">Chapter 03 · Craft &amp; Process</div>
+        <h2 class="chapter-title reveal">How the pieces fit <em>together</em></h2>
+        <p class="chapter-intro reveal">Expand any engineering discipline on the left, or walk step by step through the offline-first sync cycle behind FieldSync on the right.</p>
+
+        <div class="craft-grid">
+          <div class="craft-accordion reveal" id="craftAccordion"></div>
+
+          <aside class="storyboard-card reveal" aria-label="Interactive offline-first sync walkthrough">
+            <div class="sb-head">
+              <span class="sb-label" id="sbLabel">Stage 01 / 05</span>
+              <div class="sb-dots" id="sbDots"></div>
+            </div>
+            <div class="sb-visual">
+              <div class="sb-node lit" id="sbLeftBox">
+                <div class="sb-node-name" id="sbLeftName">Client Device</div>
+                <div class="sb-node-state" id="sbLeftState">Write Pending</div>
+              </div>
+              <div class="sb-bridge" id="sbBridge">no signal</div>
+              <div class="sb-node" id="sbRightBox">
+                <div class="sb-node-name" id="sbRightName">Server DB</div>
+                <div class="sb-node-state" id="sbRightState">Baseline v1</div>
+              </div>
+            </div>
+            <h3 class="sb-stage-title" id="sbTitle">Local Action Logged Offline</h3>
+            <p class="sb-stage-desc" id="sbDesc"></p>
+            <div class="sb-controls">
+              <div class="sb-btn-group">
+                <button type="button" class="sb-btn" id="sbPrev">← Prev</button>
+                <button type="button" class="sb-btn" id="sbNext">Next →</button>
+              </div>
+              <button type="button" class="sb-btn" id="sbPlay">Auto-Play</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04: JOURNEY -->
+    <section id="journey" class="band">
+      <div class="wrap">
+        <div class="chapter-kicker reveal">Chapter 04 · Journey</div>
+        <h2 class="chapter-title reveal">Experience, study &amp; <em>recognition</em></h2>
+        <p class="chapter-intro reveal">From competitive university debugging and state-level Android recognition to building production mobile and microservices systems at Kriyatec.</p>
+
+        <div class="journey-spine" id="journeySpine">
+          <div class="journey-spine-fill" aria-hidden="true"></div>
+          <div id="journeyEntries"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05: CONTACT -->
+    <section id="contact" class="band linen">
+      <div class="wrap">
+        <div class="chapter-kicker reveal">Chapter 05 · Correspondence</div>
+        <h2 class="chapter-title reveal">Let's build something <em>dependable</em> together.</h2>
+        <p class="chapter-intro reveal">Open to Junior Software Engineer, Full-Stack, Flutter Mobile, and Go Backend opportunities. Reach out directly or send a short note below.</p>
+
+        <div class="contact-sheet">
+          <div class="reveal">
+            <div class="contact-row">
+              <div>
+                <span class="c-label">Email</span>
+                <a href="mailto:slantzer3112@gmail.com" class="c-val">slantzer3112@gmail.com</a>
+              </div>
+              <button type="button" class="copy-pill" data-copy="slantzer3112@gmail.com" data-copy-label="Email">Copy</button>
+            </div>
+            <div class="contact-row">
+              <div>
+                <span class="c-label">Phone</span>
+                <a href="tel:+919894789376" class="c-val">+91 98947 89376</a>
+              </div>
+              <button type="button" class="copy-pill" data-copy="+919894789376" data-copy-label="Phone">Copy</button>
+            </div>
+            <div class="contact-row">
+              <div>
+                <span class="c-label">GitHub</span>
+                <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="c-val">@Santo-Sandy</a>
+              </div>
+              <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="copy-pill">Visit ↗</a>
+            </div>
+            <div class="contact-row">
+              <div>
+                <span class="c-label">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer" class="c-val">Santhosh G</a>
+              </div>
+              <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer" class="copy-pill">Visit ↗</a>
+            </div>
+            <div class="contact-row">
+              <div>
+                <span class="c-label">Based In</span>
+                <span class="c-val">Gummidipoondi, Tamil Nadu 601201</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="note-form reveal" id="noteForm" novalidate>
+            <div class="note-field">
+              <label for="nName">Your name</label>
+              <input type="text" id="nName" autocomplete="name" placeholder="How should I address you?" required/>
+            </div>
+            <div class="note-field">
+              <label for="nEmail">Email address</label>
+              <input type="email" id="nEmail" autocomplete="email" placeholder="you@company.com" required/>
+            </div>
+            <div class="note-field">
+              <label for="nMsg">Message</label>
+              <textarea id="nMsg" rows="4" placeholder="Tell me a little about the role or project..." required></textarea>
+            </div>
+            <button type="submit" class="pill-btn" style="width:100%;">Send Note →</button>
+            <div class="note-status" id="noteStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-row">
+      <span>© 2026 Santhosh G (Santo) · Crafted with care</span>
+      <nav class="footer-nav" aria-label="Footer links">
+        <a href="#story">Top</a>
+        <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:slantzer3112@gmail.com">Email</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Circular Back-to-Top with Progress Ring -->
+  <button type="button" class="to-top" id="toTop" aria-label="Back to top">
+    <svg class="ring" viewBox="0 0 52 52" aria-hidden="true">
+      <circle class="ring-track" cx="26" cy="26" r="24"></circle>
+      <circle class="ring-fill" id="toTopRing" cx="26" cy="26" r="24"></circle>
+    </svg>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <div class="toast-msg" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Slide-Up Editorial Case Study Sheet -->
+  <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true">
+    <div class="case-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-head">
+        <span class="sheet-kicker" id="sheetKicker">Case Study</span>
+        <button type="button" class="sheet-close" id="sheetClose" aria-label="Close case study">✕</button>
+      </div>
+      <div class="sheet-body">
+        <h2 class="sheet-title" id="sheetTitle">Title</h2>
+        <p class="sheet-sub" id="sheetSub"></p>
+        <div class="sheet-flow" id="sheetFlow" aria-label="System flow"></div>
+        <div class="sheet-block">
+          <h3>Context</h3>
+          <p id="sheetContext"></p>
+        </div>
+        <div class="sheet-block">
+          <h3>Challenge</h3>
+          <p id="sheetChallenge"></p>
+        </div>
+        <div class="sheet-block">
+          <h3>Approach</h3>
+          <p id="sheetSolution"></p>
+        </div>
+        <div class="sheet-block">
+          <h3>Outcome</h3>
+          <p id="sheetOutcome"></p>
+        </div>
+        <div class="spread-tags" id="sheetTags"></div>
+      </div>
+      <div class="sheet-foot">
+        <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="pill-btn" id="sheetRepo">View Repository ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storyboard.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="../../theme-bridge.js"></script>
+</body>
+</html>

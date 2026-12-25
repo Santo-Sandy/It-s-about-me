@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Santo | Software Engineer Portfolio</title>
+  <meta name="description" content="Junior Software Engineer portfolio of Santo — Flutter, Angular 21, Go microservices, Node.js, .NET Core, PostgreSQL, Redis, interactive terminal, and mini-games arcade."/>
+  <meta name="theme-color" content="#070b14"/>
+  <meta name="msapplication-navbutton-color" content="#070b14"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var isLight = stored ? stored === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches;
+        if (isLight) {
+          document.documentElement.classList.add('light');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', '#f6f8fc');
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="icon" type="image/jpeg" href="../../icon.jpeg"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/variables.css"/>
+  <link rel="stylesheet" href="css/layout.css"/>
+  <link rel="stylesheet" href="css/sections.css"/>
+  <link rel="stylesheet" href="css/games.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+</head>
+<body>
+
+  <!-- TOP SCROLL PROGRESS BAR -->
+  <div id="scrollProgress" aria-hidden="true">
+    <div class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- FLOATING DESKTOP SECTION RAIL -->
+  <aside class="section-rail" id="sectionRail" aria-label="Section navigation">
+    <a href="#home" data-label="01 Home" aria-label="Jump to Home"></a>
+    <a href="#about" data-label="02 About" aria-label="Jump to About"></a>
+    <a href="#skills" data-label="03 Skills" aria-label="Jump to Skills"></a>
+    <a href="#experience" data-label="04 Experience" aria-label="Jump to Experience"></a>
+    <a href="#projects" data-label="05 Projects" aria-label="Jump to Projects"></a>
+    <a href="#terminal" data-label="06 Terminal" aria-label="Jump to Terminal"></a>
+    <a href="#games" data-label="07 Games" aria-label="Jump to Games"></a>
+    <a href="#contact" data-label="08 Contact" aria-label="Jump to Contact"></a>
+  </aside>
+
+  <!-- SHURIKEN & LASER CURSOR -->
+  <div id="shuriken-cursor" aria-hidden="true">
+    <div class="shuriken-trail"></div>
+    <div class="shuriken-wrap">
+      <div class="shuriken-blade"></div>
+      <div class="shuriken-core"></div>
+    </div>
+  </div>
+  <div id="shuriken-sparks" aria-hidden="true"></div>
+
+  <!-- SPLASH SCREEN -->
+  <div id="splash">
+    <canvas id="splash-canvas"></canvas>
+    <div class="splash-inner">
+      <div class="splash-logo">
+        <span class="sl-s">S</span><span class="sl-a">A</span><span class="sl-n">N</span><span class="sl-t">T</span><span class="sl-o">O</span>
+      </div>
+      <div class="splash-tagline">Initialising SANTO-OS v2.0<span class="splash-dots"></span></div>
+      <div class="splash-bar"><div class="splash-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#home" class="logo magnetic">
+      <span class="logo-bracket">{</span>santo<span class="logo-accent">.</span><span class="logo-bracket">}</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" data-num="01">Home</a></li>
+      <li><a href="#about" data-num="02">About</a></li>
+      <li><a href="#skills" data-num="03">Skills</a></li>
+      <li><a href="#experience" data-num="04">Experience</a></li>
+      <li><a href="#projects" data-num="05">Projects</a></li>
+      <li><a href="#terminal" data-num="06">Terminal</a></li>
+      <li><a href="#games" data-num="07">Games</a></li>
+      <li><a href="#contact" data-num="08">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn sfx-toggle magnetic" id="sfxToggle" title="Toggle Sound FX" aria-label="Toggle Sound Effects">
+        <i class="fas fa-volume-up" id="sfxIcon"></i>
+      </button>
+      <button class="theme-toggle magnetic" id="themeToggle" title="Switch Theme" aria-label="Toggle color theme" aria-pressed="false">
+        <span class="theme-toggle-icon"><i class="fas fa-moon"></i></span>
+        <span class="theme-toggle-text">Dark</span>
+      </button>
+      <a href="mailto:slantzer3112@gmail.com" class="nav-cta magnetic">Hire Me <i class="fas fa-arrow-right"></i></a>
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-noise"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge magnetic hero-anim" style="--hero-delay: 40ms;">
+          <span class="badge-dot"></span>
+          <span>Junior Software Engineer @ Kriyatec</span>
+        </div>
+        <h1 class="hero-name">
+          <span class="hn-hello hero-anim" style="--hero-delay: 110ms;">Hello, World! I'm</span>
+          <span class="hn-main hero-anim" style="--hero-delay: 180ms;">Santo</span>
+          <span class="hn-role hero-anim" style="--hero-delay: 260ms;"><span id="typed"></span><span class="cursor">|</span></span>
+        </h1>
+        <p class="hero-desc hero-anim" style="--hero-delay: 340ms;">
+          Junior Software Engineer architecting high-performance mobile, web, and distributed backend systems with a focus on microservice scalability, offline-first sync engines, and robust relational data models. Experienced across Flutter, Angular 21, Go, Node.js, .NET Core, PostgreSQL, and Redis.
+        </p>
+        <div class="hero-stats hero-anim" style="--hero-delay: 420ms;">
+          <div class="stat tilt-card" data-tilt-max="10">
+            <span class="stat-num" data-count="84">0</span><span class="stat-plus">%</span>
+            <span class="stat-label">M.Sc. CS Mark</span>
+          </div>
+          <div class="stat-div"></div>
+          <div class="stat tilt-card" data-tilt-max="10">
+            <span class="stat-num" data-count="10">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">Major Projects</span>
+          </div>
+          <div class="stat-div"></div>
+          <div class="stat tilt-card" data-tilt-max="10">
+            <span class="stat-num" data-count="2">0</span>
+            <span class="stat-label">Degrees</span>
+          </div>
+        </div>
+        <div class="hero-actions hero-anim" style="--hero-delay: 500ms;">
+          <a href="#projects" class="btn-primary magnetic">
+            <span>View Projects</span>
+            <div class="btn-glow"></div>
+          </a>
+          <a href="#terminal" class="btn-outline magnetic"><i class="fas fa-terminal"></i> Open Terminal</a>
+          <a href="#contact" class="btn-outline magnetic">Let's Talk <i class="fas fa-arrow-up-right-from-square"></i></a>
+        </div>
+        <div class="hero-socials hero-anim" style="--hero-delay: 580ms;">
+          <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="social-link magnetic" data-tooltip="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer" class="social-link magnetic" data-tooltip="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="mailto:slantzer3112@gmail.com" class="social-link magnetic" data-tooltip="Email">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="avatar-system tilt-card hero-anim hero-anim-scale" style="--hero-delay: 260ms;" data-tilt-max="15">
+          <div class="avatar-bg-ring"></div>
+          <div class="avatar-mid-ring"></div>
+          <div class="avatar-frame">
+            <img src="../../profile.jpeg" alt="Santo" class="avatar-img" onerror="this.style.display='none';document.querySelector('.avatar-initials').style.display='flex'"/>
+            <div class="avatar-initials">SG</div>
+          </div>
+          <div class="avatar-orbit orbit-a">
+            <div class="orbit-chip chip-flutter"><i class="fas fa-mobile-alt"></i> Flutter</div>
+          </div>
+          <div class="avatar-orbit orbit-b">
+            <div class="orbit-chip chip-java"><i class="fas fa-code"></i> Go</div>
+          </div>
+          <div class="avatar-orbit orbit-c">
+            <div class="orbit-chip chip-react"><i class="fab fa-angular"></i> Angular</div>
+          </div>
+          <div class="avatar-orbit orbit-d">
+            <div class="orbit-chip chip-go"><i class="fas fa-cube"></i> .NET</div>
+          </div>
+          <div class="avatar-orbit orbit-e">
+            <div class="orbit-chip chip-mongo"><i class="fas fa-database"></i> PostgreSQL</div>
+          </div>
+          <div class="avatar-status">
+            <span class="pulse-ring"></span>
+            <span class="status-text">Software Engineer @ Kriyatec</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a href="#about" class="scroll-indicator magnetic">
+      <div class="si-line"></div>
+      <span>Scroll Down</span>
+    </a>
+  </section>
+
+  <!-- ABOUT & ENGINEERING HIGHLIGHTS -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-label">// 02 - Who I Am</span>
+        <h2 class="sec-title">Engineering <span>Identity &amp; Highlights</span></h2>
+      </div>
+      <div class="about-layout">
+        <div class="about-text reveal-left">
+          <p class="about-intro">I am <strong>Santo</strong>, a <strong>Junior Software Engineer architecting mobile, web, and distributed backend microservices</strong> with professional experience at <strong>Kriyatec</strong>.</p>
+          <p>Proficient across Flutter, Angular 21, Go (Golang), Node.js, .NET Core, PostgreSQL, and Redis, specializing in high-concurrency microservices, offline-first mobile sync engines, API gateway security, and clean system architecture.</p>
+          <p>I specialize in end-to-end software design across application layers—from reactive client state management to high-throughput REST endpoints, relational schema optimization, distributed caching, and zero-downtime microservices.</p>
+          <p>Demonstrated mastery in diagnostic engineering across complex Flutter/Dart builds, multi-user offline conflict reconciliation, PostgreSQL query tuning, Redis cache invalidation, API rate limiting, and enterprise web frontend performance optimization.</p>
+          <div class="about-highlights">
+            <div class="ah-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Tamil Nadu, India</span>
+            </div>
+            <div class="ah-item">
+              <i class="fas fa-graduation-cap"></i>
+              <span>M.Sc. CS (84%) &amp; B.Sc. CS — Univ. of Madras</span>
+            </div>
+            <div class="ah-item">
+              <i class="fas fa-briefcase"></i>
+              <span>Junior Software Engineer — Kriyatec</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-cards reveal-right">
+          <div class="about-card tilt-card ac-glow">
+            <div class="ac-top">
+              <div class="ac-icon"><i class="fas fa-cloud-arrow-down"></i></div>
+              <span class="ac-tag">System Architecture</span>
+            </div>
+            <h3>Offline-First Systems</h3>
+            <p>Designing applications that continue operating without connectivity and synchronize data safely when connectivity returns.</p>
+          </div>
+          <div class="about-card tilt-card">
+            <div class="ac-top">
+              <div class="ac-icon"><i class="fas fa-sync"></i></div>
+              <span class="ac-tag">Data Engine</span>
+            </div>
+            <h3>Conflict Resolution</h3>
+            <p>Handling concurrent offline operations and reconciling local changes against authoritative server state.</p>
+          </div>
+          <div class="about-card tilt-card">
+            <div class="ac-top">
+              <div class="ac-icon"><i class="fas fa-layer-group"></i></div>
+              <span class="ac-tag">Application Design</span>
+            </div>
+            <h3>Dynamic Architecture</h3>
+            <p>Building dynamic forms, navigation, and workflows rather than hardcoding every application flow.</p>
+          </div>
+          <div class="about-card tilt-card">
+            <div class="ac-top">
+              <div class="ac-icon"><i class="fas fa-server"></i></div>
+              <span class="ac-tag">Backend Services</span>
+            </div>
+            <h3>Backend Systems</h3>
+            <p>Working with Go, Node.js, .NET, REST APIs, PostgreSQL, Redis, and service-oriented backend architectures.</p>
+          </div>
+          <div class="about-card tilt-card">
+            <div class="ac-top">
+              <div class="ac-icon"><i class="fas fa-bug"></i></div>
+              <span class="ac-tag">Problem Solving</span>
+            </div>
+            <h3>Root-Cause Debugging</h3>
+            <p>Tracing failures across UI, state management, APIs, databases, build systems, and infrastructure instead of temporary fixes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section alt">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-label">// 03 - What I Know</span>
+        <h2 class="sec-title">Technical <span>Categorization</span></h2>
+      </div>
+
+      <!-- Skill Category Filter Tabs -->
+      <div class="filter-bar reveal">
+        <button class="filter-btn active magnetic" data-skill-filter="all">All Skills</button>
+        <button class="filter-btn magnetic" data-skill-filter="core">Core Stack</button>
+        <button class="filter-btn magnetic" data-skill-filter="mobile">Mobile</button>
+        <button class="filter-btn magnetic" data-skill-filter="backend">Backend &amp; APIs</button>
+        <button class="filter-btn magnetic" data-skill-filter="databases">Databases</button>
+        <button class="filter-btn magnetic" data-skill-filter="frontend">Frontend &amp; Tools</button>
+      </div>
+
+      <div class="skills-layout">
+        <!-- SVG Domain Focus Gauges -->
+        <div class="skills-gauges-col reveal-left">
+          <div class="gauges-grid">
+            <div class="gauge-card tilt-card reveal-scale" data-category="core mobile">
+              <svg class="gauge-svg" viewBox="0 0 100 100">
+                <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                <circle class="gauge-fill" cx="50" cy="50" r="40" style="--percent: 96; --color: var(--g-flutter);"></circle>
+              </svg>
+              <div class="gauge-info">
+                <span class="gauge-val">EXPERT</span>
+                <span class="gauge-name">Flutter &amp; Dart</span>
+              </div>
+            </div>
+            <div class="gauge-card tilt-card reveal-scale" data-category="core backend">
+              <svg class="gauge-svg" viewBox="0 0 100 100">
+                <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                <circle class="gauge-fill" cx="50" cy="50" r="40" style="--percent: 94; --color: var(--g-go);"></circle>
+              </svg>
+              <div class="gauge-info">
+                <span class="gauge-val">EXPERT</span>
+                <span class="gauge-name">Go (Golang)</span>
+              </div>
+            </div>
+            <div class="gauge-card tilt-card reveal-scale" data-category="core frontend">
+              <svg class="gauge-svg" viewBox="0 0 100 100">
+                <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                <circle class="gauge-fill" cx="50" cy="50" r="40" style="--percent: 93; --color: var(--g-angular);"></circle>
+              </svg>
+              <div class="gauge-info">
+                <span class="gauge-val">EXPERT</span>
+                <span class="gauge-name">Angular &amp; TS</span>
+              </div>
+            </div>
+            <div class="gauge-card tilt-card reveal-scale" data-category="core backend">
+              <svg class="gauge-svg" viewBox="0 0 100 100">
+                <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                <circle class="gauge-fill" cx="50" cy="50" r="40" style="--percent: 91; --color: var(--g-node);"></circle>
+              </svg>
+              <div class="gauge-info">
+                <span class="gauge-val">ADVANCED</span>
+                <span class="gauge-name">Node.js &amp; .NET</span>
+              </div>
+            </div>
+            <div class="gauge-card tilt-card reveal-scale" data-category="core databases">
+              <svg class="gauge-svg" viewBox="0 0 100 100">
+                <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                <circle class="gauge-fill" cx="50" cy="50" r="40" style="--percent: 95; --color: var(--g-pg);"></circle>
+              </svg>
+              <div class="gauge-info">
+                <span class="gauge-val">EXPERT</span>
+                <span class="gauge-name">PostgreSQL</span>
+              </div>
+            </div>
+            <div class="gauge-card tilt-card reveal-scale" data-category="databases">
+              <svg class="gauge-svg" viewBox="0 0 100 100">
+                <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                <circle class="gauge-fill" cx="50" cy="50" r="40" style="--percent: 92; --color: var(--g-redis);"></circle>
+              </svg>
+              <div class="gauge-info">
+                <span class="gauge-val">ADVANCED</span>
+                <span class="gauge-name">Redis &amp; Architecture</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill Pills Column -->
+        <div class="skill-cloud-col reveal-right">
+          <!-- 1. Core Technologies -->
+          <div class="skill-group reveal" data-category="core">
+            <h4><span class="sg-dot" style="--c:var(--g-flutter)"></span> Core Technologies</h4>
+            <div class="skill-pills">
+              <span class="pill magnetic">Flutter</span>
+              <span class="pill magnetic">Dart</span>
+              <span class="pill magnetic">Angular</span>
+              <span class="pill magnetic">TypeScript</span>
+              <span class="pill magnetic">Go</span>
+              <span class="pill magnetic">Node.js</span>
+              <span class="pill magnetic">PostgreSQL</span>
+            </div>
+          </div>
+
+          <!-- 2. Mobile -->
+          <div class="skill-group reveal" data-category="mobile">
+            <h4><span class="sg-dot" style="--c:var(--g-go)"></span> Mobile Architecture</h4>
+            <div class="skill-pills">
+              <span class="pill magnetic">Flutter</span>
+              <span class="pill magnetic">Dart</span>
+              <span class="pill magnetic">Android</span>
+              <span class="pill magnetic">iOS</span>
+              <span class="pill magnetic">Provider</span>
+              <span class="pill magnetic">Riverpod</span>
+              <span class="pill magnetic">GoRouter</span>
+              <span class="pill magnetic">Dio</span>
+              <span class="pill magnetic">Local Persistence</span>
+              <span class="pill magnetic">Offline-First Engine</span>
+            </div>
+          </div>
+
+          <!-- 3. Backend & APIs -->
+          <div class="skill-group reveal" data-category="backend">
+            <h4><span class="sg-dot" style="--c:var(--g-node)"></span> Backend &amp; Microservices</h4>
+            <div class="skill-pills">
+              <span class="pill magnetic">Go (Golang)</span>
+              <span class="pill magnetic">Microservices</span>
+              <span class="pill magnetic">Node.js</span>
+              <span class="pill magnetic">Express.js</span>
+              <span class="pill magnetic">.NET Core</span>
+              <span class="pill magnetic">REST APIs</span>
+              <span class="pill magnetic">Clean Architecture</span>
+              <span class="pill magnetic">Event-Driven Architecture</span>
+            </div>
+          </div>
+
+          <!-- 4. Databases -->
+          <div class="skill-group reveal" data-category="databases">
+            <h4><span class="sg-dot" style="--c:var(--g-db)"></span> Databases</h4>
+            <div class="skill-pills">
+              <span class="pill magnetic">PostgreSQL</span>
+              <span class="pill magnetic">MySQL</span>
+              <span class="pill magnetic">MongoDB</span>
+              <span class="pill magnetic">Redis</span>
+              <span class="pill magnetic">Firebase</span>
+              <span class="pill magnetic">Firestore</span>
+            </div>
+          </div>
+
+          <!-- 5. Frontend -->
+          <div class="skill-group reveal" data-category="frontend">
+            <h4><span class="sg-dot" style="--c:var(--g-angular)"></span> Frontend</h4>
+            <div class="skill-pills">
+              <span class="pill magnetic">Angular</span>
+              <span class="pill magnetic">Angular Material</span>
+              <span class="pill magnetic">Formly</span>
+              <span class="pill magnetic">JavaScript</span>
+              <span class="pill magnetic">HTML5</span>
+              <span class="pill magnetic">CSS3</span>
+              <span class="pill magnetic">Bootstrap</span>
+            </div>
+          </div>
+
+          <!-- 6. Developer Tools -->
+          <div class="skill-group reveal" data-category="frontend tools">
+            <h4><span class="sg-dot" style="--c:var(--g-tools)"></span> Developer Tools</h4>
+            <div class="skill-pills">
+              <span class="pill magnetic">Git</span>
+              <span class="pill magnetic">GitHub</span>
+              <span class="pill magnetic">Docker</span>
+              <span class="pill magnetic">Linux</span>
+              <span class="pill magnetic">Android Studio</span>
+              <span class="pill magnetic">VS Code</span>
+              <span class="pill magnetic">Visual Studio</span>
+              <span class="pill magnetic">DBeaver</span>
+              <span class="pill magnetic">Gradle</span>
+              <span class="pill magnetic">npm</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-label">// 04 - My Journey</span>
+        <h2 class="sec-title">Experience &amp; <span>Education</span></h2>
+      </div>
+      <div class="timeline" id="timelineTrack">
+        <div class="tl-line"><div class="tl-line-fill"></div></div>
+
+        <!-- 1. Kriyatec - Software Engineer -->
+        <div class="tl-item reveal">
+          <div class="tl-dot dot-work"></div>
+          <div class="tl-card tilt-card">
+            <div class="tl-card-header">
+              <div>
+                <span class="tl-badge badge-work">Current Role</span>
+                <h3>Software Engineer</h3>
+                <h4>Kriyatec</h4>
+              </div>
+              <span class="tl-date">June 15, 2026 – Present</span>
+            </div>
+            <ul class="tl-list">
+              <li>Architected and delivered mission-critical mobile and microservices backend platforms with 99.9% uptime, offline transactional database sync, and multi-user conflict resolution.</li>
+              <li>Engineered high-performance Go microservices API Gateway with centralized IAM authentication, Redis token management, and PostgreSQL relational query optimization boosting throughput by 45%.</li>
+              <li>Designed modular Angular 21 web admin panels and scalable Flutter apps utilizing Riverpod state management, offline Hive/SQLite persistence, dynamic form engines, and REST APIs.</li>
+            </ul>
+            <div class="tl-tags">
+              <span>Software Engineer</span><span>Go Microservices</span><span>Flutter</span><span>Angular 21</span><span>Offline-First</span><span>PostgreSQL</span><span>Redis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Kriyatec - Software Engineering Intern -->
+        <div class="tl-item reveal">
+          <div class="tl-dot dot-work"></div>
+          <div class="tl-card tilt-card">
+            <div class="tl-card-header">
+              <div>
+                <span class="tl-badge badge-work">Internship (~6 Months)</span>
+                <h3>Software Engineering Intern</h3>
+                <h4>Kriyatec</h4>
+              </div>
+              <span class="tl-date">Dec 1, 2025 – May 31, 2026</span>
+            </div>
+            <ul class="tl-list">
+              <li>Developed cross-platform mobile app components in Flutter and web applications in Angular integrated with Node.js and .NET backend services.</li>
+              <li>Optimized API response payloads by 35%, implemented secure JWT RBAC authentication, and established robust automated unit testing patterns.</li>
+            </ul>
+            <div class="tl-tags">
+              <span>Software Dev</span><span>Flutter</span><span>Angular</span><span>Node.js</span><span>API Optimization</span><span>Relational DB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. M.Sc. Computer Science -->
+        <div class="tl-item reveal">
+          <div class="tl-dot dot-edu"></div>
+          <div class="tl-card tilt-card">
+            <div class="tl-card-header">
+              <div>
+                <span class="tl-badge badge-edu">Postgraduate Degree</span>
+                <h3>Master of Science in Computer Science</h3>
+                <h4>M.Sc. Computer Science — Completed (84%)</h4>
+              </div>
+              <span class="tl-date">2024 – 2026</span>
+            </div>
+            <ul class="tl-list">
+              <li>Completed Master of Science in Computer Science postgraduate degree with 84% academic mark.</li>
+              <li>Advanced study in software engineering, database systems, distributed architectures, and algorithm design.</li>
+            </ul>
+            <div class="tl-tags">
+              <span>M.Sc. CS</span><span>84%</span><span>Completed Degree</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. B.Sc. Computer Science -->
+        <div class="tl-item reveal">
+          <div class="tl-dot dot-edu"></div>
+          <div class="tl-card tilt-card">
+            <div class="tl-card-header">
+              <div>
+                <span class="tl-badge badge-edu">Undergraduate Degree</span>
+                <h3>Bachelor of Science in Computer Science</h3>
+                <h4>L. N. Government College — University of Madras</h4>
+              </div>
+              <span class="tl-date">Completed June 2024</span>
+            </div>
+            <ul class="tl-list">
+              <li>Completed B.Sc. Computer Science degree at L. N. Government College, University of Madras (June 2024).</li>
+              <li>1st Place — Inter-College Code Debugging Competition. 3rd Place — State-Level Android App Championship.</li>
+            </ul>
+            <div class="tl-tags">
+              <span>B.Sc. CS</span><span>Univ of Madras</span><span>Completed Jun 2024</span><span>State Award</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section alt">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-label">// 05 - What I've Built</span>
+        <h2 class="sec-title">Featured <span>Projects</span></h2>
+      </div>
+
+      <!-- Project Filter Bar -->
+      <div class="filter-bar reveal">
+        <button class="filter-btn active magnetic" data-proj-filter="all">All Projects</button>
+        <button class="filter-btn magnetic" data-proj-filter="mobile">Mobile Apps</button>
+        <button class="filter-btn magnetic" data-proj-filter="web">Web Dashboards</button>
+        <button class="filter-btn magnetic" data-proj-filter="award">Award-Winning</button>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Project 1: FieldSync Mobile Application -->
+        <div class="proj-card proj-featured tilt-card reveal" data-category="mobile award">
+          <div class="proj-number">01</div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div class="proj-icon"><i class="fas fa-sync"></i></div>
+              <div class="proj-links">
+                <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="proj-link magnetic" title="View Source"><i class="fab fa-github"></i></a>
+                <button class="proj-link inspect-btn magnetic" data-proj="fieldsync" title="Inspect Details"><i class="fas fa-search-plus"></i></button>
+              </div>
+            </div>
+            <div class="proj-badge">Offline-First Engine</div>
+            <h3>FieldSync Mobile Application</h3>
+            <p>Enterprise mobile app with offline-first sync engine, field operational assignments, dynamic form renderer, biometric auth, and transactional conflict resolution.</p>
+            <ul class="proj-features">
+              <li><i class="fas fa-check-circle"></i> Offline-First Local Database Transactional Engine</li>
+              <li><i class="fas fa-check-circle"></i> Multi-User Concurrent Conflict Detection &amp; Resolution</li>
+              <li><i class="fas fa-check-circle"></i> Automatic Local / Authoritative Server Reconciliation</li>
+            </ul>
+          </div>
+          <div class="proj-footer">
+            <span>Flutter</span><span>Dart</span><span>REST APIs</span><span>Hive DB</span><span>Riverpod</span>
+          </div>
+        </div>
+
+        <!-- Project 2: FleetMatrix Backend -->
+        <div class="proj-card tilt-card reveal" data-category="web award">
+          <div class="proj-number">02</div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div class="proj-icon"><i class="fas fa-server"></i></div>
+              <div class="proj-links">
+                <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="proj-link magnetic" title="View Source"><i class="fab fa-github"></i></a>
+                <button class="proj-link inspect-btn magnetic" data-proj="fleetmatrix" title="Inspect Details"><i class="fas fa-search-plus"></i></button>
+              </div>
+            </div>
+            <div class="proj-badge prod">Microservices Architecture</div>
+            <h3>FleetMatrix Service Backend</h3>
+            <p>High-throughput Go microservices backend containing API Gateway, IAM Service, Notification Engine, Shared Microservice, and Distributed Storage Management.</p>
+            <ul class="proj-features">
+              <li><i class="fas fa-check-circle"></i> High-Concurrency Go Microservices Architecture</li>
+              <li><i class="fas fa-check-circle"></i> API Gateway with Rate-Limiting &amp; JWT IAM RBAC</li>
+              <li><i class="fas fa-check-circle"></i> PostgreSQL Relational Schema, Redis &amp; Bun ORM</li>
+            </ul>
+          </div>
+          <div class="proj-footer">
+            <span>Go (Golang)</span><span>PostgreSQL</span><span>Redis</span><span>Bun ORM</span><span>Microservices</span>
+          </div>
+        </div>
+
+        <!-- Project 3: StoreLink -->
+        <div class="proj-card tilt-card reveal" data-category="web">
+          <div class="proj-number">03</div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div class="proj-icon"><i class="fab fa-angular"></i></div>
+              <div class="proj-links">
+                <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="proj-link magnetic" title="View Source"><i class="fab fa-github"></i></a>
+                <button class="proj-link inspect-btn magnetic" data-proj="storelink" title="Inspect Details"><i class="fas fa-search-plus"></i></button>
+              </div>
+            </div>
+            <div class="proj-badge prod">Enterprise Web</div>
+            <h3>StoreLink</h3>
+            <p>Angular frontend application integrated with .NET REST APIs featuring role-based workflows, dynamic forms, and backend communication.</p>
+            <ul class="proj-features">
+              <li><i class="fas fa-check-circle"></i> Angular Frontend Architecture</li>
+              <li><i class="fas fa-check-circle"></i> .NET REST API Integration &amp; Forms</li>
+              <li><i class="fas fa-check-circle"></i> Role-Based Workflows &amp; Data App</li>
+            </ul>
+          </div>
+          <div class="proj-footer">
+            <span>Angular</span><span>.NET</span><span>REST APIs</span>
+          </div>
+        </div>
+
+        <!-- Project 4: AgriMart Marketplace -->
+        <div class="proj-card tilt-card reveal" data-category="mobile web">
+          <div class="proj-number">04</div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div class="proj-icon"><i class="fas fa-shopping-bag"></i></div>
+              <div class="proj-links">
+                <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="proj-link magnetic" title="View Source"><i class="fab fa-github"></i></a>
+                <button class="proj-link inspect-btn magnetic" data-proj="agrimart" title="Inspect Details"><i class="fas fa-search-plus"></i></button>
+              </div>
+            </div>
+            <div class="proj-badge prod">Full-Stack Ecosystem</div>
+            <h3>AgriMart E-Commerce Platform</h3>
+            <p>Full-stack B2B/B2C marketplace solution with Flutter mobile application, Angular web management panel, Node.js/Express REST backend, and PostgreSQL database.</p>
+            <ul class="proj-features">
+              <li><i class="fas fa-check-circle"></i> Full-Stack Mobile &amp; Web Admin Dashboard</li>
+              <li><i class="fas fa-check-circle"></i> Node.js &amp; Express High-Throughput REST APIs</li>
+              <li><i class="fas fa-check-circle"></i> PostgreSQL Data Schema &amp; Inventory Pipelines</li>
+            </ul>
+          </div>
+          <div class="proj-footer">
+            <span>Flutter</span><span>Angular</span><span>Node.js</span><span>PostgreSQL</span>
+          </div>
+        </div>
+
+        <!-- Project 5: FreshHarvest Marketplace -->
+        <div class="proj-card tilt-card reveal" data-category="mobile">
+          <div class="proj-number">05</div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div class="proj-icon"><i class="fas fa-leaf"></i></div>
+              <div class="proj-links">
+                <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="proj-link magnetic" title="View Source"><i class="fab fa-github"></i></a>
+                <button class="proj-link inspect-btn magnetic" data-proj="freshharvest" title="Inspect Details"><i class="fas fa-search-plus"></i></button>
+              </div>
+            </div>
+            <div class="proj-badge prod">Mobile &amp; Microservice</div>
+            <h3>FreshHarvest Marketplace</h3>
+            <p>Flutter mobile commerce app for product inventory management and real-time order workflows with Go backend services and PostgreSQL database integration.</p>
+            <ul class="proj-features">
+              <li><i class="fas fa-check-circle"></i> Responsive Flutter Mobile Client UI</li>
+              <li><i class="fas fa-check-circle"></i> Go Backend REST API Microservices</li>
+              <li><i class="fas fa-check-circle"></i> PostgreSQL Database Integration &amp; Caching</li>
+            </ul>
+          </div>
+          <div class="proj-footer">
+            <span>Flutter</span><span>Go (Golang)</span><span>PostgreSQL</span><span>REST APIs</span>
+          </div>
+        </div>
+
+        <!-- Project 6: ID Card Generator -->
+        <div class="proj-card tilt-card reveal" data-category="mobile">
+          <div class="proj-number">06</div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div class="proj-icon"><i class="fas fa-id-card"></i></div>
+              <div class="proj-links">
+                <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="proj-link magnetic" title="View Source"><i class="fab fa-github"></i></a>
+                <button class="proj-link inspect-btn magnetic" data-proj="idcard" title="Inspect Details"><i class="fas fa-search-plus"></i></button>
+              </div>
+            </div>
+            <div class="proj-badge prod">Automation Utility</div>
+            <h3>ID Card Generator</h3>
+            <p>Flutter utility app for XLS spreadsheet import, structured data parsing, image processing, and automated batch ID card generation.</p>
+            <ul class="proj-features">
+              <li><i class="fas fa-check-circle"></i> XLS Spreadsheet Data Import</li>
+              <li><i class="fas fa-check-circle"></i> Structured Batch Data Processing</li>
+              <li><i class="fas fa-check-circle"></i> Automated Layout &amp; Image Handling</li>
+            </ul>
+          </div>
+          <div class="proj-footer">
+            <span>Flutter</span><span>XLS Processing</span><span>Batch Engine</span>
+          </div>
+        </div>
+
+        <!-- Project 7: Hospital Management System -->
+        <div class="proj-card tilt-card reveal" data-category="web">
+          <div class="proj-number">07</div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div class="proj-icon"><i class="fas fa-hospital-user"></i></div>
+              <div class="proj-links">
+                <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="proj-link magnetic" title="View Source"><i class="fab fa-github"></i></a>
+                <button class="proj-link inspect-btn magnetic" data-proj="hospital" title="Inspect Details"><i class="fas fa-search-plus"></i></button>
+              </div>
+            </div>
+            <div class="proj-badge prod">Relational Database</div>
+            <h3>Hospital Management System</h3>
+            <p>Database-driven web application providing user authentication, CRUD operations, hospital management workflows, and relational MySQL database design.</p>
+            <ul class="proj-features">
+              <li><i class="fas fa-check-circle"></i> Relational MySQL Database Design</li>
+              <li><i class="fas fa-check-circle"></i> Authentication &amp; User Access Control</li>
+              <li><i class="fas fa-check-circle"></i> CRUD Workflows &amp; Medical Records</li>
+            </ul>
+          </div>
+          <div class="proj-footer">
+            <span>PHP</span><span>MySQL</span><span>Relational DB</span>
+          </div>
+        </div>
+
+        <!-- Project 8: LetsChat -->
+        <div class="proj-card tilt-card reveal" data-category="mobile award">
+          <div class="proj-number">08</div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <div class="proj-icon"><i class="fas fa-comments"></i></div>
+              <div class="proj-links">
+                <a href="https://github.com/Santo-Sandy/LetsChat" target="_blank" rel="noopener noreferrer" class="proj-link magnetic" title="View Source"><i class="fab fa-github"></i></a>
+                <button class="proj-link inspect-btn magnetic" data-proj="letschat" title="Inspect Details"><i class="fas fa-search-plus"></i></button>
+              </div>
+            </div>
+            <div class="proj-badge">State-Level Winner</div>
+            <h3>LetsChat</h3>
+            <p>Real-time Android messaging app featuring Firebase authentication, push notifications, cloud media storage, and offline queueing. 3rd Place State Championship.</p>
+            <ul class="proj-features">
+              <li><i class="fas fa-check-circle"></i> Firebase Auth &amp; Realtime DB</li>
+              <li><i class="fas fa-check-circle"></i> Push Notifications &amp; Media Sharing</li>
+              <li><i class="fas fa-check-circle"></i> Native Java &amp; XML Layouts</li>
+            </ul>
+          </div>
+          <div class="proj-footer">
+            <span>Java</span><span>XML</span><span>Firebase</span><span>Android</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="projects-more reveal">
+        <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="btn-outline-lg magnetic">
+          <i class="fab fa-github"></i> View All 10+ Projects on GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEVELOPER TERMINAL (SANTO-OS v2.0) -->
+  <section id="terminal" class="section">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-label">// 06 - Interactive Shell</span>
+        <h2 class="sec-title">SANTO-OS <span>CLI Terminal</span></h2>
+      </div>
+
+      <div class="terminal-window reveal tilt-card" data-tilt-max="5">
+        <div class="terminal-bar">
+          <div class="tb-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <div class="tb-title">guest@santo-os: ~ (zsh)</div>
+          <div class="tb-actions">
+            <button id="termClearBtn" title="Clear Terminal"><i class="fas fa-eraser"></i></button>
+          </div>
+        </div>
+
+        <div class="terminal-body" id="termOutput">
+          <div class="term-line sys">
+            <span class="t-accent">SANTO-OS v2.0.26</span> [Kernel x86_64-santo-linux]
+          </div>
+          <div class="term-line sys">
+            Type <span class="t-cmd">help</span> to list available commands or click a chip below.
+          </div>
+        </div>
+
+        <div class="terminal-prompt-bar">
+          <span class="t-user">guest@santo-os</span>:<span class="t-path">~</span>$ 
+          <input type="text" id="termInput" autocomplete="off" spellcheck="false" placeholder="type a command (e.g. help, skills, projects, matrix, sudo hire)..."/>
+        </div>
+
+        <div class="terminal-chips">
+          <button class="t-chip" data-cmd="help">help</button>
+          <button class="t-chip" data-cmd="about">about</button>
+          <button class="t-chip" data-cmd="skills">skills</button>
+          <button class="t-chip" data-cmd="projects">projects</button>
+          <button class="t-chip" data-cmd="contact">contact</button>
+          <button class="t-chip" data-cmd="sudo hire santo">sudo hire santo</button>
+          <button class="t-chip" data-cmd="matrix">matrix</button>
+          <button class="t-chip" data-cmd="clear">clear</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section id="games" class="section alt">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-label">// 07 - Mini Games Arcade</span>
+        <h2 class="sec-title">Play &amp; <span>Test Logic</span></h2>
+      </div>
+      <p class="games-intro reveal">Interactive JS &amp; Canvas mini-games built from scratch to demonstrate algorithms, state management, and smooth rendering.</p>
+      
+      <div class="games-grid">
+
+        <!-- TIC-TAC-TOE -->
+        <div class="game-card tilt-card reveal" data-game="tictactoe">
+          <div class="game-preview">
+            <canvas id="ttt-preview" width="120" height="120"></canvas>
+          </div>
+          <div class="game-info">
+            <div class="gi-top">
+              <h3>Tic-Tac-Toe</h3>
+              <span class="score-badge" id="score-tictactoe">Minimax Duel</span>
+            </div>
+            <p>Test your tactics against an unbeatable Minimax decision tree algorithm.</p>
+            <div class="game-tags"><span>Minimax</span><span>Game Theory</span></div>
+          </div>
+          <button class="game-play-btn magnetic">Play Game <i class="fas fa-play"></i></button>
+        </div>
+
+        <!-- SNAKE -->
+        <div class="game-card tilt-card reveal" data-game="snake">
+          <div class="game-preview">
+            <canvas id="snake-preview" width="120" height="120"></canvas>
+          </div>
+          <div class="game-info">
+            <div class="gi-top">
+              <h3>Snake Neon</h3>
+              <span class="score-badge" id="score-snake">Best: 0</span>
+            </div>
+            <p>Classic snake game rendered on HTML5 Canvas with smooth responsive controls.</p>
+            <div class="game-tags"><span>Canvas 2D</span><span>Physics</span></div>
+          </div>
+          <button class="game-play-btn magnetic">Play Game <i class="fas fa-play"></i></button>
+        </div>
+
+        <!-- MEMORY -->
+        <div class="game-card tilt-card reveal" data-game="memory">
+          <div class="game-preview">
+            <canvas id="memory-preview" width="120" height="120"></canvas>
+          </div>
+          <div class="game-info">
+            <div class="gi-top">
+              <h3>Memory Match</h3>
+              <span class="score-badge" id="score-memory">Best: 0s</span>
+            </div>
+            <p>Flip and match tech icons under pressure to test memory and reactivity.</p>
+            <div class="game-tags"><span>State Machine</span><span>CSS Flip</span></div>
+          </div>
+          <button class="game-play-btn magnetic">Play Game <i class="fas fa-play"></i></button>
+        </div>
+
+        <!-- 2048 -->
+        <div class="game-card tilt-card reveal" data-game="2048">
+          <div class="game-preview">
+            <canvas id="2048-preview" width="120" height="120"></canvas>
+          </div>
+          <div class="game-info">
+            <div class="gi-top">
+              <h3>2048 Neon</h3>
+              <span class="score-badge" id="score-2048">Best: 0</span>
+            </div>
+            <p>Slide and combine matching tiles to reach the legendary 2048 block.</p>
+            <div class="game-tags"><span>Matrix Math</span><span>Grid Logic</span></div>
+          </div>
+          <button class="game-play-btn magnetic">Play Game <i class="fas fa-play"></i></button>
+        </div>
+
+        <!-- CHESS CLOCK -->
+        <div class="game-card tilt-card reveal" data-game="chessclock">
+          <div class="game-preview">
+            <canvas id="clock-preview" width="120" height="120"></canvas>
+          </div>
+          <div class="game-info">
+            <div class="gi-top">
+              <h3>Chess Clock</h3>
+              <span class="score-badge" id="score-chessclock">Duel Timer</span>
+            </div>
+            <p>Dual timer application for rapid blitz chess matches with custom time controls.</p>
+            <div class="game-tags"><span>Precision Timer</span><span>Events</span></div>
+          </div>
+          <button class="game-play-btn magnetic">Play Game <i class="fas fa-play"></i></button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-label">// 08 - Let's Connect</span>
+        <h2 class="sec-title">Get In <span>Touch</span></h2>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-left reveal-left">
+          <p class="contact-pitch">Open to <strong>Software Developer, Full Stack, &amp; Mobile Engineer</strong> positions leveraging Flutter, React, Angular &amp; Go. Let's create impactful products together!</p>
+
+          <!-- Live Quick Message Simulator Form -->
+          <form class="contact-form tilt-card" id="quickContactForm">
+            <h3><i class="fas fa-paper-plane"></i> Quick Message</h3>
+            <div class="form-group">
+              <input type="text" id="contactName" placeholder="Your Name" required/>
+            </div>
+            <div class="form-group">
+              <input type="email" id="contactEmail" placeholder="Your Email Address" required/>
+            </div>
+            <div class="form-group">
+              <textarea id="contactMessage" rows="3" placeholder="Your Message..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary form-submit magnetic" id="contactSubmitBtn">
+              <span>Send Message</span>
+              <i class="fas fa-paper-plane"></i>
+            </button>
+            <div class="form-status" id="formStatus"></div>
+          </form>
+        </div>
+
+        <div class="contact-right reveal-right">
+          <div class="contact-cards">
+            <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="cc tilt-card magnetic">
+              <div class="cc-icon"><i class="fab fa-github"></i></div>
+              <div class="cc-info">
+                <span class="cc-label">GitHub</span>
+                <span class="cc-val">@Santo-Sandy</span>
+              </div>
+              <i class="fas fa-arrow-up-right-from-square cc-arrow"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer" class="cc tilt-card magnetic">
+              <div class="cc-icon cc-li"><i class="fab fa-linkedin-in"></i></div>
+              <div class="cc-info">
+                <span class="cc-label">LinkedIn</span>
+                <span class="cc-val">Santo</span>
+              </div>
+              <i class="fas fa-arrow-up-right-from-square cc-arrow"></i>
+            </a>
+
+            <a href="mailto:slantzer3112@gmail.com" class="cc tilt-card magnetic">
+              <div class="cc-icon cc-mail"><i class="fas fa-envelope"></i></div>
+              <div class="cc-info">
+                <span class="cc-label">Email</span>
+                <span class="cc-val">slantzer3112@gmail.com</span>
+              </div>
+              <i class="fas fa-arrow-up-right-from-square cc-arrow"></i>
+            </a>
+
+            <a href="tel:+919894789376" class="cc tilt-card magnetic">
+              <div class="cc-icon cc-phone"><i class="fas fa-phone"></i></div>
+              <div class="cc-info">
+                <span class="cc-label">Phone</span>
+                <span class="cc-val">+91 98947 89376</span>
+              </div>
+              <i class="fas fa-arrow-up-right-from-square cc-arrow"></i>
+            </a>
+
+            <div class="cc no-link tilt-card">
+              <div class="cc-icon cc-loc"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="cc-info">
+                <span class="cc-label">Location</span>
+                <span class="cc-val">Gummidipoondi, Tamil Nadu 601201</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-logo">{santo.}</span>
+      <p>Crafted with <i class="fas fa-heart"></i> by <strong>Santo</strong> &copy; 2026</p>
+      <div class="footer-socials">
+        <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="magnetic"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer" class="magnetic"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.instagram.com/dead_user_off/" target="_blank" rel="noopener noreferrer" class="magnetic"><i class="fab fa-instagram"></i></a>
+        <a href="mailto:slantzer3112@gmail.com" class="magnetic"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button id="backTop" title="Back to top" aria-label="Back to top" class="magnetic">
+    <svg class="bt-ring" viewBox="0 0 56 56" aria-hidden="true">
+      <circle class="bt-ring-track" cx="28" cy="28" r="25"></circle>
+      <circle class="bt-ring-fill" id="btRingFill" cx="28" cy="28" r="25"></circle>
+    </svg>
+    <span class="bt-pct" id="btPct">0%</span>
+    <i class="fas fa-arrow-up bt-arrow" aria-hidden="true"></i>
+  </button>
+
+  <!-- PROJECT INSPECT MODAL -->
+  <div class="project-modal" id="projectModal" aria-hidden="true">
+    <div class="pm-overlay"></div>
+    <div class="pm-content">
+      <button class="pm-close" id="pmClose">&times;</button>
+      <div class="pm-header">
+        <span class="pm-badge" id="pmBadge">Project</span>
+        <h2 id="pmTitle">Project Title</h2>
+      </div>
+      <div class="pm-body" id="pmBody">
+        <!-- Dynamic content via JS -->
+      </div>
+      <div class="pm-footer" id="pmFooter">
+        <a href="#" id="pmRepoLink" target="_blank" rel="noopener noreferrer" class="btn-primary magnetic"><i class="fab fa-github"></i> View GitHub Repository</a>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="js/data/portfolio-data.js"></script>
+  <script defer src="js/core/sound.js"></script>
+  <script defer src="js/core/effects.js"></script>
+  <script defer src="js/modules/navigation.js"></script>
+  <script defer src="js/modules/filters-modal.js"></script>
+  <script defer src="js/modules/terminal.js"></script>
+  <script defer src="js/modules/contact.js"></script>
+  <script defer src="js/modules/protection.js"></script>
+  <script defer src="js/games/game-manager.js"></script>
+  <script defer src="js/games/tic-tac-toe.js"></script>
+  <script defer src="js/games/snake.js"></script>
+  <script defer src="js/games/memory-match.js"></script>
+  <script defer src="js/games/game-2048.js"></script>
+  <script defer src="js/games/chess-clock.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="../../theme-bridge.js"></script>
+</body>
+</html>
