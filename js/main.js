@@ -1,24 +1,18 @@
 /**
- * Application entry point — initializes all portfolio modules once the DOM is ready.
+ * Application bootstrap for Santo — Engineering Dossier portfolio.
  */
 (function (global) {
-  function bootstrap() {
-    const Portfolio = global.Portfolio;
-    if (!Portfolio) return;
-
-    Portfolio.initAudioUI?.();
-    Portfolio.initEffects?.();
-    Portfolio.initNavigation?.();
-    Portfolio.initFiltersAndModals?.();
-    Portfolio.initTerminal?.();
-    Portfolio.initContactForm?.();
-    Portfolio.games?.init?.();
-    Portfolio.initSourceProtection?.();
+  function boot() {
+    const Dossier = global.Dossier;
+    if (!Dossier) return;
+    Dossier.initUI?.();
+    Dossier.initSandbox?.();
+    Dossier.initMotion?.();
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootstrap);
+    document.addEventListener('DOMContentLoaded', boot);
   } else {
-    bootstrap();
+    boot();
   }
 })(window);
