@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Santhosh G — Aurora Glassmorphism OS</title>
+  <meta name="theme-color" content="#0d0c22"/>
+  <link rel="icon" type="image/png" href="../../assets/logo.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="aurora-stage" aria-hidden="true">
+    <span class="orb o1"></span>
+    <span class="orb o2"></span>
+    <span class="orb o3"></span>
+    <span class="orb o4"></span>
+  </div>
+
+  <!-- Translucent Top Menu Bar -->
+  <header class="glass-menubar">
+    <div class="mb-left">
+      <img src="../../assets/logo.png" alt="" width="20" height="20"/>
+      <strong>SantoOS</strong>
+      <span>Glassmorphism</span>
+    </div>
+    <div class="mb-mid" id="glassClock">--:-- IST</div>
+    <button type="button" class="glass-btn" id="themeToggle" data-theme-toggle aria-pressed="true">
+      <span data-theme-label>Aurora</span>
+    </button>
+  </header>
+
+  <!-- Overlapping Frosted Windows Workspace -->
+  <main class="desktop" id="desktop">
+    <!-- Window 1: Identity Profile -->
+    <section class="g-win is-front" data-win="profile" style="left: 3%; top: 4.5%; width: 390px;">
+      <div class="win-bar" data-drag>
+        <div class="dots"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+        <span>profile.app</span>
+        <span class="win-hint">drag</span>
+      </div>
+      <div class="win-body profile-body">
+        <div class="p-row">
+          <img src="../../assets/portraits/glass.jpg" alt="Santhosh G stylized portrait" class="glass-avatar"/>
+          <div>
+            <h1>Santhosh G</h1>
+            <p class="role">Junior Software Engineer @ Kriyatec</p>
+            <small>Gummidipoondi, TN · M.Sc. CS (84%)</small>
+          </div>
+        </div>
+        <p class="bio">Building concurrent Go APIs (+45% throughput), lean REST contracts (-35% payload), offline-first Flutter apps, and Angular 21 interfaces.</p>
+        <div class="link-pills">
+          <a href="mailto:slantzer3112@gmail.com">Email</a>
+          <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+        <div class="awards">
+          <span>1st · Inter-College Debugging</span>
+          <span>3rd · State Android (LetsChat)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Window 2: Backend Proving Lab — ACID Transaction Isolation -->
+    <section class="g-win" data-win="acid" style="left: 33%; top: 7%; width: 610px;">
+      <div class="win-bar" data-drag>
+        <div class="dots"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+        <span>acid-isolation-lab.sql · backend proof</span>
+        <span class="win-hint">drag</span>
+      </div>
+      <div class="win-body">
+        <div class="acid-controls">
+          <label>Isolation Level
+            <select id="acidLevel" class="glass-select">
+              <option value="ru">READ UNCOMMITTED</option>
+              <option value="rc">READ COMMITTED</option>
+              <option value="rr" selected>REPEATABLE READ</option>
+              <option value="ser">SERIALIZABLE</option>
+            </select>
+          </label>
+          <label>Concurrency Scenario
+            <select id="acidCase" class="glass-select">
+              <option value="dirty">Dirty Read (uncommitted write)</option>
+              <option value="nonrep">Non-Repeatable Read (mid-tx update)</option>
+              <option value="phantom">Phantom Read (range insert)</option>
+              <option value="skew" selected>Write Skew (two doctors on-call)</option>
+            </select>
+          </label>
+          <button type="button" class="glass-btn accent" id="acidRun">Run Tx A &amp; Tx B</button>
+        </div>
+        <div class="acid-matrix" id="acidMatrix"></div>
+        <pre class="acid-trace" id="acidTrace"></pre>
+      </div>
+    </section>
+
+    <!-- Window 3: Projects -->
+    <section class="g-win" data-win="builds" style="left: 6%; top: 47%; width: 510px;">
+      <div class="win-bar" data-drag>
+        <div class="dots"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+        <span>shipped-builds (8)</span>
+        <span class="win-hint">drag</span>
+      </div>
+      <div class="win-body proj-scroll" id="glassProjects"></div>
+    </section>
+
+    <!-- Window 4: Interactive Glass Terminal -->
+    <section class="g-win" data-win="terminal" id="terminal" style="left: 48%; top: 53%; width: 495px;">
+      <div class="win-bar" data-drag>
+        <div class="dots"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+        <span>glass-shell — zsh</span>
+        <button type="button" class="mini-x" id="glassClear">clear</button>
+      </div>
+      <div class="win-body term-body">
+        <div class="g-out" id="glassTermOut">
+          <div>Aurora desktop online. Try <code>help</code>, <code>acid</code>, <code>builds</code>, <code>theme clay</code>, <code>theme neo</code>, or <code>theme liquid</code>.</div>
+        </div>
+        <label class="g-in" for="glassTermInput">
+          <span>glass$</span>
+          <input id="glassTermInput" autocomplete="off" spellcheck="false" placeholder="help | acid | theme light | theme skeuo"/>
+        </label>
+        <div class="g-chips">
+          <button type="button" class="glass-btn" data-g-cmd="acid">acid</button>
+          <button type="button" class="glass-btn" data-g-cmd="theme toggle">theme toggle</button>
+          <button type="button" class="glass-btn" data-g-cmd="theme clay">clay</button>
+          <button type="button" class="glass-btn" data-g-cmd="theme neo">neo</button>
+          <button type="button" class="glass-btn" data-g-cmd="theme skeuo">skeuo</button>
+          <button type="button" class="glass-btn" data-g-cmd="theme liquid">liquid</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Frosted Bottom Dock -->
+  <nav class="glass-dock" aria-label="Focus window">
+    <button type="button" class="dock-item is-active" data-focus="profile">Profile</button>
+    <button type="button" class="dock-item" data-focus="acid">ACID Lab</button>
+    <button type="button" class="dock-item" data-focus="builds">Builds</button>
+    <button type="button" class="dock-item" data-focus="terminal">Shell</button>
+  </nav>
+
+  <script defer src="app.js"></script>
+  <script defer src="../../theme-bridge.js"></script>
+  <script defer src="../../assets/guard.js"></script>
+</body>
+</html>

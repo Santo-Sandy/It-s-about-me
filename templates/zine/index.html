@@ -3,125 +3,57 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>The Santo Dispatch — Zine Broadsheet Portfolio</title>
-  <meta name="description" content="Risograph broadsheet newspaper portfolio of Santhosh G (Santo) — Junior Software Engineer at Kriyatec with multi-column reporting, interactive dispatch lab, and print-desk terminal."/>
-  <meta name="theme-color" content="#f5f0e4"/>
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('zine_theme');
-        var dark = saved ? saved === 'dark' : false;
-        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-      } catch (_) {}
-    })();
-  </script>
+  <title>SANTO // PUNK COLLAGE ZINE</title>
+  <meta name="theme-color" content="#f8f416"/>
   <link rel="icon" type="image/png" href="../../assets/logo.png"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
-  <div class="zn-wrap">
-    <header class="zn-masthead">
-      <div class="zn-meta-bar">
-        <span>VOL. II · ISSUE 09</span>
-        <span>TAMIL NADU, INDIA · 2026</span>
-        <button type="button" class="zn-pill" id="themeToggle" data-theme-toggle aria-pressed="false" aria-label="Switch theme">
-          <span data-theme-label>Newsprint</span>
-        </button>
+  <div class="pz-wrap">
+    <div class="tape-bar">
+      <span>★ CUT-PASTE EDITION #09 ★</span>
+      <button type="button" class="pz-btn" id="themeToggle" data-theme-toggle aria-pressed="false"><span data-theme-label>ACID</span></button>
+    </div>
+
+    <header class="pz-hero">
+      <div class="ransom">
+        <span class="r1">SANTHOSH</span>
+        <span class="r2">BUILDS</span>
+        <span class="r3">BACKENDS!</span>
+        <p class="pz-sub">JUNIOR SOFTWARE ENGINEER @ KRIYATEC · FLUTTER · GO · ANGULAR 21 · REDIS · POSTGRESQL</p>
+        <div class="pz-links">
+          <a href="mailto:slantzer3112@gmail.com">EMAIL ME!</a>
+          <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+        </div>
       </div>
-      <div class="zn-title-row">
-        <img src="../../assets/logo.png" alt="" width="44" height="44" class="zn-logo"/>
-        <h1 class="zn-flag">THE SANTO DISPATCH</h1>
+      <div class="pz-cutout">
+        <img src="../../assets/portraits/zine.jpg" alt="Santhosh G acid risograph portrait"/>
+        <span class="stamp">JR. SWE · 84% MSC</span>
       </div>
-      <p class="zn-tagline">Engineering Notes · Offline-First Mobile · Go Microservices · Angular 21 · PostgreSQL &amp; Redis</p>
     </header>
 
-    <main class="zn-main">
-      <!-- Lead Front Page -->
-      <section class="zn-front">
-        <article class="zn-lead">
-          <span class="zn-kicker">LEAD REPORT · JUNIOR SOFTWARE ENGINEER @ KRIYATEC</span>
-          <h2>Field-ready software built to hold steady when networks blink.</h2>
-          <p class="zn-deck">Santhosh G (Santo) builds dependable mobile and web systems in Tamil Nadu—combining Flutter local-first queues, concurrent Go APIs, and crisp frontend craft.</p>
-          <p class="zn-body">Having completed his M.Sc. in Computer Science with 84% after earning a B.Sc. from the University of Madras, Santhosh joined Kriyatec as a Software Engineering Intern in December 2025 before stepping into his full-time role as Junior Software Engineer in June 2026. His portfolio highlights measurable reliability gains—from +45% throughput on FleetMatrix microservices to -35% smaller API payloads on StoreLink.</p>
-          <div class="zn-links">
-            <a href="mailto:slantzer3112@gmail.com">Write to Desk →</a>
-            <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          </div>
-        </article>
-        <figure class="zn-photo-col">
-          <img src="../../assets/portraits/zine.jpg" alt="Santhosh G portrait in crimson risograph print"/>
-          <figcaption>PRESS PHOTO 01 — Santhosh G, Junior Software Engineer at Kriyatec. Phone: +91 98947 89376.</figcaption>
-        </figure>
-      </section>
+    <section class="pz-lab">
+      <h2>⚡ BACKEND PROOF: READ-REPLICA LAG &amp; CONSISTENCY</h2>
+      <div class="pz-lab-row">
+        <button type="button" class="pz-btn pink" id="pzWrite">1. WRITE Primary (v++)</button>
+        <button type="button" class="pz-btn" id="pzReadRep">2. READ Replica (lagging)</button>
+        <button type="button" class="pz-btn" id="pzReadPin">3. Read-Your-Writes (Primary)</button>
+        <button type="button" class="pz-btn" id="pzCatchUp">Sync Replica</button>
+      </div>
+      <div class="pz-state" id="pzState">PRIMARY: v1 | REPLICA: v1 | STATUS: IN SYNC</div>
+    </section>
 
-      <!-- Multi-column Projects Dispatch -->
-      <section class="zn-rule-sec">
-        <div class="zn-sec-bar"><span>DISPATCHES · 8 SHIPPED BUILDS</span><span>EDITION 2026</span></div>
-        <div class="zn-cols" id="znProjects"></div>
-      </section>
+    <section class="pz-collage" id="pzCards"></section>
 
-      <!-- Interactive Backend/Frontend Newsroom Lab + Classifieds -->
-      <section class="zn-split">
-        <div class="zn-box">
-          <div class="zn-sec-bar"><span>PRESSROOM LOGIC LAB</span><span>INTERACTIVE</span></div>
-          <p class="zn-small">Test how backend validation &amp; frontend recovery handle real traffic events:</p>
-          <div class="zn-lab-btns">
-            <button type="button" class="zn-btn" data-zn-case="sync">Offline Conflict</button>
-            <button type="button" class="zn-btn" data-zn-case="rbac">IAM 403 Check</button>
-            <button type="button" class="zn-btn" data-zn-case="cache">Redis Hit vs Miss</button>
-            <button type="button" class="zn-btn" data-zn-case="retry">Frontend Retry</button>
-          </div>
-          <div class="zn-lab-out" id="znLabOut">Select a dispatch scenario above to read the execution bulletin.</div>
-        </div>
-
-        <aside class="zn-box">
-          <div class="zn-sec-bar"><span>CLASSIFIEDS · STACK &amp; HONORS</span><span>INDEX</span></div>
-          <ul class="zn-classifieds">
-            <li><strong>MOBILE:</strong> Flutter, Dart, Riverpod, Provider, GoRouter, Dio, Hive/SQLite, Java/XML</li>
-            <li><strong>FRONTEND:</strong> Angular 21, TypeScript, RxJS, Formly, HTML5, CSS3</li>
-            <li><strong>BACKEND:</strong> Go, Node.js, Express.js, .NET Core, REST, API Gateway, IAM RBAC</li>
-            <li><strong>DATA:</strong> PostgreSQL, Redis, Bun ORM, MySQL, MongoDB, Firebase, Docker</li>
-            <li><strong>HONORS:</strong> 1st Place Debugging Comp · 3rd Place State Android Championship (LetsChat)</li>
-          </ul>
-        </aside>
-      </section>
-
-      <!-- Print Desk Terminal -->
-      <section class="zn-rule-sec" id="terminal">
-        <div class="zn-sec-bar">
-          <span>PRINT-DESK TELETYPE TERMINAL</span>
-          <button type="button" class="zn-btn zn-btn-sm" id="znTermClear">Clear</button>
-        </div>
-        <div class="zn-term-out" id="znTermOut" aria-live="polite">
-          <div class="zt-line muted">Teletype ready. Enter <code>help</code>, <code>headlines</code>, <code>contact</code>, or <code>theme toggle</code> / <code>theme cyber</code>.</div>
-        </div>
-        <label class="zn-prompt-row" for="znTermInput">
-          <span class="zn-prompt">press&gt;</span>
-          <input type="text" id="znTermInput" autocomplete="off" spellcheck="false" placeholder="help | headlines | contact | theme dark | theme dossier"/>
-        </label>
-        <div class="zn-chips">
-          <button type="button" class="zn-btn zn-btn-sm" data-zn-cmd="help">help</button>
-          <button type="button" class="zn-btn zn-btn-sm" data-zn-cmd="headlines">headlines</button>
-          <button type="button" class="zn-btn zn-btn-sm" data-zn-cmd="contact">contact</button>
-          <button type="button" class="zn-btn zn-btn-sm" data-zn-cmd="theme toggle">theme toggle</button>
-          <button type="button" class="zn-btn zn-btn-sm" data-zn-cmd="theme cyber">theme cyber</button>
-          <button type="button" class="zn-btn zn-btn-sm" data-zn-cmd="theme dossier">theme dossier</button>
-          <button type="button" class="zn-btn zn-btn-sm" data-zn-cmd="theme unix">theme unix</button>
-        </div>
-      </section>
-    </main>
-
-    <footer class="zn-footer">
-      <span>© 2026 THE SANTO DISPATCH · PRINTED IN HTML &amp; CSS</span>
-      <span>GUMMIDIPOONDI · TAMIL NADU · 601201</span>
-    </footer>
+    <section class="pz-term-box" id="terminal">
+      <div class="pz-thead"><span>ZINE SHELL</span><button type="button" class="pz-btn" id="znClear">WIPE</button></div>
+      <div class="pz-out" id="znTermOut"><div>YO! Type help, projects, theme clay, theme glass, theme skeuo!</div></div>
+      <label class="pz-in" for="znTermInput"><span>zine&gt;</span><input id="znTermInput" autocomplete="off" spellcheck="false" placeholder="help | theme clay | theme liquid"/></label>
+    </section>
   </div>
-
   <script defer src="app.js"></script>
   <script defer src="../../theme-bridge.js"></script>
+  <script defer src="../../assets/guard.js"></script>
 </body>
 </html>

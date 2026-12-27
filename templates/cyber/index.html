@@ -779,6 +779,38 @@
     </div>
   </section>
 
+  <!-- BACKEND PROOF BENCHMARK STRIP -->
+  <section id="backend-proof" class="section alt" aria-label="Interactive backend engineering proofs">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-label">// 05B - Backend Engineering Proofs</span>
+        <h2 class="sec-title">Go, Redis &amp; <span>PostgreSQL Lab</span></h2>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.25rem;box-shadow:0 12px 34px rgba(0,0,0,0.2);">
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.9rem;">
+          <button type="button" class="t-chip active" data-bp-tab="sql">SQL B-Tree Index</button>
+          <button type="button" class="t-chip" data-bp-tab="cache">Redis Cache-Aside</button>
+          <button type="button" class="t-chip" data-bp-tab="idem">Idempotent Webhook</button>
+          <button type="button" class="btn-primary" id="bpRunBtn" style="margin-left:auto;padding:0.45rem 0.95rem;font-size:0.8rem;">Run Backend Proof</button>
+          <button type="button" class="t-chip" id="bpResetBtn">Reset</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0.9rem;">
+          <div style="background:var(--bg-input);border:1px solid var(--border);border-radius:12px;padding:0.85rem 1rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono, monospace);font-size:0.7rem;color:var(--accent-cyan);margin-bottom:0.45rem;">
+              <span>EXECUTION TRACE</span>
+              <strong id="bpStatus" style="color:var(--accent-emerald);">READY</strong>
+            </div>
+            <pre id="bpTrace" style="margin:0;font-family:var(--font-mono, monospace);font-size:0.74rem;line-height:1.5;color:var(--text-main);white-space:pre-wrap;"></pre>
+          </div>
+          <div style="background:var(--bg-input);border:1px solid var(--border);border-radius:12px;padding:0.85rem 1rem;">
+            <div style="font-family:var(--font-mono, monospace);font-size:0.7rem;color:var(--accent-violet);margin-bottom:0.45rem;">RESPONSE HEADERS</div>
+            <pre id="bpHeaders" style="margin:0;font-family:var(--font-mono, monospace);font-size:0.74rem;line-height:1.55;color:var(--text-sub);white-space:pre-wrap;"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- DEVELOPER TERMINAL (SANTO-OS v2.0) -->
   <section id="terminal" class="section">
     <div class="container">
@@ -1058,6 +1090,7 @@
   <script defer src="js/modules/terminal.js"></script>
   <script defer src="js/modules/contact.js"></script>
   <script defer src="js/modules/protection.js"></script>
+  <script defer src="js/modules/backend-proof.js"></script>
   <script defer src="js/games/game-manager.js"></script>
   <script defer src="js/games/tic-tac-toe.js"></script>
   <script defer src="js/games/snake.js"></script>
@@ -1066,5 +1099,6 @@
   <script defer src="js/games/chess-clock.js"></script>
   <script defer src="js/main.js"></script>
   <script defer src="../../theme-bridge.js"></script>
+  <script defer src="../../assets/guard.js"></script>
 </body>
 </html>

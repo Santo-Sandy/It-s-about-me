@@ -1,125 +1,70 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Santhosh G — Architectural Blueprint Portfolio</title>
-  <meta name="description" content="Architectural CAD drafting portfolio of Santhosh G (Santo) — Junior Software Engineer at Kriyatec featuring interactive request-flow diagrams, system specs, and drafting terminal."/>
-  <meta name="theme-color" content="#f4efe6"/>
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('blueprint_theme');
-        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-      } catch (_) {}
-    })();
-  </script>
+  <title>Santhosh G — Prussian Cyanotype Blueprint</title>
+  <meta name="theme-color" content="#0a2b4c"/>
   <link rel="icon" type="image/png" href="../../assets/logo.png"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
-  <header class="bp-header">
-    <div class="bp-wrap head-row">
-      <div class="bp-brand">
-        <img src="../../assets/logo.png" alt="" width="24" height="24" class="bp-logo"/>
-        <span>SHEET A-01 · <strong>SANTHOSH G</strong></span>
+  <div class="bp-frame">
+    <header class="bp-top">
+      <div class="bp-title-blk">
+        <strong>DWG NO. SG-2026-01</strong>
+        <span>SANTHOSH G · JUNIOR SOFTWARE ENGINEER · KRIYATEC</span>
       </div>
-      <nav class="bp-nav" aria-label="Blueprint sheets">
-        <a href="#elev">Elevation</a>
-        <a href="#flow">System Flow</a>
-        <a href="#specs">Specs</a>
-        <a href="#terminal">CLI</a>
-      </nav>
-      <button type="button" class="bp-pill" id="themeToggle" data-theme-toggle aria-pressed="false" aria-label="Switch theme">
-        <span data-theme-label>Vellum</span>
-      </button>
-    </div>
-  </header>
+      <div class="bp-ctrl">
+        <button type="button" class="bp-btn" id="themeToggle" data-theme-toggle aria-pressed="true"><span data-theme-label>CYANOTYPE</span></button>
+      </div>
+    </header>
 
-  <main class="bp-wrap">
-    <!-- SHEET A-01: ELEVATION HERO -->
-    <section id="elev" class="bp-sheet hero-sheet">
-      <div class="sheet-corner tl">SCALE 1:1</div>
-      <div class="sheet-corner tr">REV 02 · 2026</div>
-      <div class="hero-grid">
-        <div>
-          <p class="bp-kicker">JUNIOR SOFTWARE ENGINEER · KRIYATEC · TAMIL NADU</p>
-          <h1>Drafting software architectures that stay <span>measurable</span> under load.</h1>
-          <p class="bp-lead">I'm Santhosh G (Santo). I engineer offline-first Flutter apps, Go microservices with IAM RBAC, Angular 21 consoles, and PostgreSQL/Redis backends—documented down to latency, rollback, and schema constraints.</p>
-          <div class="bp-dims">
-            <div><strong>8+</strong><span>Systems Built</span></div>
-            <div><strong>+45%</strong><span>FleetMatrix Throughput</span></div>
-            <div><strong>-35%</strong><span>StoreLink Payload</span></div>
-            <div><strong>84%</strong><span>M.Sc. CS Score</span></div>
-          </div>
+    <section class="bp-hero">
+      <div class="bp-callout">
+        <div class="bp-dim-line">←──── ARCHITECTURE ELEVATION ────→</div>
+        <h1>Prussian-grade backend sagas &amp; offline-first engineering.</h1>
+        <p>Santhosh G (Santo) builds resilient Go microservices, distributed rollbacks, Redis hot-path caches, and Flutter/Angular 21 clients from Tamil Nadu, India.</p>
+        <div class="bp-specs-strip">
+          <div><b>+45%</b><span>THROUGHPUT</span></div>
+          <div><b>-35%</b><span>PAYLOAD</span></div>
+          <div><b>84%</b><span>M.SC. CS</span></div>
+          <div><b>8+</b><span>SYSTEMS</span></div>
         </div>
-        <figure class="bp-portrait-frame">
-          <img src="../../assets/portraits/blueprint.jpg" alt="Santhosh G portrait in architectural grid finish"/>
-          <figcaption>FIG 01 — SANTHOSH G / JR. SWE</figcaption>
-        </figure>
       </div>
+      <figure class="bp-fig">
+        <img src="../../assets/portraits/blueprint.jpg" alt="Santhosh G cyanotype drafting portrait"/>
+        <figcaption>FIG 01 · SCALE 1:1 · APPROVED 2026</figcaption>
+      </figure>
     </section>
 
-    <!-- SHEET A-02: INTERACTIVE REQUEST-FLOW & CACHE TRACER -->
-    <section id="flow" class="bp-sheet">
-      <div class="sheet-head">
-        <span>SHEET A-02 · LIVE ARCHITECTURE FLOW</span>
-        <span class="bp-muted">Click any node · Toggle cache state</span>
+    <section class="bp-panel">
+      <div class="bp-phead"><span>SHEET 02 · BACKEND PROOF: DISTRIBUTED SAGA &amp; COMPENSATION</span><span>ORD → PAY → INV → DSP</span></div>
+      <div class="saga-ctrl">
+        <label><input type="radio" name="sagaFail" value="none" checked/> All steps succeed</label>
+        <label><input type="radio" name="sagaFail" value="inv"/> Fail at Inventory (rollback Payment)</label>
+        <label><input type="radio" name="sagaFail" value="dsp"/> Fail at Dispatch (rollback Inventory + Payment)</label>
+        <button type="button" class="bp-btn solid" id="bpRunSaga">Execute Saga →</button>
       </div>
-      <div class="flow-toolbar">
-        <label class="bp-check"><input type="checkbox" id="bpCacheWarm" checked/><span>Redis Cache Warm</span></label>
-        <label class="bp-check"><input type="checkbox" id="bpAuthOk" checked/><span>JWT Signature Valid</span></label>
-        <button type="button" class="bp-btn" id="bpRunTrace">Trace GET /v1/fleet →</button>
-      </div>
-      <div class="flow-nodes" id="bpNodes"></div>
-      <div class="flow-detail" id="bpNodeDetail"></div>
+      <div class="saga-steps" id="bpSagaNodes"></div>
+      <pre class="saga-log" id="bpSagaLog">Press "Execute Saga" to trace forward commits &amp; automatic compensating transactions.</pre>
     </section>
 
-    <!-- SHEET A-03: PROJECT SPECIFICATION TABLE -->
-    <section id="specs" class="bp-sheet">
-      <div class="sheet-head">
-        <span>SHEET A-03 · PROJECT SPECIFICATIONS</span>
-        <span class="bp-muted">8 Shipped Assemblies</span>
+    <section class="bp-panel bp-2col">
+      <div>
+        <div class="bp-phead"><span>SHEET 03 · SYSTEMS SCHEDULE</span><span>A-1..A-8</span></div>
+        <div class="bp-list" id="bpList"></div>
       </div>
-      <div class="spec-grid" id="bpSpecs"></div>
-    </section>
-
-    <!-- SHEET A-04: DRAFTING TERMINAL -->
-    <section id="terminal" class="bp-sheet">
-      <div class="sheet-head">
-        <span>SHEET A-04 · DRAFTING CONSOLE</span>
-        <button type="button" class="bp-btn" id="bpTermClear">Clear</button>
-      </div>
-      <div class="bp-term-out" id="bpTermOut" aria-live="polite">
-        <div class="bp-tline muted">Blueprint console initialized. Try <code>help</code>, <code>specs</code>, <code>trace</code>, or <code>theme toggle</code>.</div>
-      </div>
-      <label class="bp-prompt-row" for="bpTermInput">
-        <span class="bp-prompt">cad&gt;</span>
-        <input type="text" id="bpTermInput" autocomplete="off" spellcheck="false" placeholder="help | specs | trace | theme bento | theme zine"/>
-      </label>
-      <div class="bp-chips">
-        <button type="button" class="bp-chip" data-bp-cmd="help">help</button>
-        <button type="button" class="bp-chip" data-bp-cmd="specs">specs</button>
-        <button type="button" class="bp-chip" data-bp-cmd="trace">trace</button>
-        <button type="button" class="bp-chip" data-bp-cmd="contact">contact</button>
-        <button type="button" class="bp-chip" data-bp-cmd="theme toggle">theme toggle</button>
-        <button type="button" class="bp-chip" data-bp-cmd="theme bento">theme bento</button>
-        <button type="button" class="bp-chip" data-bp-cmd="theme zine">theme zine</button>
-        <button type="button" class="bp-chip" data-bp-cmd="clear">clear</button>
+      <div id="terminal">
+        <div class="bp-phead"><span>SHEET 04 · DRAFTING CLI</span><button type="button" class="bp-btn" id="bpClear">clear</button></div>
+        <div class="bp-term" id="bpTermOut"><div class="bt">CAD CLI ready. Try: help, saga, specs, theme clay, theme liquid.</div></div>
+        <label class="bp-in" for="bpTermInput"><span>dwg&gt;</span><input id="bpTermInput" autocomplete="off" spellcheck="false" placeholder="help | saga | theme clay | theme skeuo"/></label>
       </div>
     </section>
-
-    <footer class="bp-footer">
-      <span>© 2026 Santhosh G (Santo) · Blueprint Sheet Series</span>
-      <span><a href="mailto:slantzer3112@gmail.com">slantzer3112@gmail.com</a> · <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
-    </footer>
-  </main>
-
+  </div>
   <script defer src="app.js"></script>
   <script defer src="../../theme-bridge.js"></script>
+  <script defer src="../../assets/guard.js"></script>
 </body>
 </html>

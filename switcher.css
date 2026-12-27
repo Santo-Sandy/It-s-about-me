@@ -1,7 +1,7 @@
 /* ==========================================================================
-   ON-DEMAND 9-TEMPLATE PICKER & HOST SHELL
+   ON-DEMAND 14-TEMPLATE PICKER & HOST SHELL
    Keeps options hidden until the user clicks the compact Themes launcher.
-   Cyber uses its restored cyan/violet/emerald accent; all other 8 themes
+   Cyber uses its restored cyan/violet/emerald accent; all other 13 themes
    use their bespoke matching palettes.
    ========================================================================== */
 
@@ -100,64 +100,134 @@
   --dock-accent: #e6a95c; --dock-on-accent: #121110;
 }
 
-/* Unix — Amber CRT OS */
+/* Unix — Emerald Phosphor Tiling WM */
 :root[data-template="unix"] { --dock-radius: 4px; --dock-pill: 4px; }
 :root[data-template="unix"][data-theme="dark"] {
-  --host-bg: #120e07; --dock-bg: #1a140a; --dock-fg: #ffdf9a;
-  --dock-muted: #b89452; --dock-border: rgba(255, 176, 0, 0.45);
-  --dock-accent: #ffb000; --dock-on-accent: #120e07;
+  --host-bg: #040d08; --dock-bg: #0a1b12; --dock-fg: #dcfce7;
+  --dock-muted: #86efac; --dock-border: rgba(34, 197, 94, 0.45);
+  --dock-accent: #22c55e; --dock-on-accent: #041109;
 }
 :root[data-template="unix"][data-theme="light"] {
   color-scheme: light;
-  --host-bg: #f3ecda; --dock-bg: #fbf7eb; --dock-fg: #2b1d08;
-  --dock-muted: #6e5226; --dock-border: #7a4c00;
-  --dock-accent: #8a5600; --dock-on-accent: #fbf7eb;
-  --dock-hover: rgba(138, 86, 0, 0.10);
+  --host-bg: #ecfdf5; --dock-bg: #ffffff; --dock-fg: #052e16;
+  --dock-muted: #166534; --dock-border: #15803d;
+  --dock-accent: #15803d; --dock-on-accent: #ecfdf5;
+  --dock-hover: rgba(21, 128, 61, 0.10);
 }
 
-/* Blueprint — Architectural Drafting Studio */
+/* Blueprint — Prussian Cyanotype CAD Drafting */
 :root[data-template="blueprint"] { --dock-radius: 2px; --dock-pill: 2px; }
+:root[data-template="blueprint"][data-theme="dark"] {
+  --host-bg: #0a2b4c; --dock-bg: #0d365f; --dock-fg: #edf6ff;
+  --dock-muted: #93c5fd; --dock-border: rgba(147, 197, 253, 0.45);
+  --dock-accent: #38bdf8; --dock-on-accent: #082038;
+}
 :root[data-template="blueprint"][data-theme="light"] {
   color-scheme: light;
-  --host-bg: #f4efe6; --dock-bg: #fcf9f3; --dock-fg: #1d1a18;
-  --dock-muted: #61574e; --dock-border: #b83a24;
-  --dock-accent: #b83a24; --dock-on-accent: #fcf9f3;
-  --dock-hover: rgba(184, 58, 36, 0.08);
-}
-:root[data-template="blueprint"][data-theme="dark"] {
-  --host-bg: #151413; --dock-bg: #1e1c1a; --dock-fg: #f1ece2;
-  --dock-muted: #a69d92; --dock-border: rgba(217, 160, 91, 0.42);
-  --dock-accent: #d9a05b; --dock-on-accent: #151413;
+  --host-bg: #edf6ff; --dock-bg: #ffffff; --dock-fg: #0a2b4c;
+  --dock-muted: #1d4e89; --dock-border: #0a2b4c;
+  --dock-accent: #0b4f8c; --dock-on-accent: #ffffff;
+  --dock-hover: rgba(11, 79, 140, 0.08);
 }
 
-/* Bento — Executive Modular Grid */
+/* Bento — Titanium Obsidian & Signal Crimson */
 :root[data-template="bento"] { --dock-radius: 20px; --dock-pill: 999px; }
+:root[data-template="bento"][data-theme="dark"] {
+  --host-bg: #09090b; --dock-bg: rgba(20, 20, 24, 0.96); --dock-fg: #f4f4f5;
+  --dock-muted: #a1a1aa; --dock-border: rgba(244, 244, 245, 0.18);
+  --dock-accent: #e11d48; --dock-on-accent: #ffffff;
+}
 :root[data-template="bento"][data-theme="light"] {
   color-scheme: light;
-  --host-bg: #f4f2ee; --dock-bg: rgba(255, 255, 255, 0.96); --dock-fg: #161514;
-  --dock-muted: #5d5750; --dock-border: rgba(22, 21, 20, 0.14);
-  --dock-accent: #b84e2a; --dock-on-accent: #ffffff;
-  --dock-hover: rgba(22, 21, 20, 0.06);
-}
-:root[data-template="bento"][data-theme="dark"] {
-  --host-bg: #121212; --dock-bg: rgba(26, 25, 24, 0.96); --dock-fg: #f3f0ea;
-  --dock-muted: #a69f95; --dock-border: rgba(243, 240, 234, 0.18);
-  --dock-accent: #e08d67; --dock-on-accent: #121212;
+  --host-bg: #f1f1f4; --dock-bg: rgba(255, 255, 255, 0.96); --dock-fg: #18181b;
+  --dock-muted: #52525b; --dock-border: rgba(24, 24, 27, 0.16);
+  --dock-accent: #be123c; --dock-on-accent: #ffffff;
+  --dock-hover: rgba(24, 24, 27, 0.06);
 }
 
-/* Zine — Broadsheet Risograph */
+/* Zine — Acid-Yellow & Hot-Pink Punk Collage */
 :root[data-template="zine"] { --dock-radius: 0px; --dock-pill: 0px; --dock-bw: 2px; }
 :root[data-template="zine"][data-theme="light"] {
   color-scheme: light;
-  --host-bg: #f5f0e4; --dock-bg: #faf6ec; --dock-fg: #141312;
-  --dock-muted: #575046; --dock-border: #141312;
-  --dock-accent: #a61c1c; --dock-on-accent: #faf6ec;
-  --dock-hover: rgba(20, 19, 18, 0.07);
+  --host-bg: #f8f416; --dock-bg: #ffffff; --dock-fg: #111111;
+  --dock-muted: #333333; --dock-border: #111111;
+  --dock-accent: #ff2a85; --dock-on-accent: #ffffff;
+  --dock-hover: rgba(255, 42, 133, 0.14);
 }
 :root[data-template="zine"][data-theme="dark"] {
-  --host-bg: #141312; --dock-bg: #1f1d1b; --dock-fg: #f5f0e4;
-  --dock-muted: #afa798; --dock-border: #f5f0e4;
-  --dock-accent: #e05252; --dock-on-accent: #141312;
+  --host-bg: #111111; --dock-bg: #1e1e1e; --dock-fg: #f8f416;
+  --dock-muted: #e5e5e5; --dock-border: #f8f416;
+  --dock-accent: #ff2a85; --dock-on-accent: #ffffff;
+}
+
+/* Clay — Soft 3D Claymorphism */
+:root[data-template="clay"] { --dock-radius: 26px; --dock-pill: 999px; }
+:root[data-template="clay"][data-theme="light"] {
+  color-scheme: light;
+  --host-bg: #ffede2; --dock-bg: #fff7f1; --dock-fg: #3c2620;
+  --dock-muted: #76584f; --dock-border: rgba(223, 91, 56, 0.28);
+  --dock-accent: #df5b38; --dock-on-accent: #fffaf7;
+}
+:root[data-template="clay"][data-theme="dark"] {
+  --host-bg: #211828; --dock-bg: #31253a; --dock-fg: #fdeee7;
+  --dock-muted: #ccb7c8; --dock-border: rgba(255, 154, 118, 0.34);
+  --dock-accent: #ff9a76; --dock-on-accent: #231724;
+}
+
+/* Glass — Aurora Glassmorphism */
+:root[data-template="glass"] { --dock-radius: 20px; --dock-pill: 999px; }
+:root[data-template="glass"][data-theme="dark"] {
+  --host-bg: #0c0d20; --dock-bg: rgba(20, 22, 46, 0.72); --dock-fg: #f6f8ff;
+  --dock-muted: #cbd5ff; --dock-border: rgba(255, 255, 255, 0.28);
+  --dock-accent: #7dd3fc; --dock-on-accent: #0e172a;
+}
+:root[data-template="glass"][data-theme="light"] {
+  color-scheme: light;
+  --host-bg: #eef2ff; --dock-bg: rgba(255, 255, 255, 0.78); --dock-fg: #171c36;
+  --dock-muted: #464f78; --dock-border: rgba(67, 56, 202, 0.24);
+  --dock-accent: #4338ca; --dock-on-accent: #ffffff;
+}
+
+/* Neu — Extruded Hardware Neumorphism */
+:root[data-template="neo"] { --dock-radius: 18px; --dock-pill: 14px; }
+:root[data-template="neo"][data-theme="light"] {
+  color-scheme: light;
+  --host-bg: #e3e7ee; --dock-bg: #e3e7ee; --dock-fg: #273041;
+  --dock-muted: #5d6980; --dock-border: rgba(39, 48, 65, 0.16);
+  --dock-accent: #2563eb; --dock-on-accent: #ffffff;
+}
+:root[data-template="neo"][data-theme="dark"] {
+  --host-bg: #1f2228; --dock-bg: #1f2228; --dock-fg: #e9edf5;
+  --dock-muted: #98a2b3; --dock-border: rgba(233, 237, 245, 0.18);
+  --dock-accent: #38bdf8; --dock-on-accent: #0f172a;
+}
+
+/* Skeuo — Brushed Aluminum / Brass Studio Rack */
+:root[data-template="skeuo"] { --dock-radius: 6px; --dock-pill: 6px; }
+:root[data-template="skeuo"][data-theme="dark"] {
+  --host-bg: #171311; --dock-bg: #2a2d32; --dock-fg: #ebe6de;
+  --dock-muted: #c6b9a5; --dock-border: rgba(212, 161, 83, 0.45);
+  --dock-accent: #d4a153; --dock-on-accent: #1d1406;
+}
+:root[data-template="skeuo"][data-theme="light"] {
+  color-scheme: light;
+  --host-bg: #c8c1b4; --dock-bg: #e5e1d8; --dock-fg: #26221e;
+  --dock-muted: #544a3f; --dock-border: #6d4f23;
+  --dock-accent: #9e6a1d; --dock-on-accent: #ffffff;
+}
+
+/* Liquid — Spatial Acrylic Morphism */
+:root[data-template="liquid"] { --dock-radius: 26px; --dock-pill: 999px; }
+:root[data-template="liquid"][data-theme="dark"] {
+  --host-bg: #05101d; --dock-bg: rgba(12, 26, 40, 0.78); --dock-fg: #f3fbff;
+  --dock-muted: #a5f3fc; --dock-border: rgba(94, 234, 212, 0.32);
+  --dock-accent: #5eead4; --dock-on-accent: #05201e;
+}
+:root[data-template="liquid"][data-theme="light"] {
+  color-scheme: light;
+  --host-bg: #ebf7fb; --dock-bg: rgba(255, 255, 255, 0.82); --dock-fg: #0f2537;
+  --dock-muted: #3f5c70; --dock-border: rgba(15, 118, 110, 0.25);
+  --dock-accent: #0f766e; --dock-on-accent: #ffffff;
 }
 
 html, body {
@@ -302,6 +372,9 @@ html, body {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.42rem;
 }
+@media (min-width: 521px) {
+  .popover-grid .dock-tpl-btn:last-child { grid-column: span 2; }
+}
 
 .dock-tpl-btn {
   display: flex;
@@ -358,10 +431,15 @@ html, body {
 .dock-dot.atelier   { background: #9a3412; }
 .dock-dot.toon      { background: #ff6b35; }
 .dock-dot.scraper   { background: #8b3f10; }
-.dock-dot.unix      { background: #ffb000; }
-.dock-dot.blueprint { background: #b83a24; }
-.dock-dot.bento     { background: #c25934; }
-.dock-dot.zine      { background: #a61c1c; }
+.dock-dot.unix      { background: #22c55e; }
+.dock-dot.blueprint { background: #0b4f8c; }
+.dock-dot.bento     { background: #e11d48; }
+.dock-dot.zine      { background: #ff2a85; }
+.dock-dot.clay      { background: #df5b38; }
+.dock-dot.glass     { background: #6366f1; }
+.dock-dot.neo       { background: #2563eb; }
+.dock-dot.skeuo     { background: #d4a153; }
+.dock-dot.liquid    { background: #14b8a6; }
 .dock-tpl-btn[aria-pressed="true"] .dock-dot {
   background: currentColor;
 }
@@ -420,10 +498,10 @@ html, body {
 }
 
 @media (max-width: 520px) {
-  .popover-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .popover-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 58vh; overflow-y: auto; }
   .popover-grid .dock-tpl-btn:last-child:nth-child(odd) { grid-column: span 2; }
   .theme-launcher { bottom: 0.8rem; left: 0.8rem; height: 38px; }
-  .theme-popover { bottom: 3.7rem; left: 0.8rem; width: calc(100vw - 1.6rem); }
+  .theme-popover { bottom: 3.7rem; left: 0.8rem; width: calc(100vw - 1.6rem); max-height: 76vh; overflow-y: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .template-frame, .theme-popover, .theme-launcher, .dock-theme-icon {

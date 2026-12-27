@@ -1,5 +1,5 @@
 /**
- * Unified 9-Template Switcher Host Controller.
+ * Unified 14-Template Switcher Host Controller.
  * Keeps theme options hidden behind a compact launcher button until opened.
  */
 (function (global) {
@@ -9,10 +9,15 @@
     atelier:   { label: 'Atelier',   src: 'templates/atelier/index.html',   title: 'Santhosh G — Portfolio Monograph (Atelier)' },
     toon:      { label: 'Toon',      src: 'templates/toon/index.html',      title: 'Santo! — Cartoon Comic Portfolio (Toon)' },
     scraper:   { label: 'Scraper',   src: 'templates/scraper/index.html',   title: 'Santhosh G — Structured Scraper Portfolio Feed' },
-    unix:      { label: 'Unix',      src: 'templates/unix/index.html',      title: 'santo@unix — CRT Shell Portfolio' },
-    blueprint: { label: 'Blueprint', src: 'templates/blueprint/index.html', title: 'Santhosh G — Architectural Blueprint Portfolio' },
-    bento:     { label: 'Bento',     src: 'templates/bento/index.html',     title: 'Santhosh G — Modular Bento Portfolio' },
-    zine:      { label: 'Zine',      src: 'templates/zine/index.html',      title: 'Santhosh G — Broadsheet Zine Portfolio' },
+    unix:      { label: 'Unix',      src: 'templates/unix/index.html',      title: 'santo@tmux — Tiling Matrix Terminal OS' },
+    blueprint: { label: 'Blueprint', src: 'templates/blueprint/index.html', title: 'Santhosh G — Prussian Cyanotype CAD' },
+    bento:     { label: 'Bento',     src: 'templates/bento/index.html',     title: 'Santhosh G — Titanium Bento Grid' },
+    zine:      { label: 'Zine',      src: 'templates/zine/index.html',      title: 'Santhosh G — Punk Collage Zine' },
+    clay:      { label: 'Clay',      src: 'templates/clay/index.html',      title: 'Santhosh G — Claymorphism Portfolio' },
+    glass:     { label: 'Glass',     src: 'templates/glass/index.html',     title: 'Santhosh G — Aurora Glassmorphism OS' },
+    neo:       { label: 'Neu',       src: 'templates/neo/index.html',       title: 'Santhosh G — Tactile Neumorphism Console' },
+    skeuo:     { label: 'Skeuo',     src: 'templates/skeuo/index.html',     title: 'Santhosh G — Skeuomorphic Studio Rack' },
+    liquid:    { label: 'Liquid',    src: 'templates/liquid/index.html',    title: 'Santhosh G — Liquid Acrylic Portfolio' },
   };
   const ORDER = Object.keys(TEMPLATES);
 
@@ -42,7 +47,7 @@
     try {
       localStorage.setItem('portfolio_theme', mode);
       localStorage.setItem('theme', mode);
-      ['dossier', 'atelier', 'toon', 'scraper', 'unix', 'blueprint', 'bento', 'zine'].forEach((k) => {
+      ['dossier', 'atelier', 'toon', 'scraper', 'unix', 'blueprint', 'bento', 'zine', 'clay', 'glass', 'neo', 'skeuo', 'liquid'].forEach((k) => {
         localStorage.setItem(`${k}_theme`, mode);
       });
     } catch (_) {}

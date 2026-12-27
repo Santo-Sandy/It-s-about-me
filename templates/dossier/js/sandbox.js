@@ -565,6 +565,67 @@
     renderTasks();
   }
 
+  /* 6. SQL EXPLAIN ANALYZE & Composite Index Proof */
+  function initSqlExplainLab() {
+    const rowsEl = document.getElementById('dSqlRows');
+    const idxEl = document.getElementById('dSqlIndex');
+    const runBtn = document.getElementById('dSqlRunBtn');
+    const badgeEl = document.getElementById('dSqlBadge');
+    const summaryEl = document.getElementById('dSqlSummary');
+    const traceEl = document.getElementById('dSqlTrace');
+    if (!rowsEl || !idxEl || !traceEl) return;
+
+    function evaluateSql() {
+      const rows = Number(rowsEl.value);
+      const strategy = idxEl.value;
+      const scale = rows / 10000;
+      const seqMs = Number((5.2 * scale).toFixed(1));
+      const seqPages = Math.round(rows * 0.031);
+      let node = 'Seq Scan on service_orders';
+      let ms = seqMs;
+      let pages = seqPages;
+      let cls = 'conflict';
+      let verdict = 'Full table scan — high I/O under concurrent reads.';
+      let idxDdl = '-- No index applied';
+
+      if (strategy === 'single') {
+        node = 'Bitmap Heap Scan via idx_orders_status';
+        ms = Number(Math.max(1.5, seqMs * 0.27).toFixed(1));
+        pages = Math.max(40, Math.round(seqPages * 0.2));
+        cls = 'offline';
+        verdict = 'Partial index filter — still sorts created_at in memory.';
+        idxDdl = 'CREATE INDEX idx_orders_status ON service_orders (status);';
+      } else if (strategy === 'composite') {
+        node = 'Index Scan using idx_orders_tenant_status_created';
+        ms = Number((0.28 + Math.log10(rows) * 0.14).toFixed(2));
+        pages = Math.max(7, Math.round(Math.log10(rows) * 6));
+        cls = 'online';
+        verdict = `${(seqMs / ms).toFixed(seqMs / ms >= 10 ? 0 : 1)}x faster — satisfies filter + ORDER BY directly from B-Tree.`;
+        idxDdl = 'CREATE INDEX idx_orders_tenant_status_created\n  ON service_orders (tenant_id, status, created_at DESC);';
+      }
+
+      if (badgeEl) {
+        badgeEl.textContent = `${ms} ms`;
+        badgeEl.className = `state-chip ${cls}`;
+      }
+      if (summaryEl) summaryEl.textContent = verdict;
+      traceEl.textContent =
+        `${idxDdl}\n\n` +
+        `EXPLAIN (ANALYZE, BUFFERS)\n` +
+        `SELECT id, code, status, created_at\n` +
+        `FROM service_orders\n` +
+        `WHERE tenant_id = 42 AND status = 'open'\n` +
+        `ORDER BY created_at DESC LIMIT 50;\n\n` +
+        `-> ${node}\n` +
+        `   Buffers: shared hit=${pages} (vs ${seqPages} seq scan)\n` +
+        `   Execution Time: ${ms} ms (baseline ${seqMs} ms)`;
+    }
+
+    [rowsEl, idxEl].forEach((el) => el.addEventListener('change', evaluateSql));
+    runBtn?.addEventListener('click', evaluateSql);
+    evaluateSql();
+  }
+
   Dossier.initSandbox = function initSandbox() {
     initTabs();
     initConflictSimulator();
@@ -572,5 +633,6 @@
     initRateLimiter();
     initRbacGuard();
     initFrontendStateLab();
+    initSqlExplainLab();
   };
 })(window);

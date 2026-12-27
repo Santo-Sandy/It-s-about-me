@@ -294,7 +294,7 @@
             <span>Interactive Proof-of-Skill Demos</span>
           </div>
           <h2 class="sec-heading anim">Test the engineering logic live</h2>
-          <p class="sec-lead anim">Five working frontend &amp; backend state machines modeled directly on production systems in this dossier—run them in your browser with no external calls.</p>
+          <p class="sec-lead anim">Six working frontend &amp; backend state machines modeled directly on production systems in this dossier—run them in your browser with no external calls.</p>
 
           <div class="sandbox-shell anim">
             <div class="sandbox-tabs" role="tablist" aria-label="Interactive engineering demos">
@@ -303,6 +303,7 @@
               <button type="button" class="sandbox-tab" role="tab" id="tab-rl" aria-selected="false" aria-controls="panel-rl" tabindex="-1">03 Gateway Rate Limiter</button>
               <button type="button" class="sandbox-tab" role="tab" id="tab-rbac" aria-selected="false" aria-controls="panel-rbac" tabindex="-1">04 JWT &amp; RBAC Guard</button>
               <button type="button" class="sandbox-tab" role="tab" id="tab-fe" aria-selected="false" aria-controls="panel-fe" tabindex="-1">05 Frontend State &amp; Debounce</button>
+              <button type="button" class="sandbox-tab" role="tab" id="tab-sql" aria-selected="false" aria-controls="panel-sql" tabindex="-1">06 SQL Index &amp; EXPLAIN</button>
             </div>
 
             <!-- Demo 1: Offline Conflict Simulator -->
@@ -482,6 +483,39 @@
                   </div>
                   <label class="toggle-check"><input type="checkbox" id="feFailToggle"/><span>Force server HTTP 500 (test rollback)</span></label>
                   <ul class="fe-task-list" id="feTaskList"></ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Demo 6: SQL EXPLAIN ANALYZE & Composite Index Proof -->
+            <div class="sandbox-panel" role="tabpanel" id="panel-sql" aria-labelledby="tab-sql">
+              <p class="sim-intro">Compare PostgreSQL query plans on <code>service_orders</code> under sequential scan, single-column index, and composite B-Tree index ordering <code>(tenant_id, status, created_at DESC)</code>.</p>
+              <div class="lab-grid">
+                <div class="lab-controls">
+                  <div class="lab-field">
+                    <label for="dSqlRows">Table Row Count</label>
+                    <select id="dSqlRows" class="zone-select">
+                      <option value="10000">10,000 rows</option>
+                      <option value="100000" selected>100,000 rows</option>
+                      <option value="1000000">1,000,000 rows</option>
+                    </select>
+                  </div>
+                  <div class="lab-field">
+                    <label for="dSqlIndex">Index Strategy</label>
+                    <select id="dSqlIndex" class="zone-select">
+                      <option value="none">No Index (Seq Scan)</option>
+                      <option value="single">Single Column (status)</option>
+                      <option value="composite" selected>Composite B-Tree (tenant_id, status, created_at DESC)</option>
+                    </select>
+                  </div>
+                  <button type="button" class="btn btn-accent" id="dSqlRunBtn">Run EXPLAIN ANALYZE →</button>
+                </div>
+                <div class="lab-output">
+                  <div class="lab-verdict">
+                    <span class="state-chip online" id="dSqlBadge">0.98 ms</span>
+                    <span id="dSqlSummary">Composite B-Tree eliminates sort step and cuts page reads.</span>
+                  </div>
+                  <pre class="lab-code" id="dSqlTrace"></pre>
                 </div>
               </div>
             </div>
@@ -716,5 +750,6 @@
   <script defer src="js/motion.js"></script>
   <script defer src="js/main.js"></script>
   <script defer src="../../theme-bridge.js"></script>
+  <script defer src="../../assets/guard.js"></script>
 </body>
 </html>

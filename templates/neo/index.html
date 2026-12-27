@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Santhosh G — Tactile Neumorphism Console</title>
+  <meta name="theme-color" content="#e3e7ee"/>
+  <link rel="icon" type="image/png" href="../../assets/logo.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="neu-shell">
+    <header class="neu-topbar neu-raised">
+      <div class="neu-brand">
+        <span class="led ok" aria-hidden="true"></span>
+        <img src="../../assets/logo.png" alt="" width="24" height="24"/>
+        <span>SANTO · HW-03</span>
+      </div>
+      <div class="top-meta">JUNIOR SOFTWARE ENGINEER · KRIYATEC</div>
+      <button type="button" class="neu-btn" id="themeToggle" data-theme-toggle aria-pressed="false">
+        <span data-theme-label>Alabaster</span>
+      </button>
+    </header>
+
+    <div class="neu-layout">
+      <!-- Left Hardware Column -->
+      <aside class="neu-raised neu-profile">
+        <div class="portrait-well neu-inset">
+          <img src="../../assets/portraits/neo.jpg" alt="Santhosh G stylized portrait"/>
+        </div>
+        <h1>Santhosh G</h1>
+        <p class="sub">Junior Software Engineer</p>
+        <div class="dial-row">
+          <div class="neu-dial"><strong>+45%</strong><span>Throughput</span></div>
+          <div class="neu-dial"><strong>-35%</strong><span>Payload</span></div>
+        </div>
+        <div class="neu-well info-list">
+          <div><b>LOC</b> Gummidipoondi, TN</div>
+          <div><b>EDU</b> M.Sc. CS (84%)</div>
+          <div><b>WIN</b> 1st Debug · 3rd LetsChat</div>
+          <div><b>TEL</b> +91 98947 89376</div>
+        </div>
+        <div class="neu-links">
+          <a href="mailto:slantzer3112@gmail.com" class="neu-btn">Email</a>
+          <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="neu-btn">GitHub</a>
+          <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer" class="neu-btn">LinkedIn</a>
+        </div>
+      </aside>
+
+      <!-- Main Deck -->
+      <main class="neu-main">
+        <!-- Backend Proving Lab: Message Queue, Backoff Retry & Dead-Letter Worker -->
+        <section class="neu-raised deck-panel" id="queue-lab">
+          <div class="panel-head">
+            <div>
+              <span class="kicker">BACKEND PROOF · ASYNC WORKER</span>
+              <h2>Message Queue, Exponential Backoff &amp; DLQ</h2>
+            </div>
+            <div class="led-status"><span class="led warn" id="qLed"></span><span id="qStateText">IDLE</span></div>
+          </div>
+
+          <div class="q-buttons">
+            <button type="button" class="neu-btn primary" id="qAddOk">+ Enqueue Valid Job</button>
+            <button type="button" class="neu-btn" id="qAddFlaky">+ Flaky Job (fails 2×)</button>
+            <button type="button" class="neu-btn" id="qAddPoison">+ Poison Job (→ DLQ)</button>
+            <button type="button" class="neu-btn" id="qStep">Step Worker Tick</button>
+            <button type="button" class="neu-btn" id="qReplay">Replay DLQ</button>
+          </div>
+
+          <div class="q-lanes">
+            <div class="neu-inset lane"><span>READY</span><strong id="qReadyCount">0</strong><div id="qReadyList" class="chip-stack"></div></div>
+            <div class="neu-inset lane"><span>RETRY (2ⁿs)</span><strong id="qRetryCount">0</strong><div id="qRetryList" class="chip-stack"></div></div>
+            <div class="neu-inset lane"><span>ACKED</span><strong id="qAckCount">0</strong><div id="qAckList" class="chip-stack"></div></div>
+            <div class="neu-inset lane dlq"><span>DEAD-LETTER</span><strong id="qDlqCount">0</strong><div id="qDlqList" class="chip-stack"></div></div>
+          </div>
+          <div class="neu-inset q-log" id="qLog">Worker pool ready (max_retries=3, backoff=2^attempt sec).</div>
+        </section>
+
+        <!-- Extruded Project Switchboard -->
+        <section class="neu-raised deck-panel">
+          <div class="panel-head">
+            <div>
+              <span class="kicker">MODULE BAY</span>
+              <h2>Shipped Projects (8)</h2>
+            </div>
+            <span class="kicker">2024–2026</span>
+          </div>
+          <div class="proj-grid" id="neuProjects"></div>
+        </section>
+
+        <!-- Recessed Terminal Well -->
+        <section class="neu-raised deck-panel" id="terminal">
+          <div class="panel-head">
+            <div>
+              <span class="kicker">SERIAL CONSOLE</span>
+              <h2>neu&gt; Terminal</h2>
+            </div>
+            <button type="button" class="neu-btn" id="neuClear">Clear</button>
+          </div>
+          <div class="neu-inset term-out" id="neuTermOut">
+            <div>Neumorphic console ready. Try: help, queue, projects, theme toggle, theme skeuo, theme liquid.</div>
+          </div>
+          <label class="neu-inset term-in" for="neuTermInput">
+            <span>neu&gt;</span>
+            <input id="neuTermInput" autocomplete="off" spellcheck="false" placeholder="help | queue | theme dark | theme clay"/>
+          </label>
+          <div class="q-buttons">
+            <button type="button" class="neu-btn" data-n-cmd="queue">queue</button>
+            <button type="button" class="neu-btn" data-n-cmd="theme toggle">theme toggle</button>
+            <button type="button" class="neu-btn" data-n-cmd="theme clay">clay</button>
+            <button type="button" class="neu-btn" data-n-cmd="theme glass">glass</button>
+            <button type="button" class="neu-btn" data-n-cmd="theme skeuo">skeuo</button>
+            <button type="button" class="neu-btn" data-n-cmd="theme liquid">liquid</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script defer src="app.js"></script>
+  <script defer src="../../theme-bridge.js"></script>
+  <script defer src="../../assets/guard.js"></script>
+</body>
+</html>

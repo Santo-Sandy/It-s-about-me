@@ -4,17 +4,26 @@
  * and every template's interactive terminal stay synchronized.
  */
 (function (global) {
-  const VALID_TEMPLATES = ['cyber', 'dossier', 'atelier', 'toon', 'scraper', 'unix', 'blueprint', 'bento', 'zine'];
+  const VALID_TEMPLATES = [
+    'cyber', 'dossier', 'atelier', 'toon', 'scraper',
+    'unix', 'blueprint', 'bento', 'zine',
+    'clay', 'glass', 'neo', 'skeuo', 'liquid',
+  ];
   const TEMPLATE_LABELS = {
-    cyber:     'Cyber (Cyan / Slate)',
-    dossier:   'Dossier (Monochrome / Oxblood)',
-    atelier:   'Atelier (Ivory / Espresso)',
-    toon:      'Toon (Comic / Neo-Brutalist)',
+    cyber:     'Cyber (Neon Obsidian / Alabaster)',
+    dossier:   'Dossier (Swiss Monochrome / Oxblood)',
+    atelier:   'Atelier (Editorial Ivory / Espresso)',
+    toon:      'Toon (Comic Neo-Brutalist)',
     scraper:   'Scraper (Structured Data Feed)',
-    unix:      'Unix (Amber CRT Shell)',
-    blueprint: 'Blueprint (CAD Drafting)',
-    bento:     'Bento (Modular Dashboard)',
-    zine:      'Zine (Risograph Broadsheet)',
+    unix:      'Unix (Tiling Terminal OS)',
+    blueprint: 'Blueprint (Prussian Cyanotype CAD)',
+    bento:     'Bento (Titanium Asymmetric Grid)',
+    zine:      'Zine (Acid-Yellow Punk Collage)',
+    clay:      'Clay (Soft 3D Claymorphism)',
+    glass:     'Glass (Aurora Windowed Glassmorphism)',
+    neo:       'Neu (Tactile Hardware Neumorphism)',
+    skeuo:     'Skeuo (Brushed Metal Skeuomorphism)',
+    liquid:    'Liquid (Spatial Acrylic Morphism)',
   };
 
   function isDarkNow() {
@@ -85,16 +94,11 @@
     if (arg === 'light' || arg === 'dark' || arg === 'toggle') {
       const wantDark = arg === 'toggle' ? !isDarkNow() : arg === 'dark';
       applyTheme(wantDark);
-      return {
-        ok: true,
-        text: `Switched color mode to ${wantDark ? 'dark' : 'light'}.`,
-      };
+      return { ok: true, text: `Switched color mode to ${wantDark ? 'dark' : 'light'}.` };
     }
 
     if (VALID_TEMPLATES.includes(arg)) {
-      if (arg === curTpl) {
-        return { ok: true, text: `Already viewing ${TEMPLATE_LABELS[arg]}.` };
-      }
+      if (arg === curTpl) return { ok: true, text: `Already viewing ${TEMPLATE_LABELS[arg]}.` };
       switchTemplate(arg);
       return { ok: true, text: `Switching template to ${TEMPLATE_LABELS[arg]}...` };
     }
@@ -131,15 +135,10 @@
   }
 
   const observer = new MutationObserver(() => postTheme());
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['data-theme', 'class'],
-  });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
 
   global.addEventListener('message', (e) => {
-    if (e.data && e.data.type === 'portfolio:set-theme') {
-      applyTheme(Boolean(e.data.dark));
-    }
+    if (e.data && e.data.type === 'portfolio:set-theme') applyTheme(Boolean(e.data.dark));
   });
 
   if (document.readyState === 'complete') {
@@ -148,9 +147,7 @@
     global.addEventListener('load', () => {
       postTheme();
       const paramTheme = new URLSearchParams(global.location.search).get('theme');
-      if (paramTheme === 'dark' || paramTheme === 'light') {
-        applyTheme(paramTheme === 'dark');
-      }
+      if (paramTheme === 'dark' || paramTheme === 'light') applyTheme(paramTheme === 'dark');
     }, { once: true });
   }
 })(window);

@@ -4,12 +4,16 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Santo | Software Engineer Portfolio</title>
-  <meta name="description" content="Multi-template portfolio of Santhosh G (Santo) — Junior Software Engineer at Kriyatec. Switch between 9 distinct designs (Cyber, Dossier, Atelier, Toon, Scraper, Unix, Blueprint, Bento, Zine) with Light/Dark modes and interactive engineering labs."/>
+  <meta name="description" content="Multi-template portfolio of Santhosh G (Santo) — Junior Software Engineer at Kriyatec. Switch between 14 distinct designs including Claymorphism, Glassmorphism, Neumorphism, Skeuomorphism, and Liquid Acrylic with interactive backend labs."/>
   <link rel="icon" type="image/png" href="assets/logo.png"/>
   <script>
     (function () {
       try {
-        var valid = { cyber: 1, dossier: 1, atelier: 1, toon: 1, scraper: 1, unix: 1, blueprint: 1, bento: 1, zine: 1 };
+        var valid = {
+          cyber: 1, dossier: 1, atelier: 1, toon: 1, scraper: 1,
+          unix: 1, blueprint: 1, bento: 1, zine: 1,
+          clay: 1, glass: 1, neo: 1, skeuo: 1, liquid: 1
+        };
         var qt = new URLSearchParams(window.location.search).get('template');
         var st = localStorage.getItem('portfolio_template');
         var tpl = valid[qt] ? qt : valid[st] ? st : 'cyber';
@@ -55,7 +59,7 @@
         <img src="assets/logo.png" alt="" width="24" height="24" class="popover-logo"/>
         <div>
           <div class="popover-title">Portfolio Themes</div>
-          <div class="popover-sub">9 layouts · Alt+1–9 · Alt+T</div>
+          <div class="popover-sub">14 layouts · Alt+1–9 · theme &lt;name&gt;</div>
         </div>
       </div>
       <div class="popover-head-actions">
@@ -95,23 +99,44 @@
       </button>
       <button type="button" class="dock-tpl-btn" data-tpl="unix" aria-pressed="false" title="Unix (Alt+6)">
         <span class="dock-dot unix" aria-hidden="true"></span>
-        <span class="tpl-meta"><strong>Unix</strong><small>Amber CRT OS</small></span>
+        <span class="tpl-meta"><strong>Unix</strong><small>Emerald Tiling</small></span>
       </button>
       <button type="button" class="dock-tpl-btn" data-tpl="blueprint" aria-pressed="false" title="Blueprint (Alt+7)">
         <span class="dock-dot blueprint" aria-hidden="true"></span>
-        <span class="tpl-meta"><strong>Blueprint</strong><small>CAD Drafting</small></span>
+        <span class="tpl-meta"><strong>Blueprint</strong><small>Cyanotype CAD</small></span>
       </button>
       <button type="button" class="dock-tpl-btn" data-tpl="bento" aria-pressed="false" title="Bento (Alt+8)">
         <span class="dock-dot bento" aria-hidden="true"></span>
-        <span class="tpl-meta"><strong>Bento</strong><small>Modular Grid</small></span>
+        <span class="tpl-meta"><strong>Bento</strong><small>Titanium Grid</small></span>
       </button>
       <button type="button" class="dock-tpl-btn" data-tpl="zine" aria-pressed="false" title="Zine (Alt+9)">
         <span class="dock-dot zine" aria-hidden="true"></span>
-        <span class="tpl-meta"><strong>Zine</strong><small>Broadsheet</small></span>
+        <span class="tpl-meta"><strong>Zine</strong><small>Punk Collage</small></span>
+      </button>
+      <button type="button" class="dock-tpl-btn" data-tpl="clay" aria-pressed="false" title="Clay (theme clay)">
+        <span class="dock-dot clay" aria-hidden="true"></span>
+        <span class="tpl-meta"><strong>Clay</strong><small>Claymorphism</small></span>
+      </button>
+      <button type="button" class="dock-tpl-btn" data-tpl="glass" aria-pressed="false" title="Glass (theme glass)">
+        <span class="dock-dot glass" aria-hidden="true"></span>
+        <span class="tpl-meta"><strong>Glass</strong><small>Glassmorphism</small></span>
+      </button>
+      <button type="button" class="dock-tpl-btn" data-tpl="neo" aria-pressed="false" title="Neu (theme neo)">
+        <span class="dock-dot neo" aria-hidden="true"></span>
+        <span class="tpl-meta"><strong>Neu</strong><small>Neumorphism</small></span>
+      </button>
+      <button type="button" class="dock-tpl-btn" data-tpl="skeuo" aria-pressed="false" title="Skeuo (theme skeuo)">
+        <span class="dock-dot skeuo" aria-hidden="true"></span>
+        <span class="tpl-meta"><strong>Skeuo</strong><small>Skeuomorphism</small></span>
+      </button>
+      <button type="button" class="dock-tpl-btn" data-tpl="liquid" aria-pressed="false" title="Liquid (theme liquid)">
+        <span class="dock-dot liquid" aria-hidden="true"></span>
+        <span class="tpl-meta"><strong>Liquid</strong><small>Spatial Acrylic</small></span>
       </button>
     </div>
   </div>
 
   <script defer src="switcher.js"></script>
+  <script defer src="assets/guard.js"></script>
 </body>
 </html>
