@@ -17,7 +17,7 @@
       } catch (_) {}
     })();
   </script>
-  <link rel="icon" type="image/jpeg" href="../../icon.jpeg"/>
+  <link rel="icon" type="image/png" href="../../assets/logo.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -95,7 +95,7 @@
 
         <figure class="portrait-stage cover-in" style="--hd: 210ms;">
           <div class="portrait-arch">
-            <img src="../../profile.jpeg" alt="Santhosh G — Junior Software Engineer portrait"/>
+            <img src="../../assets/portraits/atelier.jpg" alt="Santhosh G — Junior Software Engineer portrait"/>
           </div>
           <figcaption class="portrait-caption">
             <span>Santhosh G · Santo</span>
@@ -213,6 +213,27 @@
         <div class="chapter-kicker reveal">Chapter 05 · Editorial Console</div>
         <h2 class="chapter-title reveal">A quiet prompt to browse &amp; <em>switch</em></h2>
         <p class="chapter-intro reveal">Ask for a summary of my work or shift color modes and portfolio templates directly from the console using <code>theme light</code>, <code>theme dark</code>, <code>theme cyber</code>, <code>theme dossier</code>, <code>theme toon</code>, or <code>theme scraper</code>.</p>
+
+        <div class="atelier-term reveal" role="region" aria-label="Atelier backend cache and retry simulator" style="margin-bottom:1.5rem;">
+          <div class="at-bar">
+            <span class="at-bar-title">Live Logic Lab · Redis Cache &amp; Exponential Retry</span>
+            <button type="button" class="at-clear" id="atLabReset">Reset Metrics</button>
+          </div>
+          <div style="padding:1.15rem 1.4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;align-items:center;">
+            <div>
+              <p style="font-size:0.86rem;color:var(--ink-sub);margin-bottom:0.75rem;">Simulate hitting a Go endpoint backed by Redis + PostgreSQL, or trigger transient failures to watch exponential retry backoff (<code>200ms → 400ms → 800ms</code>).</p>
+              <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+                <button type="button" class="at-chip" id="atFetchBtn">GET /v1/orders</button>
+                <button type="button" class="at-chip" id="atInvalidateBtn">Invalidate Cache</button>
+                <button type="button" class="at-chip" id="atRetryBtn">Simulate 503 Retry</button>
+              </div>
+            </div>
+            <div id="atLabOut" style="font-family:var(--font-mono);font-size:0.76rem;padding:0.8rem 1rem;border-radius:12px;background:var(--bg-quote);color:var(--quote-ink);min-height:92px;line-height:1.55;">
+              <div>Cache: COLD · Hits: 0 · Misses: 0 · Avg Latency: --</div>
+              <div style="opacity:0.75;margin-top:0.25rem;">Press "GET /v1/orders" to compare PostgreSQL vs Redis latency.</div>
+            </div>
+          </div>
+        </div>
 
         <div class="atelier-term reveal" role="region" aria-label="Atelier editorial terminal">
           <div class="at-bar">

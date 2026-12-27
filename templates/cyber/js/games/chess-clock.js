@@ -43,7 +43,7 @@
     }
 
     function render() {
-      ctx.fillStyle = '#110f0d';
+      ctx.fillStyle = '#060814';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       const pad = 18;
@@ -57,36 +57,36 @@
         const isActive = activePlayer === idx && !paused && flaggedPlayer === null;
         const isFlagged = flaggedPlayer === idx;
         const isLow = times[idx] > 0 && times[idx] < 10000;
-        const accent = idx === 0 ? '#d4a359' : '#c87d55';
+        const accent = idx === 0 ? '#00f0ff' : '#9d4edd';
 
         CanvasUtils.drawRoundRect(ctx, x, y, boxW, boxH, 18);
         ctx.fillStyle = isFlagged
-          ? 'rgba(217, 107, 107, 0.22)'
+          ? 'rgba(255, 0, 85, 0.22)'
           : isActive
             ? idx === 0
-              ? 'rgba(212, 163, 89, 0.14)'
-              : 'rgba(200, 125, 85, 0.16)'
-            : '#1b1714';
+              ? 'rgba(0, 240, 255, 0.14)'
+              : 'rgba(157, 78, 221, 0.16)'
+            : '#0c1224';
         ctx.fill();
 
         ctx.strokeStyle = isFlagged
-          ? '#d96b6b'
+          ? '#ff0055'
           : isLow && isActive
-            ? '#e2a856'
+            ? '#ffb703'
             : isActive
               ? accent
-              : 'rgba(245, 240, 232, 0.12)';
+              : 'rgba(255, 255, 255, 0.12)';
         ctx.lineWidth = isActive || isFlagged ? 3.5 : 1.5;
         ctx.stroke();
 
         // Player label
-        ctx.fillStyle = isFlagged ? '#d96b6b' : accent;
+        ctx.fillStyle = isFlagged ? '#ff0055' : accent;
         ctx.font = '700 15px "JetBrains Mono", monospace';
         ctx.textAlign = 'center';
         ctx.fillText(idx === 0 ? 'PLAYER 1 (WHITE)' : 'PLAYER 2 (BLACK)', x + boxW / 2, y + 52);
 
         // Big digital clock
-        ctx.fillStyle = isFlagged ? '#d96b6b' : isLow ? '#e2a856' : '#f5f2ec';
+        ctx.fillStyle = isFlagged ? '#ff0055' : isLow ? '#ffb703' : '#f8fafc';
         ctx.font = '700 48px "JetBrains Mono", monospace';
         ctx.fillText(formatTime(times[idx]), x + boxW / 2, y + boxH / 2 + 8);
 

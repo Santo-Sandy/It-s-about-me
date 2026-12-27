@@ -185,7 +185,7 @@
       if (text) text.textContent = light ? 'Light' : 'Dark';
       document
         .querySelector('meta[name="theme-color"]')
-        ?.setAttribute('content', light ? '#f7f4ef' : '#0e0d0c');
+        ?.setAttribute('content', light ? '#f6f8fc' : '#070b14');
       localStorage.setItem('theme', light ? 'light' : 'dark');
     }
 

@@ -30,10 +30,9 @@
     const ypos = Array(cols).fill(0);
 
     const interval = setInterval(() => {
-      ctx.fillStyle = 'rgba(14, 13, 12, 0.08)';
+      ctx.fillStyle = 'rgba(6, 8, 20, 0.06)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      const isLight = document.documentElement.classList.contains('light');
-      ctx.fillStyle = isLight ? '#7c511d' : '#d4a359';
+      ctx.fillStyle = '#00ff9d';
       ctx.font = '15pt monospace';
 
       ypos.forEach((y, i) => {
@@ -66,10 +65,10 @@
         - <span class="t-cmd">experience</span>: Professional experience at Kriyatec<br/>
         - <span class="t-cmd">projects</span>: Major project implementations<br/>
         - <span class="t-cmd">contact</span>: Email and social links<br/>
-        - <span class="t-cmd">theme</span>: Show or change theme (<span class="t-cmd">theme light</span>, <span class="t-cmd">dark</span>, <span class="t-cmd">toggle</span>, <span class="t-cmd">cyber</span>, <span class="t-cmd">dossier</span>, <span class="t-cmd">atelier</span>, <span class="t-cmd">toon</span>, <span class="t-cmd">scraper</span>)<br/>
+        - <span class="t-cmd">theme</span>: Show or change theme (<span class="t-cmd">light|dark|toggle|cyber|dossier|atelier|toon|scraper|unix|blueprint|bento|zine</span>)<br/>
         - <span class="t-cmd">whoami</span> / <span class="t-cmd">date</span>: Session info<br/>
         - <span class="t-cmd">sudo hire santo</span>: Launch email contact action<br/>
-        - <span class="t-cmd">matrix</span>: Champagne gold glyph cascade<br/>
+        - <span class="t-cmd">matrix</span>: Cyber matrix rain effect<br/>
         - <span class="t-cmd">clear</span>: Clear terminal screen`,
 
       about: () =>
@@ -95,7 +94,7 @@
 
       matrix: () => {
         triggerMatrixEffect();
-        return `<span class="t-accent">Launching gold glyph cascade...</span>`;
+        return `<span class="t-accent">Entering Matrix mode...</span>`;
       },
 
       whoami: () => `guest@santo-os [Permission level: Recruiter / Engineer]`,
@@ -113,6 +112,10 @@
       'theme atelier',
       'theme toon',
       'theme scraper',
+      'theme unix',
+      'theme blueprint',
+      'theme bento',
+      'theme zine',
       'clear',
     ];
 

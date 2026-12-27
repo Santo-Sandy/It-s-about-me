@@ -31,7 +31,7 @@
         `  experience  Career ledger entries at Kriyatec\n` +
         `  projects    Featured systems & architecture index\n` +
         `  contact     Direct email, phone, GitHub & LinkedIn\n` +
-        `  theme       Mode & template switch (light|dark|toggle|cyber|dossier|atelier|toon|scraper)\n` +
+        `  theme       Mode & template switch (light|dark|toggle|cyber|dossier|atelier|toon|scraper|unix|blueprint|bento|zine)\n` +
         `  whoami      Active session identifier\n` +
         `  date        Local system timestamp\n` +
         `  clear       Reset console buffer`,
@@ -79,6 +79,10 @@
       'theme atelier',
       'theme toon',
       'theme scraper',
+      'theme unix',
+      'theme blueprint',
+      'theme bento',
+      'theme zine',
     ];
 
     function appendLine(cls, html) {

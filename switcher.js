@@ -1,21 +1,26 @@
 /**
- * Unified 5-Template Switcher & Light/Dark Theme Sync Host Controller.
- * Preserves Cyber, Dossier, Atelier, Toon, and Scraper templates with zero CSS/JS bleed.
+ * Unified 9-Template Switcher Host Controller.
+ * Keeps theme options hidden behind a compact launcher button until opened.
  */
 (function (global) {
   const TEMPLATES = {
-    cyber:   { label: 'Cyber',   src: 'templates/cyber/index.html',   title: 'Santo | Software Engineer Portfolio (Cyber)' },
-    dossier: { label: 'Dossier', src: 'templates/dossier/index.html', title: 'Santhosh G — Engineering Dossier (Swiss Oxblood)' },
-    atelier: { label: 'Atelier', src: 'templates/atelier/index.html', title: 'Santhosh G — Portfolio Monograph (Atelier)' },
-    toon:    { label: 'Toon',    src: 'templates/toon/index.html',    title: 'Santo! — Cartoon Comic Portfolio (Toon)' },
-    scraper: { label: 'Scraper', src: 'templates/scraper/index.html', title: 'Santhosh G — Structured Scraper Portfolio Feed' },
+    cyber:     { label: 'Cyber',     src: 'templates/cyber/index.html',     title: 'Santo | Software Engineer Portfolio (Cyber)' },
+    dossier:   { label: 'Dossier',   src: 'templates/dossier/index.html',   title: 'Santhosh G — Engineering Dossier (Oxblood)' },
+    atelier:   { label: 'Atelier',   src: 'templates/atelier/index.html',   title: 'Santhosh G — Portfolio Monograph (Atelier)' },
+    toon:      { label: 'Toon',      src: 'templates/toon/index.html',      title: 'Santo! — Cartoon Comic Portfolio (Toon)' },
+    scraper:   { label: 'Scraper',   src: 'templates/scraper/index.html',   title: 'Santhosh G — Structured Scraper Portfolio Feed' },
+    unix:      { label: 'Unix',      src: 'templates/unix/index.html',      title: 'santo@unix — CRT Shell Portfolio' },
+    blueprint: { label: 'Blueprint', src: 'templates/blueprint/index.html', title: 'Santhosh G — Architectural Blueprint Portfolio' },
+    bento:     { label: 'Bento',     src: 'templates/bento/index.html',     title: 'Santhosh G — Modular Bento Portfolio' },
+    zine:      { label: 'Zine',      src: 'templates/zine/index.html',      title: 'Santhosh G — Broadsheet Zine Portfolio' },
   };
-  const ORDER = ['cyber', 'dossier', 'atelier', 'toon', 'scraper'];
+  const ORDER = Object.keys(TEMPLATES);
 
   const root = document.documentElement;
   const frame = document.getElementById('templateFrame');
-  const dock = document.getElementById('switcherDock');
-  const reopenBtn = document.getElementById('dockReopen');
+  const trigger = document.getElementById('dockTrigger');
+  const activeBadge = document.getElementById('launcherActive');
+  const popover = document.getElementById('themePopover');
   const closeBtn = document.getElementById('dockClose');
   const themeBtn = document.getElementById('dockThemeToggle');
   const themeLabel = document.getElementById('dockThemeLabel');
@@ -26,15 +31,20 @@
   let flipTimer = null;
   let switchTimer = null;
 
+  function setOpen(open) {
+    if (!popover || !trigger) return;
+    popover.hidden = !open;
+    trigger.setAttribute('aria-expanded', String(open));
+  }
+
   function syncThemeStorage(dark) {
     const mode = dark ? 'dark' : 'light';
     try {
       localStorage.setItem('portfolio_theme', mode);
       localStorage.setItem('theme', mode);
-      localStorage.setItem('dossier_theme', mode);
-      localStorage.setItem('atelier_theme', mode);
-      localStorage.setItem('toon_theme', mode);
-      localStorage.setItem('scraper_theme', mode);
+      ['dossier', 'atelier', 'toon', 'scraper', 'unix', 'blueprint', 'bento', 'zine'].forEach((k) => {
+        localStorage.setItem(`${k}_theme`, mode);
+      });
     } catch (_) {}
   }
 
@@ -47,11 +57,10 @@
     if (themeBtn) {
       themeBtn.setAttribute('aria-pressed', String(currentDark));
       themeBtn.setAttribute('aria-label', `Switch to ${currentDark ? 'Light' : 'Dark'} theme`);
-      themeBtn.setAttribute('title', `Switch to ${currentDark ? 'Light' : 'Dark'} theme (Alt+T)`);
       if (animate) {
         themeBtn.classList.add('is-flipping');
         clearTimeout(flipTimer);
-        flipTimer = setTimeout(() => themeBtn.classList.remove('is-flipping'), 360);
+        flipTimer = setTimeout(() => themeBtn.classList.remove('is-flipping'), 340);
       }
     }
 
@@ -65,6 +74,7 @@
     currentTpl = key;
     root.setAttribute('data-template', key);
     document.title = TEMPLATES[key].title;
+    if (activeBadge) activeBadge.textContent = TEMPLATES[key].label;
 
     tplButtons.forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.tpl === key));
@@ -100,26 +110,16 @@
         frame.contentWindow?.postMessage({ type: 'portfolio:set-theme', dark: currentDark }, '*');
       };
       frame.src = targetUrl;
-    }, 160);
-  }
-
-  function setCollapsed(collapsed) {
-    dock?.classList.toggle('collapsed', collapsed);
-    reopenBtn?.classList.toggle('show', collapsed);
-    try {
-      localStorage.setItem('switcher_collapsed', String(collapsed));
-    } catch (_) {}
+    }, 150);
   }
 
   // Initial preferences from URL > localStorage > system preference
   const urlTpl = new URLSearchParams(global.location.search).get('template');
   let storedTpl = null;
   let storedTheme = null;
-  let storedCollapsed = false;
   try {
     storedTpl = localStorage.getItem('portfolio_template');
     storedTheme = localStorage.getItem('portfolio_theme');
-    storedCollapsed = localStorage.getItem('switcher_collapsed') === 'true';
   } catch (_) {}
 
   const initialTpl = TEMPLATES[urlTpl] ? urlTpl : TEMPLATES[storedTpl] ? storedTpl : 'cyber';
@@ -128,47 +128,67 @@
 
   applyHostTheme(initialDark, false, false);
   setTemplate(initialTpl, { firstLoad: true, skipSplash: false });
-  if (storedCollapsed) setCollapsed(true);
+  setOpen(false); // Always stay hidden by default until clicked
 
-  // Wire controls
+  // Launcher & popover interactions
+  trigger?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(popover.hidden);
+  });
+  closeBtn?.addEventListener('click', () => {
+    setOpen(false);
+    trigger?.focus();
+  });
+  document.addEventListener('click', (e) => {
+    if (!popover.hidden && !popover.contains(e.target) && !trigger.contains(e.target)) {
+      setOpen(false);
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !popover.hidden) {
+      setOpen(false);
+      trigger?.focus();
+    }
+  });
+
   tplButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       if (btn.dataset.tpl !== currentTpl) {
         setTemplate(btn.dataset.tpl);
       }
+      setOpen(false);
     });
   });
 
   themeBtn?.addEventListener('click', () => applyHostTheme(!currentDark, true, true));
-  closeBtn?.addEventListener('click', () => setCollapsed(true));
-  reopenBtn?.addEventListener('click', () => setCollapsed(false));
 
-  // Sync upward from template toggles & terminal theme/template commands
+  // Sync messages from iframe templates & terminals
   global.addEventListener('message', (e) => {
     if (!e.data) return;
     if (e.data.type === 'portfolio:theme') {
       const wantDark = Boolean(e.data.dark);
-      if (wantDark !== currentDark) {
-        applyHostTheme(wantDark, false, true);
-      }
+      if (wantDark !== currentDark) applyHostTheme(wantDark, false, true);
     } else if (e.data.type === 'portfolio:set-template') {
       const nextTpl = String(e.data.template || '').toLowerCase();
-      if (TEMPLATES[nextTpl] && nextTpl !== currentTpl) {
-        setTemplate(nextTpl);
-      }
+      if (TEMPLATES[nextTpl] && nextTpl !== currentTpl) setTemplate(nextTpl);
+      setOpen(false);
     }
   });
 
-  // Keyboard shortcuts: Alt+1..5 switch templates, Alt+T toggles Light/Dark
+  // Shortcuts: Alt+1..9 templates, Alt+T mode toggle, Alt+M toggle theme picker
   global.addEventListener('keydown', (e) => {
     if (!e.altKey) return;
     const digit = parseInt(e.key, 10);
     if (digit >= 1 && digit <= ORDER.length) {
       const pick = ORDER[digit - 1];
       if (pick && pick !== currentTpl) setTemplate(pick);
+      setOpen(false);
     } else if (e.key.toLowerCase() === 't') {
       e.preventDefault();
       applyHostTheme(!currentDark, true, true);
+    } else if (e.key.toLowerCase() === 'm') {
+      e.preventDefault();
+      setOpen(popover.hidden);
     }
   });
 })(window);

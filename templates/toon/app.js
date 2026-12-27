@@ -269,7 +269,7 @@
         `  projects    8 comic project issues\n` +
         `  contact     Postcard details\n` +
         `  pow         Comic burst quote\n` +
-        `  theme       Switch mode (light|dark|toggle) or template (cyber|dossier|atelier|toon|scraper)\n` +
+        `  theme       Switch mode (light|dark|toggle) or template (cyber|dossier|atelier|toon|scraper|unix|blueprint|bento|zine)\n` +
         `  whoami      Current reader\n` +
         `  date        Current time\n` +
         `  clear       Clear screen`,
@@ -289,6 +289,7 @@
       ...Object.keys(commands),
       'theme light', 'theme dark', 'theme toggle',
       'theme cyber', 'theme dossier', 'theme atelier', 'theme toon', 'theme scraper',
+      'theme unix', 'theme blueprint', 'theme bento', 'theme zine',
     ];
 
     function addLine(cls, html) {
@@ -468,3 +469,26 @@
     boot();
   }
 })(window);
+
+(function () {
+  function initToonLab() {
+    const log = document.getElementById('toonLabLog');
+    const badge = document.getElementById('toonLabBadge');
+    if (!log || !badge) return;
+    const MAP = {
+      ok:      ['200 OK', 'UI shows spinner (12ms) → Gateway validates JWT → Redis cache hit → State updated with 8 records!'],
+      auth:    ['401 AUTH', 'Gateway intercepts missing Bearer header → returns 401 → Frontend redirects to refresh-token flow!'],
+      limit:   ['429 LIMIT', 'Redis token bucket empty → Gateway rejects with Retry-After: 1s → UI backs off cleanly without crashing!'],
+      offline: ['QUEUED', 'Network drop detected → Mutation saved to local Hive/SQLite → Replayed with conflict check on reconnect!'],
+    };
+    document.querySelectorAll('[data-toon-req]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [code, msg] = MAP[btn.dataset.toonReq] || MAP.ok;
+        badge.textContent = code;
+        log.textContent = msg;
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initToonLab);
+  else initToonLab();
+})();

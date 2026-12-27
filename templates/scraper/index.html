@@ -44,7 +44,7 @@
       } catch (_) {}
     })();
   </script>
-  <link rel="icon" type="image/jpeg" href="../../icon.jpeg"/>
+  <link rel="icon" type="image/png" href="../../assets/logo.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -83,7 +83,7 @@
     <!-- TOP RECORD SUMMARY & FORMAT TOOLBAR -->
     <section id="feed" class="sc-hero sc-enter" data-entity="profile">
       <div class="hero-row">
-        <img src="../../profile.jpeg" alt="Santhosh G portrait" class="sc-avatar" itemprop="image"/>
+        <img src="../../assets/portraits/scraper.jpg" alt="Santhosh G portrait" class="sc-avatar" itemprop="image"/>
         <div class="hero-meta">
           <p class="sc-kicker">STRUCTURED PORTFOLIO · SCHEMA.ORG/PERSON · EASY SCRAPER EDITION</p>
           <h1 class="sc-title" data-field="name" itemprop="name">Santhosh G <span class="sc-alias">(Santo)</span></h1>
@@ -182,10 +182,28 @@
       </div>
     </section>
 
+    <!-- MOCK REST API & VALIDATION INSPECTOR -->
+    <section class="record-card sc-enter" style="--d:100ms;" aria-label="Mock REST API endpoint inspector">
+      <div class="card-head">
+        <h2>05 · Mock REST API &amp; Error Handling</h2>
+        <span class="selector-hint">GET /api/v1/* · live JSON response</span>
+      </div>
+      <div style="padding:1rem 1.25rem;display:grid;gap:0.75rem;">
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
+          <button type="button" class="sc-btn sc-btn-primary" data-sc-api="/api/v1/profile">GET /profile</button>
+          <button type="button" class="sc-btn" data-sc-api="/api/v1/projects?domain=Backend">GET /projects?domain=Backend</button>
+          <button type="button" class="sc-btn" data-sc-api="/api/v1/skills/go">GET /skills/go</button>
+          <button type="button" class="sc-btn" data-sc-api="/api/v1/invalid">GET /unknown (404)</button>
+          <span class="mono-cell" id="scApiStatus" style="margin-left:auto;color:var(--accent-text);font-weight:700;">READY</span>
+        </div>
+        <pre class="raw-pre" id="scApiOut" style="max-height:190px;margin:0;">{ "hint": "Click an endpoint above to inspect structured headers + body." }</pre>
+      </div>
+    </section>
+
     <!-- SCRAPER CLI TERMINAL -->
     <section id="terminal" class="record-card term-card sc-enter" style="--d:120ms;" role="region" aria-label="Scraper CLI terminal">
       <div class="card-head">
-        <h2>05 · Query &amp; Theme Terminal</h2>
+        <h2>06 · Query &amp; Theme Terminal</h2>
         <div class="term-head-right">
           <span class="selector-hint">Tab complete · ↑↓ history</span>
           <button type="button" class="sc-btn sc-btn-sm" id="scTermClear">Clear</button>

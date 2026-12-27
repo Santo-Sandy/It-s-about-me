@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>santo@unix — CRT Shell Portfolio</title>
+  <meta name="description" content="Retro amber-phosphor CRT terminal portfolio of Santhosh G (Santo) — Junior Software Engineer at Kriyatec. Browse virtual files, probe backend endpoints, and switch between 9 themes."/>
+  <meta name="theme-color" content="#120e07"/>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('unix_theme');
+        var dark = saved ? saved === 'dark' : true;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="../../assets/logo.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="crt-scan" aria-hidden="true"></div>
+  <header class="ux-bar">
+    <div class="ux-title">
+      <img src="../../assets/logo.png" alt="" width="20" height="20" class="ux-logo"/>
+      <span>SANTO-TTY0 :: /home/santo</span>
+    </div>
+    <div class="ux-actions">
+      <span class="ux-clock" id="uxClock">--:--:-- IST</span>
+      <button type="button" class="ux-btn" id="themeToggle" data-theme-toggle aria-pressed="true" aria-label="Switch theme">
+        <span data-theme-label>CRT</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="ux-shell">
+    <!-- Left Rail: Virtual Files + Amber Portrait -->
+    <aside class="ux-sidebar" aria-label="Virtual filesystem">
+      <div class="ux-portrait-box">
+        <img src="../../assets/portraits/unix.jpg" alt="Santhosh G portrait edited in amber CRT tone" class="ux-portrait"/>
+        <div class="ux-id">
+          <strong>Santhosh G (Santo)</strong>
+          <span>Junior Software Engineer @ Kriyatec</span>
+          <span>M.Sc. CS (84%) · Tamil Nadu, IN</span>
+        </div>
+      </div>
+
+      <div class="ux-fs-head">/home/santo/files</div>
+      <nav class="ux-files" id="uxFiles" aria-label="Portfolio files"></nav>
+
+      <div class="ux-fs-head">Backend Probe</div>
+      <div class="ux-probe">
+        <button type="button" class="ux-btn ux-btn-wide" id="uxPingBtn">curl /api/v1/health</button>
+        <button type="button" class="ux-btn ux-btn-wide" id="uxCacheBtn">redis GET profile</button>
+        <div class="ux-probe-out" id="uxProbeOut">READY — awaiting request</div>
+      </div>
+    </aside>
+
+    <!-- Right Split: File Viewer + Interactive Shell -->
+    <div class="ux-main">
+      <section class="ux-pane" aria-label="File preview">
+        <div class="ux-pane-head">
+          <span id="uxFilePath">~/README.md</span>
+          <span id="uxFileSize" class="ux-muted">1.2 KB · UTF-8</span>
+        </div>
+        <pre class="ux-viewer" id="uxViewer"></pre>
+      </section>
+
+      <section class="ux-pane ux-term-pane" id="terminal" aria-label="Interactive Unix shell">
+        <div class="ux-pane-head">
+          <span>INTERACTIVE SHELL (ls, cat, curl, grep, ping, theme)</span>
+          <button type="button" class="ux-btn ux-btn-xs" id="uxTermClear">clear</button>
+        </div>
+        <div class="ux-term-out" id="uxTermOut" aria-live="polite">
+          <div class="ux-line ux-muted">SANTO UNIX v2.6 logged in. Try: <code>ls</code>, <code>cat projects.tbl</code>, <code>curl /api/v1/status</code>, <code>theme toggle</code>, or <code>help</code>.</div>
+        </div>
+        <label class="ux-prompt-row" for="uxTermInput">
+          <span class="ux-prompt">santo@unix:~$</span>
+          <input type="text" id="uxTermInput" autocomplete="off" spellcheck="false" placeholder="ls | cat skills.env | curl /api/v1/projects | theme blueprint"/>
+        </label>
+        <div class="ux-chips">
+          <button type="button" class="ux-chip" data-ux-cmd="ls">ls</button>
+          <button type="button" class="ux-chip" data-ux-cmd="cat README.md">cat README.md</button>
+          <button type="button" class="ux-chip" data-ux-cmd="cat projects.tbl">cat projects.tbl</button>
+          <button type="button" class="ux-chip" data-ux-cmd="curl /api/v1/status">curl status</button>
+          <button type="button" class="ux-chip" data-ux-cmd="grep Go">grep Go</button>
+          <button type="button" class="ux-chip" data-ux-cmd="theme toggle">theme toggle</button>
+          <button type="button" class="ux-chip" data-ux-cmd="theme blueprint">theme blueprint</button>
+          <button type="button" class="ux-chip" data-ux-cmd="theme bento">theme bento</button>
+          <button type="button" class="ux-chip" data-ux-cmd="help">help</button>
+          <button type="button" class="ux-chip" data-ux-cmd="clear">clear</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script defer src="app.js"></script>
+  <script defer src="../../theme-bridge.js"></script>
+</body>
+</html>

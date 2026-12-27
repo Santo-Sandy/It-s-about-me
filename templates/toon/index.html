@@ -17,7 +17,7 @@
       } catch (_) {}
     })();
   </script>
-  <link rel="icon" type="image/jpeg" href="../../icon.jpeg"/>
+  <link rel="icon" type="image/png" href="../../assets/logo.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet"/>
@@ -99,7 +99,7 @@
             <span class="sticker sticker-top">POW! JR. SWE</span>
             <span class="sticker sticker-side">KRIYATEC</span>
             <div class="portrait-frame">
-              <img src="../../profile.jpeg" alt="Santhosh G (Santo) portrait"/>
+              <img src="../../assets/portraits/toon.jpg" alt="Santhosh G (Santo) portrait"/>
             </div>
             <div class="portrait-caption">
               <span>SANTHOSH G</span>
@@ -183,6 +183,24 @@
           <span class="sec-tag tag-plum">INTERACTIVE SHELL</span>
           <h2 class="sec-title">TOON-SHELL Terminal</h2>
           <p class="sec-sub">Type <code>help</code> to explore or switch themes live with <code>theme toggle</code>, <code>theme dark</code>, <code>theme cyber</code>, <code>theme dossier</code>, <code>theme atelier</code>, or <code>theme scraper</code>.</p>
+        </div>
+
+        <div class="toon-term reveal" role="region" aria-label="Toon frontend and backend logic toy" style="margin-bottom:1.5rem;background:var(--surface);color:var(--ink);">
+          <div class="tt-bar">
+            <span class="tt-title">⚡ LOGIC LAB · Frontend → Gateway → Go → Redis/Postgres</span>
+            <span id="toonLabBadge" style="font-size:0.72rem;font-weight:700;padding:0.15rem 0.5rem;border:2px solid #1e1b18;border-radius:8px;background:#fff;">READY</span>
+          </div>
+          <div style="padding:1rem 1.2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;align-items:center;">
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+              <button type="button" class="tt-chip" data-toon-req="ok">GET /api/projects (200)</button>
+              <button type="button" class="tt-chip" data-toon-req="auth">No JWT Token (401)</button>
+              <button type="button" class="tt-chip" data-toon-req="limit">Spam Burst (429)</button>
+              <button type="button" class="tt-chip" data-toon-req="offline">Offline Queue (Sync)</button>
+            </div>
+            <div id="toonLabLog" style="font-family:var(--font-mono);font-size:0.76rem;font-weight:600;padding:0.75rem 0.9rem;border:2.5px solid var(--border);border-radius:12px;background:var(--bg-alt);min-height:74px;">
+              Click any scenario button to trace how UI state &amp; Go backend handle it!
+            </div>
+          </div>
         </div>
 
         <div class="toon-term reveal" role="region" aria-label="Toon comic terminal">

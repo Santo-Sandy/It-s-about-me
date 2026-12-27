@@ -56,7 +56,7 @@
 }
 .game-play-btn {
   width: 100%; padding: 0.88rem; background: var(--grad-primary);
-  color: var(--accent-on-solid); border: none; font-weight: 700; font-size: 0.9rem;
+  color: #fff; border: none; font-weight: 700; font-size: 0.9rem;
   display: flex; align-items: center; justify-content: center; gap: 0.6rem;
   cursor: pointer; transition: filter 0.25s ease, letter-spacing 0.25s ease;
 }
@@ -133,7 +133,7 @@
 }
 .game-action-btn {
   padding: 0.5rem 1.15rem; border: none; border-radius: var(--radius-full);
-  background: var(--grad-primary); color: var(--accent-on-solid); font-weight: 700; font-size: 0.82rem;
+  background: var(--grad-primary); color: #fff; font-weight: 700; font-size: 0.82rem;
   font-family: 'JetBrains Mono', monospace; cursor: pointer;
   transition: transform 0.2s var(--ease-out-expo), box-shadow 0.2s ease;
 }

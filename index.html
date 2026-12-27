@@ -4,12 +4,12 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Santo | Software Engineer Portfolio</title>
-  <meta name="description" content="Multi-template portfolio of Santhosh G (Santo) — Junior Software Engineer at Kriyatec. Switch seamlessly between Cyber, Dossier, Atelier, Toon, and Scraper templates with Light and Dark modes and built-in terminals."/>
-  <link rel="icon" type="image/jpeg" href="icon.jpeg"/>
+  <meta name="description" content="Multi-template portfolio of Santhosh G (Santo) — Junior Software Engineer at Kriyatec. Switch between 9 distinct designs (Cyber, Dossier, Atelier, Toon, Scraper, Unix, Blueprint, Bento, Zine) with Light/Dark modes and interactive engineering labs."/>
+  <link rel="icon" type="image/png" href="assets/logo.png"/>
   <script>
     (function () {
       try {
-        var valid = { cyber: 1, dossier: 1, atelier: 1, toon: 1, scraper: 1 };
+        var valid = { cyber: 1, dossier: 1, atelier: 1, toon: 1, scraper: 1, unix: 1, blueprint: 1, bento: 1, zine: 1 };
         var qt = new URLSearchParams(window.location.search).get('template');
         var st = localStorage.getItem('portfolio_template');
         var tpl = valid[qt] ? qt : valid[st] ? st : 'cyber';
@@ -33,51 +33,84 @@
     allow="clipboard-write"
   ></iframe>
 
-  <!-- Unified 5-Template & Light/Dark Theme Switcher Dock -->
-  <div class="switcher-dock" id="switcherDock" role="region" aria-label="Portfolio template and theme switcher">
-    <div class="dock-group" role="group" aria-label="Choose portfolio template">
-      <button type="button" class="dock-tpl-btn" data-tpl="cyber" aria-pressed="true" title="Cyber Obsidian &amp; Gold / Porcelain &amp; Bronze (Alt+1)">
-        <span class="dock-dot cyber" aria-hidden="true"></span>
-        <span>Cyber</span>
-      </button>
-      <button type="button" class="dock-tpl-btn" data-tpl="dossier" aria-pressed="false" title="Dossier Swiss Monochrome &amp; Oxblood (Alt+2)">
-        <span class="dock-dot dossier" aria-hidden="true"></span>
-        <span>Dossier</span>
-      </button>
-      <button type="button" class="dock-tpl-btn" data-tpl="atelier" aria-pressed="false" title="Atelier Editorial Ivory &amp; Espresso (Alt+3)">
-        <span class="dock-dot atelier" aria-hidden="true"></span>
-        <span>Atelier</span>
-      </button>
-      <button type="button" class="dock-tpl-btn" data-tpl="toon" aria-pressed="false" title="Toon Comic Neo-Brutalist (Alt+4)">
-        <span class="dock-dot toon" aria-hidden="true"></span>
-        <span>Toon</span>
-      </button>
-      <button type="button" class="dock-tpl-btn" data-tpl="scraper" aria-pressed="false" title="Scraper Structured Data Feed (Alt+5)">
-        <span class="dock-dot scraper" aria-hidden="true"></span>
-        <span>Scraper</span>
-      </button>
+  <!-- Minimal On-Demand Theme Trigger (Options stay hidden until clicked) -->
+  <button
+    type="button"
+    class="theme-launcher"
+    id="dockTrigger"
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-controls="themePopover"
+    title="Choose portfolio theme (Alt+M)"
+  >
+    <img src="assets/logo.png" alt="" class="launcher-logo" width="22" height="22"/>
+    <span class="launcher-label">Themes</span>
+    <span class="launcher-active" id="launcherActive">Cyber</span>
+  </button>
+
+  <!-- Hidden-by-Default Popover Picker (Opens only when user clicks Themes) -->
+  <div class="theme-popover" id="themePopover" role="dialog" aria-modal="false" aria-label="Select portfolio theme and color mode" hidden>
+    <div class="popover-head">
+      <div class="popover-title-group">
+        <img src="assets/logo.png" alt="" width="24" height="24" class="popover-logo"/>
+        <div>
+          <div class="popover-title">Portfolio Themes</div>
+          <div class="popover-sub">9 layouts · Alt+1–9 · Alt+T</div>
+        </div>
+      </div>
+      <div class="popover-head-actions">
+        <button type="button" class="dock-theme-btn" id="dockThemeToggle" aria-pressed="true" aria-label="Switch to Light theme" title="Toggle Light / Dark theme (Alt+T)">
+          <span class="dock-theme-icon" aria-hidden="true">
+            <svg class="dock-ico-sun" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="dock-ico-moon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          </span>
+          <span class="dock-theme-label" id="dockThemeLabel">Dark</span>
+        </button>
+        <button type="button" class="dock-close-btn" id="dockClose" aria-label="Close theme picker">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
     </div>
 
-    <span class="dock-divider" aria-hidden="true"></span>
-
-    <button type="button" class="dock-theme-btn" id="dockThemeToggle" aria-pressed="true" aria-label="Switch to Light theme" title="Toggle Light / Dark theme (Alt+T)">
-      <span class="dock-theme-icon" aria-hidden="true">
-        <svg class="dock-ico-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="dock-ico-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
-      </span>
-      <span class="dock-theme-label" id="dockThemeLabel">Dark</span>
-    </button>
-
-    <button type="button" class="dock-close-btn" id="dockClose" aria-label="Minimize theme switcher" title="Minimize switcher">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-    </button>
+    <div class="popover-grid" role="group" aria-label="Choose portfolio template">
+      <button type="button" class="dock-tpl-btn" data-tpl="cyber" aria-pressed="true" title="Cyber (Alt+1)">
+        <span class="dock-dot cyber" aria-hidden="true"></span>
+        <span class="tpl-meta"><strong>Cyber</strong><small>Neon / Slate</small></span>
+      </button>
+      <button type="button" class="dock-tpl-btn" data-tpl="dossier" aria-pressed="false" title="Dossier (Alt+2)">
+        <span class="dock-dot dossier" aria-hidden="true"></span>
+        <span class="tpl-meta"><strong>Dossier</strong><small>Swiss Oxblood</small></span>
+      </button>
+      <button type="button" class="dock-tpl-btn" data-tpl="atelier" aria-pressed="false" title="Atelier (Alt+3)">
+        <span class="dock-dot atelier" aria-hidden="true"></span>
+        <span class="tpl-meta"><strong>Atelier</strong><small>Editorial Ivory</small></span>
+      </button>
+      <button type="button" class="dock-tpl-btn" data-tpl="toon" aria-pressed="false" title="Toon (Alt+4)">
+        <span class="dock-dot toon" aria-hidden="true"></span>
+        <span class="tpl-meta"><strong>Toon</strong><small>Comic Pop</small></span>
+      </button>
+      <button type="button" class="dock-tpl-btn" data-tpl="scraper" aria-pressed="false" title="Scraper (Alt+5)">
+        <span class="dock-dot scraper" aria-hidden="true"></span>
+        <span class="tpl-meta"><strong>Scraper</strong><small>JSON / CSV Feed</small></span>
+      </button>
+      <button type="button" class="dock-tpl-btn" data-tpl="unix" aria-pressed="false" title="Unix (Alt+6)">
+        <span class="dock-dot unix" aria-hidden="true"></span>
+        <span class="tpl-meta"><strong>Unix</strong><small>Amber CRT OS</small></span>
+      </button>
+      <button type="button" class="dock-tpl-btn" data-tpl="blueprint" aria-pressed="false" title="Blueprint (Alt+7)">
+        <span class="dock-dot blueprint" aria-hidden="true"></span>
+        <span class="tpl-meta"><strong>Blueprint</strong><small>CAD Drafting</small></span>
+      </button>
+      <button type="button" class="dock-tpl-btn" data-tpl="bento" aria-pressed="false" title="Bento (Alt+8)">
+        <span class="dock-dot bento" aria-hidden="true"></span>
+        <span class="tpl-meta"><strong>Bento</strong><small>Modular Grid</small></span>
+      </button>
+      <button type="button" class="dock-tpl-btn" data-tpl="zine" aria-pressed="false" title="Zine (Alt+9)">
+        <span class="dock-dot zine" aria-hidden="true"></span>
+        <span class="tpl-meta"><strong>Zine</strong><small>Broadsheet</small></span>
+      </button>
+    </div>
   </div>
-
-  <!-- Minimal Reopen Pill when Dock is Minimized -->
-  <button type="button" class="dock-reopen-btn" id="dockReopen" aria-label="Open theme and template switcher">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
-    <span>Themes (5)</span>
-  </button>
 
   <script defer src="switcher.js"></script>
 </body>

@@ -26,8 +26,8 @@
 
     function spawnSparks(x, y) {
       if (!sparkLayer) return;
-      const accent = isLightTheme() ? '#7c511d' : '#d4a359';
-      const alt = isLightTheme() ? '#5c3726' : '#c87d55';
+      const accent = isLightTheme() ? '#0369a1' : '#22d3ee';
+      const alt = isLightTheme() ? '#6d28d9' : '#a78bfa';
       for (let i = 0; i < 8; i++) {
         const spark = document.createElement('div');
         spark.className = 'shuriken-spark';
@@ -124,7 +124,7 @@
       function drawSplash() {
         if (dismissed) return;
         ctx.clearRect(0, 0, W, H);
-        const dotRgb = isLightTheme() ? '124, 81, 29' : '212, 163, 89';
+        const dotRgb = isLightTheme() ? '3, 105, 161' : '34, 211, 238';
         particles.forEach((p) => {
           p.x += p.vx;
           p.y += p.vy;
@@ -147,13 +147,13 @@
       dismissed = true;
       splash.classList.add('hide');
       // Start hero entrance choreography smoothly as splash fades
-      setTimeout(markReady, 100);
-      setTimeout(() => splash.remove(), 650);
+      setTimeout(markReady, 120);
+      setTimeout(() => splash.remove(), 750);
     };
 
-    // Crisp ~850ms champagne-gold reveal with safety fallback
-    const minTimer = setTimeout(dismiss, 850);
-    const hardFallback = setTimeout(dismiss, 1800);
+    // Crisp ~1.3s splash with safety fallback so slow CDNs never stall the page
+    const minTimer = setTimeout(dismiss, 1300);
+    const hardFallback = setTimeout(dismiss, 2400);
     if (document.readyState === 'complete') {
       clearTimeout(hardFallback);
     } else {
@@ -164,7 +164,7 @@
           setTimeout(() => {
             clearTimeout(minTimer);
             dismiss();
-          }, 580);
+          }, 950);
         },
         { once: true }
       );
@@ -228,8 +228,8 @@
       if (!inViewport) return;
       ctx.clearRect(0, 0, W, H);
       const light = isLightTheme();
-      const nodeColor = light ? 'rgba(124, 81, 29, 0.44)' : 'rgba(212, 163, 89, 0.56)';
-      const lineRgb = light ? '92, 55, 38' : '200, 125, 85';
+      const nodeColor = light ? 'rgba(3, 105, 161, 0.42)' : 'rgba(34, 211, 238, 0.55)';
+      const lineRgb = light ? '109, 40, 217' : '167, 139, 250';
       const lineMaxAlpha = light ? 0.14 : 0.24;
 
       particles.forEach((p, i) => {

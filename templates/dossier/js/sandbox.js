@@ -395,10 +395,182 @@
     render();
   }
 
+  /* 4. JWT & IAM RBAC Guard Evaluator */
+  function initRbacGuard() {
+    const roleEl = document.getElementById('rbacRole');
+    const routeEl = document.getElementById('rbacRoute');
+    const expEl = document.getElementById('rbacExpired');
+    const tenantEl = document.getElementById('rbacCrossTenant');
+    const btn = document.getElementById('rbacEvalBtn');
+    const badge = document.getElementById('rbacBadge');
+    const reason = document.getElementById('rbacReason');
+    const trace = document.getElementById('rbacTrace');
+    if (!roleEl || !routeEl || !trace) return;
+
+    const ROLE_SCOPES = {
+      admin: ['fleet:read', 'fleet:write', 'trip:update_own', 'iam:admin'],
+      dispatcher: ['fleet:read', 'fleet:write', 'trip:update_own'],
+      driver: ['fleet:read', 'trip:update_own'],
+      viewer: ['fleet:read'],
+    };
+    const ROUTE_REQ = {
+      'GET /v1/fleet/vehicles': 'fleet:read',
+      'POST /v1/fleet/assign': 'fleet:write',
+      'PATCH /v1/trips/self': 'trip:update_own',
+      'DELETE /v1/iam/roles': 'iam:admin',
+    };
+
+    function evaluate() {
+      const role = roleEl.value;
+      const route = routeEl.value;
+      const needed = ROUTE_REQ[route];
+      const scopes = ROLE_SCOPES[role] || [];
+      const expired = Boolean(expEl?.checked);
+      const crossTenant = Boolean(tenantEl?.checked);
+
+      let status = 200;
+      let cls = 'online';
+      let msg = `Allowed: role "${role}" holds scope "${needed}".`;
+      let step = 'ALLOW -> forward to Go handler';
+
+      if (expired) {
+        status = 401;
+        cls = 'conflict';
+        msg = 'Unauthorized: JWT exp claim is in the past; refresh token required.';
+        step = 'ABORT 401 -> jwt_verify failed (token expired)';
+      } else if (crossTenant) {
+        status = 403;
+        cls = 'conflict';
+        msg = 'Forbidden: X-Tenant-ID does not match signed JWT tid claim.';
+        step = 'ABORT 403 -> tenant_isolation check failed';
+      } else if (!scopes.includes(needed)) {
+        status = 403;
+        cls = 'conflict';
+        msg = `Forbidden: role "${role}" is missing required scope "${needed}".`;
+        step = `ABORT 403 -> rbac_check("${needed}") denied`;
+      }
+
+      if (badge) { badge.textContent = `HTTP ${status}`; badge.className = `state-chip ${cls}`; }
+      if (reason) reason.textContent = msg;
+      trace.textContent = JSON.stringify({
+        route,
+        middleware_result: step,
+        jwt_claims: {
+          sub: 'usr_santo_demo',
+          role,
+          tid: crossTenant ? 'tenant_alpha != tenant_beta' : 'tenant_alpha',
+          exp: expired ? 'EXPIRED (-120s)' : 'VALID (+840s)',
+          scopes,
+        },
+        required_scope: needed,
+        http_status: status,
+      }, null, 2);
+    }
+
+    [roleEl, routeEl, expEl, tenantEl].forEach((el) => el?.addEventListener('change', evaluate));
+    btn?.addEventListener('click', evaluate);
+    evaluate();
+  }
+
+  /* 5. Frontend Debounce & Optimistic UI Rollback Lab */
+  function initFrontendStateLab() {
+    const search = document.getElementById('feSearch');
+    const keysEl = document.getElementById('feKeys');
+    const callsEl = document.getElementById('feCalls');
+    const savedEl = document.getElementById('feSaved');
+    const sLog = document.getElementById('feSearchLog');
+    const taskInput = document.getElementById('feTaskInput');
+    const addBtn = document.getElementById('feAddBtn');
+    const failToggle = document.getElementById('feFailToggle');
+    const taskList = document.getElementById('feTaskList');
+    if (!search && !taskList) return;
+
+    let keys = 0;
+    let calls = 0;
+    let timer = null;
+
+    function updateMetrics() {
+      if (keysEl) keysEl.textContent = String(keys);
+      if (callsEl) callsEl.textContent = String(calls);
+      const pct = keys > 0 ? Math.max(0, Math.round(((keys - calls) / keys) * 100)) : 0;
+      if (savedEl) savedEl.textContent = `${pct}%`;
+    }
+
+    function pushSearchLog(tag, text, cls) {
+      if (!sLog) return;
+      const row = document.createElement('div');
+      row.className = `log-entry ${cls}`;
+      row.innerHTML = `<span class="log-tag">[${tag}]</span><span></span>`;
+      row.querySelector('span:last-child').textContent = text;
+      sLog.prepend(row);
+      while (sLog.children.length > 6) sLog.lastChild.remove();
+    }
+
+    search?.addEventListener('input', () => {
+      keys += 1;
+      updateMetrics();
+      clearTimeout(timer);
+      const val = search.value.trim();
+      timer = setTimeout(() => {
+        calls += 1;
+        updateMetrics();
+        pushSearchLog('GET 200', `/api/search?q="${val || '*'}" executed after 350ms idle.`, 'ok');
+      }, 350);
+    });
+    if (sLog) pushSearchLog('IDLE', 'Type rapidly above to watch debounce collapse bursts into 1 API call.', 'info');
+
+    let tasks = [
+      { id: 1, label: 'Verify Redis cache TTL on fleet routes', state: 'saved' },
+      { id: 2, label: 'Run migration check on PostgreSQL replica', state: 'saved' },
+    ];
+    let nextId = 3;
+
+    function renderTasks() {
+      if (!taskList) return;
+      taskList.innerHTML = tasks
+        .map((t) => {
+          const cls = t.state === 'pending' ? 'offline' : t.state === 'error' ? 'conflict' : 'online';
+          const tag = t.state === 'pending' ? 'SAVING…' : t.state === 'error' ? 'ROLLED BACK' : 'SYNCED';
+          return `<li class="fe-task-row"><span>${t.label.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span><span class="state-chip ${cls}">${tag}</span></li>`;
+        })
+        .join('');
+    }
+
+    addBtn?.addEventListener('click', () => {
+      const text = taskInput?.value.trim();
+      if (!text) return;
+      const id = nextId++;
+      const shouldFail = Boolean(failToggle?.checked);
+      tasks = [{ id, label: text, state: 'pending' }, ...tasks].slice(0, 6);
+      taskInput.value = '';
+      renderTasks();
+
+      setTimeout(() => {
+        if (shouldFail) {
+          tasks = tasks.map((t) => (t.id === id ? { ...t, state: 'error' } : t));
+          renderTasks();
+          setTimeout(() => {
+            tasks = tasks.filter((t) => t.id !== id);
+            renderTasks();
+          }, 1100);
+        } else {
+          tasks = tasks.map((t) => (t.id === id ? { ...t, state: 'saved' } : t));
+          renderTasks();
+        }
+      }, 550);
+    });
+    taskInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') addBtn?.click();
+    });
+    renderTasks();
+  }
+
   Dossier.initSandbox = function initSandbox() {
     initTabs();
     initConflictSimulator();
     initMinimax();
     initRateLimiter();
+    initRbacGuard();
+    initFrontendStateLab();
   };
 })(window);

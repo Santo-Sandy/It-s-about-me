@@ -7,14 +7,14 @@
   const { CanvasUtils, ScoreStore, setControls } = games;
 
   const SYMBOLS = [
-    { label: '</>', color: '#e2be7e' },
-    { label: 'GO', color: '#d4a359' },
-    { label: 'DB', color: '#e6d2b5' },
-    { label: 'API', color: '#c87d55' },
-    { label: 'JS', color: '#e2a856' },
-    { label: 'TS', color: '#d9936a' },
-    { label: 'UI', color: '#d96b6b' },
-    { label: 'CLI', color: '#b88856' },
+    { label: '</>', color: '#00f0ff' },
+    { label: 'GO', color: '#00add8' },
+    { label: 'DB', color: '#00ff9d' },
+    { label: 'API', color: '#9d4edd' },
+    { label: 'JS', color: '#ffb703' },
+    { label: 'TS', color: '#61dafb' },
+    { label: 'UI', color: '#ff0055' },
+    { label: 'CLI', color: '#a855f7' },
   ];
 
   function createMemoryMatch(ctx, canvas, controls) {
@@ -68,7 +68,7 @@
     }
 
     function render() {
-      ctx.fillStyle = '#110f0d';
+      ctx.fillStyle = '#060814';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       cards.forEach((card, idx) => {
@@ -81,25 +81,25 @@
         CanvasUtils.drawRoundRect(ctx, x, y, cardW, cardH, 10);
 
         if (isFaceUp) {
-          ctx.fillStyle = card.matched ? 'rgba(212, 163, 89, 0.16)' : 'rgba(29, 25, 22, 0.96)';
+          ctx.fillStyle = card.matched ? 'rgba(0, 255, 157, 0.14)' : 'rgba(13, 17, 39, 0.95)';
           ctx.fill();
-          ctx.strokeStyle = card.matched ? '#e2be7e' : card.color;
+          ctx.strokeStyle = card.matched ? '#00ff9d' : card.color;
           ctx.lineWidth = 2.5;
           ctx.stroke();
 
-          ctx.fillStyle = card.matched ? '#e2be7e' : card.color;
+          ctx.fillStyle = card.matched ? '#00ff9d' : card.color;
           ctx.font = '700 22px "JetBrains Mono", monospace';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(card.label, x + cardW / 2, y + cardH / 2);
         } else {
-          ctx.fillStyle = '#1d1916';
+          ctx.fillStyle = '#11172a';
           ctx.fill();
-          ctx.strokeStyle = 'rgba(212, 163, 89, 0.28)';
+          ctx.strokeStyle = 'rgba(0, 240, 255, 0.25)';
           ctx.lineWidth = 1.5;
           ctx.stroke();
 
-          ctx.fillStyle = 'rgba(212, 163, 89, 0.42)';
+          ctx.fillStyle = 'rgba(0, 240, 255, 0.35)';
           ctx.font = '700 18px "JetBrains Mono", monospace';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';

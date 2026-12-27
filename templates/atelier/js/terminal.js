@@ -30,7 +30,7 @@
         `  experience  Roles at Kriyatec\n` +
         `  projects    Selected works monograph\n` +
         `  contact     Correspondence details\n` +
-        `  theme       Switch mode (light|dark|toggle) or template (cyber|dossier|atelier|toon|scraper)\n` +
+        `  theme       Switch mode (light|dark|toggle) or any of 9 templates\n` +
         `  whoami      Current reader session\n` +
         `  date        Current timestamp\n` +
         `  clear       Clear console`,
@@ -76,6 +76,10 @@
       'theme atelier',
       'theme toon',
       'theme scraper',
+      'theme unix',
+      'theme blueprint',
+      'theme bento',
+      'theme zine',
     ];
 
     function addLine(cls, html) {
@@ -159,4 +163,49 @@
       input.focus();
     });
   };
+})(window);
+
+(function (global) {
+  function initAtelierLab() {
+    const out = document.getElementById('atLabOut');
+    const fetchBtn = document.getElementById('atFetchBtn');
+    const invBtn = document.getElementById('atInvalidateBtn');
+    const retryBtn = document.getElementById('atRetryBtn');
+    const resetBtn = document.getElementById('atLabReset');
+    if (!out || !fetchBtn) return;
+
+    let warm = false, hits = 0, misses = 0, totalMs = 0;
+    function render(note) {
+      const reqs = hits + misses;
+      const avg = reqs ? `${Math.round(totalMs / reqs)}ms` : '--';
+      out.innerHTML =
+        `<div>Cache: <strong>${warm ? 'WARM (Redis)' : 'COLD (DB)'}</strong> · Hits: ${hits} · Misses: ${misses} · Avg: ${avg}</div>` +
+        `<div style="opacity:0.84;margin-top:0.35rem;">${note}</div>`;
+    }
+    fetchBtn.addEventListener('click', () => {
+      const ms = warm ? 4 + Math.floor(Math.random() * 5) : 48 + Math.floor(Math.random() * 24);
+      totalMs += ms;
+      if (warm) {
+        hits += 1;
+        render(`HTTP 200 · HIT redis:orders:v1 (${ms}ms)`);
+      } else {
+        misses += 1;
+        warm = true;
+        render(`HTTP 200 · MISS → queried PostgreSQL, populated Redis TTL 60s (${ms}ms)`);
+      }
+    });
+    invBtn?.addEventListener('click', () => {
+      warm = false;
+      render('DEL redis:orders:v1 · Cache invalidated after write mutation.');
+    });
+    retryBtn?.addEventListener('click', () => {
+      render('503 Transient -> retry #1 (200ms) -> 503 -> retry #2 (400ms) -> HTTP 200 OK (recovered)');
+    });
+    resetBtn?.addEventListener('click', () => {
+      warm = false; hits = 0; misses = 0; totalMs = 0;
+      render('Metrics reset. Press "GET /v1/orders" to compare PostgreSQL vs Redis latency.');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAtelierLab);
+  else initAtelierLab();
 })(window);

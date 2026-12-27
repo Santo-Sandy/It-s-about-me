@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Santhosh G — Modular Bento Portfolio</title>
+  <meta name="description" content="Modular bento dashboard portfolio of Santhosh G (Santo) — Junior Software Engineer at Kriyatec with live KPI tiles, frontend/backend benchmark labs, project cards, and built-in terminal."/>
+  <meta name="theme-color" content="#f4f2ee"/>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('bento_theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="../../assets/logo.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="bn-wrap">
+    <header class="bn-topbar">
+      <div class="bn-brand">
+        <img src="../../assets/logo.png" alt="" width="28" height="28" class="bn-logo"/>
+        <div><strong>Santhosh G</strong><span>Jr. Software Engineer · Kriyatec</span></div>
+      </div>
+      <div class="bn-top-actions">
+        <span class="bn-status"><span class="bn-dot"></span>Open for Roles</span>
+        <button type="button" class="bn-toggle" id="themeToggle" data-theme-toggle aria-pressed="false" aria-label="Switch theme">
+          <span data-theme-label>Stone</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="bento-grid">
+      <!-- Intro Tile (2 cols) -->
+      <section class="tile span-2 hero-tile">
+        <span class="t-kicker">MODULAR EDITION · 2026</span>
+        <h1>Clean systems across mobile, web &amp; microservices.</h1>
+        <p>Junior Software Engineer based in Tamil Nadu, India. Building offline-first Flutter apps, Go services with Redis &amp; PostgreSQL, and fast Angular 21 interfaces.</p>
+        <div class="tile-actions">
+          <a href="mailto:slantzer3112@gmail.com" class="bn-btn bn-primary">Email Santo →</a>
+          <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="bn-btn">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer" class="bn-btn">LinkedIn ↗</a>
+        </div>
+      </section>
+
+      <!-- Portrait Tile -->
+      <section class="tile portrait-tile">
+        <img src="../../assets/portraits/bento.jpg" alt="Santhosh G portrait" class="bn-portrait"/>
+        <div class="portrait-foot"><span>SANTO</span><span id="bnClock">--:-- IST</span></div>
+      </section>
+
+      <!-- KPI Tile -->
+      <section class="tile kpi-tile">
+        <span class="t-kicker">IMPACT METRICS</span>
+        <div class="kpi-list">
+          <div><strong>+45%</strong><span>Go Microservices Throughput</span></div>
+          <div><strong>-35%</strong><span>StoreLink API Payload</span></div>
+          <div><strong>84%</strong><span>M.Sc. Computer Science</span></div>
+          <div><strong>2×</strong><span>Code &amp; App Awards</span></div>
+        </div>
+      </section>
+
+      <!-- Interactive Backend & Frontend Lab Tile (2 cols) -->
+      <section class="tile span-2 lab-tile">
+        <div class="tile-head">
+          <span class="t-kicker">BACKEND &amp; FRONTEND LAB</span>
+          <span class="lab-badge" id="bnLabBadge">READY</span>
+        </div>
+        <div class="lab-controls">
+          <button type="button" class="bn-chip" id="bnApiWarm">Query w/ Redis</button>
+          <button type="button" class="bn-chip" id="bnApiCold">Query Direct DB</button>
+          <button type="button" class="bn-chip" id="bnRateTest">Test Burst (429)</button>
+          <input type="search" id="bnFilter" class="bn-input" placeholder="Live debounce filter projects (e.g. Go, Flutter)..."/>
+        </div>
+        <div class="lab-meter">
+          <div class="lab-bar"><div class="lab-fill" id="bnBar"></div></div>
+          <span id="bnLabText">Click a benchmark trigger or filter projects below.</span>
+        </div>
+      </section>
+
+      <!-- Projects Grid Tile (3 cols) -->
+      <section class="tile span-3 projects-tile">
+        <div class="tile-head">
+          <span class="t-kicker">SHIPPED PROJECTS</span>
+          <span class="lab-badge" id="bnCount">8 / 8</span>
+        </div>
+        <div class="bn-projects" id="bnProjects"></div>
+      </section>
+
+      <!-- Skills Tile -->
+      <section class="tile skills-tile">
+        <span class="t-kicker">CORE STACK</span>
+        <div class="bn-tags">
+          <span>Flutter</span><span>Dart</span><span>Go</span><span>Angular 21</span>
+          <span>TypeScript</span><span>Node.js</span><span>.NET Core</span><span>PostgreSQL</span>
+          <span>Redis</span><span>Bun ORM</span><span>Riverpod</span><span>Hive/SQLite</span>
+          <span>Docker</span><span>Linux</span><span>Git</span>
+        </div>
+      </section>
+
+      <!-- Integrated Terminal Tile (2 cols) -->
+      <section class="tile span-2 term-tile" id="terminal">
+        <div class="tile-head">
+          <span class="t-kicker">BENTO TERMINAL</span>
+          <button type="button" class="bn-chip" id="bnTermClear">Clear</button>
+        </div>
+        <div class="bn-term-out" id="bnTermOut" aria-live="polite">
+          <div class="bt-line muted">Type <code>help</code>, <code>stack</code>, <code>experience</code>, or <code>theme toggle</code> / <code>theme zine</code>.</div>
+        </div>
+        <label class="bn-prompt-row" for="bnTermInput">
+          <span class="bn-prompt">bento$</span>
+          <input type="text" id="bnTermInput" autocomplete="off" spellcheck="false" placeholder="help | stack | theme dark | theme zine | theme cyber"/>
+        </label>
+        <div class="bn-term-chips">
+          <button type="button" class="bn-chip" data-bn-cmd="help">help</button>
+          <button type="button" class="bn-chip" data-bn-cmd="stack">stack</button>
+          <button type="button" class="bn-chip" data-bn-cmd="experience">experience</button>
+          <button type="button" class="bn-chip" data-bn-cmd="theme toggle">theme toggle</button>
+          <button type="button" class="bn-chip" data-bn-cmd="theme zine">theme zine</button>
+          <button type="button" class="bn-chip" data-bn-cmd="theme cyber">theme cyber</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bn-footer">
+      <span>© 2026 Santhosh G (Santo) · Bento Grid Edition</span>
+      <span>Gummidipoondi, Tamil Nadu 601201 · +91 98947 89376</span>
+    </footer>
+  </div>
+
+  <script defer src="app.js"></script>
+  <script defer src="../../theme-bridge.js"></script>
+</body>
+</html>

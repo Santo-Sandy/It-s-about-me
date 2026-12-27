@@ -185,8 +185,8 @@
   function getPreviewPalette() {
     const light = document.documentElement.classList.contains('light');
     return light
-      ? { cyan: '#7c511d', violet: '#5c3726', emerald: '#9a5a14', rose: '#9e2a2b', tileHue: 28 }
-      : { cyan: '#d4a359', violet: '#c87d55', emerald: '#e6d2b5', rose: '#d96b6b', tileHue: 34 };
+      ? { cyan: '#0369a1', violet: '#6d28d9', emerald: '#047857', rose: '#be123c', tileHue: 200 }
+      : { cyan: '#22d3ee', violet: '#a78bfa', emerald: '#10e5a0', rose: '#fb7185', tileHue: 190 };
   }
 
   function drawPreview(canvasId, drawFn) {

@@ -251,6 +251,7 @@
       'download json', 'download md', 'download csv',
       'theme', 'theme light', 'theme dark', 'theme toggle',
       'theme cyber', 'theme dossier', 'theme atelier', 'theme toon', 'theme scraper',
+      'theme unix', 'theme blueprint', 'theme bento', 'theme zine',
       'whoami', 'date', 'clear',
     ];
 
@@ -284,7 +285,7 @@
             `  format html | json | md | csv     (switch live view)\n` +
             `  download json | md | csv          (export file)\n` +
             `  theme light | dark | toggle       (switch color mode)\n` +
-            `  theme cyber | dossier | atelier | toon | scraper\n` +
+            `  theme cyber | dossier | atelier | toon | scraper | unix | blueprint | bento | zine\n` +
             `  whoami / date / clear`
           ).replace(/\n/g, '<br/>')
         );
@@ -347,7 +348,7 @@
         return;
       }
       if (clean === 'scrape awards') {
-        addLine('st-out', esc(DATA.education_and_awards.map((e) => `[${e.type}] ${e.record} — ${e.result}`).join('\n')).replace(/\n/g, '<br/>'));
+        addLine('st-out', esc(DATA.education_and_awards.map((e) => `[${e.type}] ${e.record} — ${e.org} (${e.result})`).join('\n')).replace(/\n/g, '<br/>'));
         return;
       }
 
@@ -417,3 +418,27 @@
     boot();
   }
 })(window);
+
+(function () {
+  function initMockApi() {
+    const out = document.getElementById('scApiOut');
+    const status = document.getElementById('scApiStatus');
+    if (!out || !status) return;
+    const RESPONSES = {
+      '/api/v1/profile': ['HTTP 200 · 6ms (Redis HIT)', { name: 'Santhosh G', role: 'Junior Software Engineer', company: 'Kriyatec', location: 'Tamil Nadu, IN' }],
+      '/api/v1/projects?domain=Backend': ['HTTP 200 · 14ms (Postgres IDX)', { count: 1, items: [{ id: 'PRJ-02', title: 'FleetMatrix Service Backend', gain: '+45% throughput' }] }],
+      '/api/v1/skills/go': ['HTTP 200 · 5ms (Redis HIT)', { skill: 'Go (Golang)', areas: ['Microservices', 'API Gateway', 'IAM RBAC', 'Bun ORM'] }],
+      '/api/v1/invalid': ['HTTP 404 · 3ms', { error: 'ROUTE_NOT_FOUND', message: 'Endpoint does not exist in v1 router', hint: 'Try /api/v1/profile' }],
+    };
+    document.querySelectorAll('[data-sc-api]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ep = btn.dataset.scApi;
+        const [st, body] = RESPONSES[ep] || RESPONSES['/api/v1/invalid'];
+        status.textContent = st;
+        out.textContent = JSON.stringify({ endpoint: ep, timestamp: new Date().toISOString(), data: body }, null, 2);
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMockApi);
+  else initMockApi();
+})();

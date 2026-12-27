@@ -1,16 +1,20 @@
 /**
  * Shared Light/Dark theme and template-switching bridge loaded inside each
- * template iframe so the host switcher dock, each template's own toggle button,
+ * template iframe so the host theme picker, each template's own toggle button,
  * and every template's interactive terminal stay synchronized.
  */
 (function (global) {
-  const VALID_TEMPLATES = ['cyber', 'dossier', 'atelier', 'toon', 'scraper'];
+  const VALID_TEMPLATES = ['cyber', 'dossier', 'atelier', 'toon', 'scraper', 'unix', 'blueprint', 'bento', 'zine'];
   const TEMPLATE_LABELS = {
-    cyber:   'Cyber (Obsidian / Porcelain)',
-    dossier: 'Dossier (Monochrome / Oxblood)',
-    atelier: 'Atelier (Ivory / Espresso)',
-    toon:    'Toon (Comic / Neo-Brutalist)',
-    scraper: 'Scraper (Structured Data Feed)',
+    cyber:     'Cyber (Cyan / Slate)',
+    dossier:   'Dossier (Monochrome / Oxblood)',
+    atelier:   'Atelier (Ivory / Espresso)',
+    toon:      'Toon (Comic / Neo-Brutalist)',
+    scraper:   'Scraper (Structured Data Feed)',
+    unix:      'Unix (Amber CRT Shell)',
+    blueprint: 'Blueprint (CAD Drafting)',
+    bento:     'Bento (Modular Dashboard)',
+    zine:      'Zine (Risograph Broadsheet)',
   };
 
   function isDarkNow() {
@@ -73,9 +77,8 @@
         ok: true,
         text:
           `Active template: ${curTpl} | Mode: ${curMode}\n` +
-          `Usage:\n` +
-          `  theme light | dark | toggle   (switch color mode)\n` +
-          `  theme cyber | dossier | atelier | toon | scraper   (switch template)`,
+          `Color modes : theme light | theme dark | theme toggle\n` +
+          `Templates   : theme ${VALID_TEMPLATES.join(' | ')}`,
       };
     }
 
@@ -90,21 +93,15 @@
 
     if (VALID_TEMPLATES.includes(arg)) {
       if (arg === curTpl) {
-        return {
-          ok: true,
-          text: `Already viewing ${TEMPLATE_LABELS[arg]}.`,
-        };
+        return { ok: true, text: `Already viewing ${TEMPLATE_LABELS[arg]}.` };
       }
       switchTemplate(arg);
-      return {
-        ok: true,
-        text: `Switching template to ${TEMPLATE_LABELS[arg]}...`,
-      };
+      return { ok: true, text: `Switching template to ${TEMPLATE_LABELS[arg]}...` };
     }
 
     return {
       ok: false,
-      text: `Unknown theme option "${arg}". Try: light, dark, toggle, ${VALID_TEMPLATES.join(', ')}.`,
+      text: `Unknown option "${arg}". Try: light, dark, toggle, ${VALID_TEMPLATES.join(', ')}.`,
     };
   }
 
@@ -124,7 +121,6 @@
     handleThemeCommand,
   };
 
-  // Skip splash delay when switching templates inside the host frame
   if (global.location.search.includes('nosplash=1')) {
     const splash = document.getElementById('splash');
     if (splash) {
@@ -134,21 +130,18 @@
     }
   }
 
-  // Observe local theme changes and sync upward to the host switcher dock
   const observer = new MutationObserver(() => postTheme());
   observer.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ['data-theme', 'class'],
   });
 
-  // Listen for theme change messages from the host switcher dock
   global.addEventListener('message', (e) => {
     if (e.data && e.data.type === 'portfolio:set-theme') {
       applyTheme(Boolean(e.data.dark));
     }
   });
 
-  // Initial sync after template scripts initialize
   if (document.readyState === 'complete') {
     postTheme();
   } else {

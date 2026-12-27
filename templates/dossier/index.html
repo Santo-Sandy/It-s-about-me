@@ -17,7 +17,7 @@
       } catch (_) {}
     })();
   </script>
-  <link rel="icon" type="image/jpeg" href="../../icon.jpeg"/>
+  <link rel="icon" type="image/png" href="../../assets/logo.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -62,7 +62,7 @@
     <aside class="dossier-rail" id="dossierRail" aria-label="Portfolio index and identity">
       <div class="rail-top">
         <div class="identity-head">
-          <img src="../../profile.jpeg" alt="Santhosh G portrait" class="identity-photo" width="52" height="52"/>
+          <img src="../../assets/portraits/dossier.jpg" alt="Santhosh G portrait" class="identity-photo" width="52" height="52"/>
           <div class="identity-meta">
             <div class="identity-name">Santhosh G</div>
             <div class="identity-role">Jr. SWE @ Kriyatec</div>
@@ -294,13 +294,15 @@
             <span>Interactive Proof-of-Skill Demos</span>
           </div>
           <h2 class="sec-heading anim">Test the engineering logic live</h2>
-          <p class="sec-lead anim">Three working state machines modeled directly on production systems in this dossier—run them in your browser with no external calls.</p>
+          <p class="sec-lead anim">Five working frontend &amp; backend state machines modeled directly on production systems in this dossier—run them in your browser with no external calls.</p>
 
           <div class="sandbox-shell anim">
             <div class="sandbox-tabs" role="tablist" aria-label="Interactive engineering demos">
               <button type="button" class="sandbox-tab" role="tab" id="tab-sync" aria-selected="true" aria-controls="panel-sync">01 Offline Conflict Engine</button>
               <button type="button" class="sandbox-tab" role="tab" id="tab-mm" aria-selected="false" aria-controls="panel-mm" tabindex="-1">02 Minimax Tree Telemetry</button>
               <button type="button" class="sandbox-tab" role="tab" id="tab-rl" aria-selected="false" aria-controls="panel-rl" tabindex="-1">03 Gateway Rate Limiter</button>
+              <button type="button" class="sandbox-tab" role="tab" id="tab-rbac" aria-selected="false" aria-controls="panel-rbac" tabindex="-1">04 JWT &amp; RBAC Guard</button>
+              <button type="button" class="sandbox-tab" role="tab" id="tab-fe" aria-selected="false" aria-controls="panel-fe" tabindex="-1">05 Frontend State &amp; Debounce</button>
             </div>
 
             <!-- Demo 1: Offline Conflict Simulator -->
@@ -414,6 +416,72 @@
                     <div class="rl-count-cell"><span>Policy</span><strong>Token</strong></div>
                   </div>
                   <div class="sim-log" id="rlLog" role="log" aria-live="polite" aria-label="Gateway rate limit log" style="margin-top:0;min-height:175px;"></div>
+                </div>
+              </div>
+            </div>
+            <!-- Demo 4: JWT & IAM RBAC Guard (Backend Handling) -->
+            <div class="sandbox-panel" role="tabpanel" id="panel-rbac" aria-labelledby="tab-rbac">
+              <p class="sim-intro">Modeled on <strong>FleetMatrix</strong> Go middleware: evaluate JWT claims, tenant scope, and role permissions against protected routes to inspect HTTP <code>200</code> / <code>401</code> / <code>403</code> handling.</p>
+              <div class="lab-grid">
+                <div class="lab-controls">
+                  <div class="lab-field">
+                    <label for="rbacRole">Subject Role</label>
+                    <select id="rbacRole" class="zone-select">
+                      <option value="admin">admin (full tenant scope)</option>
+                      <option value="dispatcher" selected>dispatcher (read/assign fleet)</option>
+                      <option value="driver">driver (own trips only)</option>
+                      <option value="viewer">viewer (read-only)</option>
+                    </select>
+                  </div>
+                  <div class="lab-field">
+                    <label for="rbacRoute">Endpoint &amp; Action</label>
+                    <select id="rbacRoute" class="zone-select">
+                      <option value="GET /v1/fleet/vehicles">GET /v1/fleet/vehicles [fleet:read]</option>
+                      <option value="POST /v1/fleet/assign" selected>POST /v1/fleet/assign [fleet:write]</option>
+                      <option value="PATCH /v1/trips/self">PATCH /v1/trips/self [trip:update_own]</option>
+                      <option value="DELETE /v1/iam/roles">DELETE /v1/iam/roles [iam:admin]</option>
+                    </select>
+                  </div>
+                  <label class="toggle-check"><input type="checkbox" id="rbacExpired"/><span>Simulate expired JWT (<code>exp &lt; now</code>)</span></label>
+                  <label class="toggle-check"><input type="checkbox" id="rbacCrossTenant"/><span>Simulate cross-tenant header mismatch</span></label>
+                  <button type="button" class="btn btn-accent" id="rbacEvalBtn">Evaluate Request →</button>
+                </div>
+                <div class="lab-output">
+                  <div class="lab-verdict" id="rbacVerdict">
+                    <span class="state-chip online" id="rbacBadge">HTTP 200</span>
+                    <span id="rbacReason">Ready to evaluate middleware policy.</span>
+                  </div>
+                  <pre class="lab-code" id="rbacTrace"></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Demo 5: Frontend Debounce & Optimistic Rollback -->
+            <div class="sandbox-panel" role="tabpanel" id="panel-fe" aria-labelledby="tab-fe">
+              <p class="sim-intro">Demonstrates two core frontend patterns: <strong>350ms input debouncing</strong> (cutting redundant REST lookups) and <strong>optimistic task mutation with rollback</strong> on a simulated HTTP <code>500</code> failure.</p>
+              <div class="lab-grid">
+                <div class="lab-controls">
+                  <div class="lab-field">
+                    <label for="feSearch">Debounced API Search (type rapidly)</label>
+                    <input type="text" id="feSearch" class="zone-select" placeholder="e.g. fleet, redis, flutter..."/>
+                  </div>
+                  <div class="mm-metrics">
+                    <div class="mm-metric"><span>Keystrokes</span><strong id="feKeys">0</strong></div>
+                    <div class="mm-metric"><span>API Calls</span><strong id="feCalls">0</strong></div>
+                    <div class="mm-metric"><span>Saved</span><strong id="feSaved">0%</strong></div>
+                  </div>
+                  <div class="sim-log" id="feSearchLog" style="min-height:110px;margin-top:0;"></div>
+                </div>
+                <div class="lab-controls">
+                  <div class="lab-field">
+                    <label for="feTaskInput">Optimistic Mutation Queue</label>
+                    <div style="display:flex;gap:0.45rem;">
+                      <input type="text" id="feTaskInput" class="zone-select" placeholder="Add deploy check..." style="flex:1;"/>
+                      <button type="button" class="btn btn-accent" id="feAddBtn">Add</button>
+                    </div>
+                  </div>
+                  <label class="toggle-check"><input type="checkbox" id="feFailToggle"/><span>Force server HTTP 500 (test rollback)</span></label>
+                  <ul class="fe-task-list" id="feTaskList"></ul>
                 </div>
               </div>
             </div>
