@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#0d0c22"/>
   <link rel="icon" type="image/png" href="../../assets/logo.png"/>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../assets/details-section.css"/>
   <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
@@ -41,7 +42,7 @@
       </div>
       <div class="win-body profile-body">
         <div class="p-row">
-          <img src="../../assets/portraits/glass.jpg" alt="Santhosh G stylized portrait" class="glass-avatar"/>
+          <img src="../../assets/portraits/glass.jpg" alt="Santhosh G portrait" class="glass-avatar"/>
           <div>
             <h1>Santhosh G</h1>
             <p class="role">Junior Software Engineer @ Kriyatec</p>
@@ -130,6 +131,10 @@
     </section>
   </main>
 
+  <section class="glass-details-wrap" id="full-details" aria-label="Full portfolio dossier" style="position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 1rem 5.8rem;">
+    <div data-santo-details></div>
+  </section>
+
   <!-- Floating Frosted Bottom Dock -->
   <nav class="glass-dock" aria-label="Focus window">
     <button type="button" class="dock-item is-active" data-focus="profile">Profile</button>
@@ -138,6 +143,8 @@
     <button type="button" class="dock-item" data-focus="terminal">Shell</button>
   </nav>
 
+  <script defer src="../../assets/portfolio-data.js"></script>
+  <script defer src="../../assets/details-section.js"></script>
   <script defer src="app.js"></script>
   <script defer src="../../theme-bridge.js"></script>
   <script defer src="../../assets/guard.js"></script>

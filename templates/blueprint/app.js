@@ -21,9 +21,9 @@
     const btn = document.getElementById('themeToggle');
     const apply = (dark) => {
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0a2b4c' : '#e8f1fa');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0f1f33' : '#f6f8fb');
       try { localStorage.setItem('blueprint_theme', dark ? 'dark' : 'light'); } catch (_) {}
-      document.querySelectorAll('[data-theme-label]').forEach((e) => { e.textContent = dark ? 'CYANOTYPE' : 'DRAFT WHITE'; });
+      document.querySelectorAll('[data-theme-label]').forEach((e) => { e.textContent = dark ? 'BLUEPRINT' : 'VELLUM'; });
       btn?.setAttribute('aria-pressed', String(dark));
     };
     apply((localStorage.getItem('blueprint_theme') || 'dark') === 'dark');

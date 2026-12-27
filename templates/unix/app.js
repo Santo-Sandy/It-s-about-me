@@ -18,9 +18,9 @@
     const btn = document.getElementById('themeToggle');
     function apply(dark) {
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#040d08' : '#e7f0ea');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0d1117' : '#f6f8fa');
       try { localStorage.setItem('unix_theme', dark ? 'dark' : 'light'); } catch (_) {}
-      document.querySelectorAll('[data-theme-label]').forEach((e) => { e.textContent = dark ? 'PHOSPHOR' : 'PAPER'; });
+      document.querySelectorAll('[data-theme-label]').forEach((e) => { e.textContent = dark ? 'SLATE' : 'PAPER'; });
       btn?.setAttribute('aria-pressed', String(dark));
     }
     apply((localStorage.getItem('unix_theme') || 'dark') === 'dark');

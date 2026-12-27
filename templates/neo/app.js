@@ -1,13 +1,13 @@
 (function () {
   const PROJECTS = [
-    ['FieldSync Mobile', 'Flutter · SQLite', 'Offline delta sync & conflict recovery.'],
-    ['FleetMatrix Backend', 'Go · PG · Redis', '+45% dispatch service throughput.'],
-    ['StoreLink', 'REST · Go', '-35% catalog JSON payload size.'],
-    ['AgriMart Platform', 'Angular · SQL', 'Direct farm commerce & inventory lock.'],
-    ['FreshHarvest', 'TS · REST', 'Tiered vendor marketplace APIs.'],
-    ['ID Card Batch Gen', 'Python · PDF', 'Bulk QR badge generation pipeline.'],
-    ['MedCare Hospital ERP', 'Angular · RBAC', 'Patient, billing & clinic operations.'],
-    ['LetsChat', 'Android', '3rd Place State Android Championship.'],
+    ['FieldSync Mobile', 'Flutter · Hive · Riverpod', 'Offline delta sync & conflict recovery.'],
+    ['FleetMatrix Backend', 'Go · PG · Redis · Bun', '+45% dispatch service throughput.'],
+    ['StoreLink', 'Angular 21 · .NET Core', '-35% API payload overhead.'],
+    ['AgriMart Platform', 'Flutter · Angular · Node · PG', 'B2B/B2C farm commerce & inventory lock.'],
+    ['FreshHarvest', 'Flutter · Go · PostgreSQL', 'Mobile commerce & Go REST APIs.'],
+    ['ID Card Batch Gen', 'Flutter · XLS Parser', 'Batch spreadsheet ID card layout generator.'],
+    ['MedCare Hospital ERP', 'PHP · MySQL · Auth', 'Relational patient & hospital records ERP.'],
+    ['LetsChat', 'Java · XML · Firebase', '3rd Place State Android Championship.'],
   ];
 
   const root = document.documentElement;

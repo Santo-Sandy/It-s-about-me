@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#071220"/>
   <link rel="icon" type="image/png" href="../../assets/logo.png"/>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../assets/details-section.css"/>
   <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
@@ -24,7 +25,7 @@
     <div class="liq-links">
       <a href="#top">Overview</a>
       <a href="#pool-lab">Pool Lab</a>
-      <a href="#gallery">Builds</a>
+      <a href="#gallery">Details</a>
       <a href="#terminal">Shell</a>
     </div>
     <button type="button" class="liq-pill" id="themeToggle" data-theme-toggle aria-pressed="true">
@@ -54,7 +55,7 @@
 
       <div class="acrylic portrait-sheet">
         <div class="liquid-frame">
-          <img src="../../assets/portraits/liquid.jpg" alt="Santhosh G stylized portrait"/>
+          <img src="../../assets/portraits/liquid.jpg" alt="Santhosh G portrait"/>
         </div>
         <div class="p-cap">
           <strong>Santhosh G</strong>
@@ -97,17 +98,8 @@
       <p class="pool-advice" id="poolAdvice"></p>
     </section>
 
-    <!-- Acrylic Bubble Project Gallery -->
-    <section class="gallery-sec" id="gallery">
-      <div class="liq-head">
-        <div>
-          <span class="liq-chip">Shipped Builds (8)</span>
-          <h2>Production Gallery</h2>
-        </div>
-        <span class="liq-chip">2024–2026</span>
-      </div>
-      <div class="liq-grid" id="liqProjects"></div>
-    </section>
+    <!-- Full Portfolio Details Suite -->
+    <div id="gallery" data-santo-details></div>
 
     <!-- Liquid Shell -->
     <section class="acrylic term-sheet" id="terminal">
@@ -141,6 +133,8 @@
     </footer>
   </main>
 
+  <script defer src="../../assets/portfolio-data.js"></script>
+  <script defer src="../../assets/details-section.js"></script>
   <script defer src="app.js"></script>
   <script defer src="../../theme-bridge.js"></script>
   <script defer src="../../assets/guard.js"></script>

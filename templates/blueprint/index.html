@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Santhosh G — Prussian Cyanotype Blueprint</title>
-  <meta name="theme-color" content="#0a2b4c"/>
+  <title>Santhosh G — Architectural CAD Blueprint</title>
+  <meta name="theme-color" content="#0f1f33"/>
   <link rel="icon" type="image/png" href="../../assets/logo.png"/>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../assets/details-section.css"/>
   <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
@@ -17,14 +18,14 @@
         <span>SANTHOSH G · JUNIOR SOFTWARE ENGINEER · KRIYATEC</span>
       </div>
       <div class="bp-ctrl">
-        <button type="button" class="bp-btn" id="themeToggle" data-theme-toggle aria-pressed="true"><span data-theme-label>CYANOTYPE</span></button>
+        <button type="button" class="bp-btn" id="themeToggle" data-theme-toggle aria-pressed="true"><span data-theme-label>BLUEPRINT</span></button>
       </div>
     </header>
 
     <section class="bp-hero">
       <div class="bp-callout">
         <div class="bp-dim-line">←──── ARCHITECTURE ELEVATION ────→</div>
-        <h1>Prussian-grade backend sagas &amp; offline-first engineering.</h1>
+        <h1>Drafting-grade backend sagas &amp; offline-first engineering.</h1>
         <p>Santhosh G (Santo) builds resilient Go microservices, distributed rollbacks, Redis hot-path caches, and Flutter/Angular 21 clients from Tamil Nadu, India.</p>
         <div class="bp-specs-strip">
           <div><b>+45%</b><span>THROUGHPUT</span></div>
@@ -34,7 +35,7 @@
         </div>
       </div>
       <figure class="bp-fig">
-        <img src="../../assets/portraits/blueprint.jpg" alt="Santhosh G cyanotype drafting portrait"/>
+        <img src="../../assets/portraits/blueprint.jpg" alt="Santhosh G portrait"/>
         <figcaption>FIG 01 · SCALE 1:1 · APPROVED 2026</figcaption>
       </figure>
     </section>
@@ -51,6 +52,10 @@
       <pre class="saga-log" id="bpSagaLog">Press "Execute Saga" to trace forward commits &amp; automatic compensating transactions.</pre>
     </section>
 
+    <section class="bp-details-panel" aria-label="Full portfolio dossier">
+      <div data-santo-details></div>
+    </section>
+
     <section class="bp-panel bp-2col">
       <div>
         <div class="bp-phead"><span>SHEET 03 · SYSTEMS SCHEDULE</span><span>A-1..A-8</span></div>
@@ -63,6 +68,8 @@
       </div>
     </section>
   </div>
+  <script defer src="../../assets/portfolio-data.js"></script>
+  <script defer src="../../assets/details-section.js"></script>
   <script defer src="app.js"></script>
   <script defer src="../../theme-bridge.js"></script>
   <script defer src="../../assets/guard.js"></script>

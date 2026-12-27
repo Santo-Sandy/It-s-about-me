@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>santo@tmux — Tiling Matrix Terminal OS</title>
-  <meta name="theme-color" content="#040d08"/>
+  <title>santo@tmux — Slate Tiling Terminal OS</title>
+  <meta name="theme-color" content="#0d1117"/>
   <link rel="icon" type="image/png" href="../../assets/logo.png"/>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../assets/details-section.css"/>
   <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
   <div class="wm-bar">
     <span>[1:shell] [2:htop] [3:webhooks] [4:files]</span>
     <span class="wm-mid">santo@prod-in-south :: Junior Software Engineer @ Kriyatec</span>
-    <button type="button" class="wm-btn" id="themeToggle" data-theme-toggle aria-pressed="true"><span data-theme-label>PHOSPHOR</span></button>
+    <button type="button" class="wm-btn" id="themeToggle" data-theme-toggle aria-pressed="true"><span data-theme-label>SLATE</span></button>
   </div>
 
   <main class="tiling-grid">
@@ -21,7 +22,7 @@
     <section class="pane p-id">
       <div class="p-head"><span>pane 01 · sysinfo &amp; htop</span><span id="uxClock">--:-- IST</span></div>
       <div class="id-flex">
-        <img src="../../assets/portraits/unix.jpg" alt="Santhosh G illustrated portrait" class="ux-img"/>
+        <img src="../../assets/portraits/unix.jpg" alt="Santhosh G portrait" class="ux-img"/>
         <div class="id-kv">
           <div><b>USER</b> Santhosh G (Santo)</div>
           <div><b>ROLE</b> Junior Software Engineer</div>
@@ -88,12 +89,18 @@
     </section>
   </main>
 
+  <section class="unix-details-wrap" aria-label="Full portfolio dossier">
+    <div data-santo-details></div>
+  </section>
+
   <footer class="tmux-status">
     <span>[0] SANTO-OS</span>
     <span><a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer">github</a> · <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer">linkedin</a></span>
     <span>UP 99.98% · MEM 42%</span>
   </footer>
 
+  <script defer src="../../assets/portfolio-data.js"></script>
+  <script defer src="../../assets/details-section.js"></script>
   <script defer src="app.js"></script>
   <script defer src="../../theme-bridge.js"></script>
   <script defer src="../../assets/guard.js"></script>

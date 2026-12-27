@@ -15,6 +15,10 @@
   --wood-a: #5e3922;
   --wood-b: #381f11;
   --cart: #1d2024;
+  --sd-surface: #25282c; --sd-well: #1a1d20; --sd-ink: #ebe6de; --sd-muted: #c2b8a8;
+  --sd-accent: #d4a153; --sd-border: 1px solid rgba(0, 0, 0, 0.55); --sd-inner-border: 1px solid rgba(255, 255, 255, 0.08);
+  --sd-rule: rgba(212, 161, 83, 0.25); --sd-radius: 6px; --sd-pill: 4px;
+  --sd-chip-bg: #122116; --sd-chip-ink: #9bff8f; --sd-mono: 'Share Tech Mono', monospace;
 }
 :root[data-theme="light"] {
   --room: #c8c1b4;
@@ -31,6 +35,9 @@
   --wood-a: #8c5a37;
   --wood-b: #5c361d;
   --cart: #dedad1;
+  --sd-surface: #e3dfd6; --sd-well: #d7d2c8; --sd-ink: #26221e; --sd-muted: #52483d;
+  --sd-accent: #9e6a1d; --sd-border: 1px solid #8a7f70; --sd-inner-border: 1px solid rgba(38, 34, 30, 0.16);
+  --sd-rule: rgba(158, 106, 29, 0.25); --sd-chip-bg: #263120; --sd-chip-ink: #c9ff9e;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }

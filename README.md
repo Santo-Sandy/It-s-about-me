@@ -1,6 +1,6 @@
 # Santhosh G (Santo) — 14-Template Portfolio
 
-Interactive portfolio for **Santhosh G (Santo)**, Junior Software Engineer at **Kriyatec**, uniting **14 distinct standalone designs** behind a compact on-demand **Themes** launcher. Every template includes **Light & Dark modes**, a custom semi-cartoon theme-graded portrait, the sticker logo favicon, an interactive **backend-proving engineering lab**, and a live **Terminal** with `theme` switching.
+Interactive portfolio for **Santhosh G (Santo)**, Junior Software Engineer at **Kriyatec**, uniting **14 distinct standalone designs** behind a compact on-demand **Themes** launcher. Every template includes **Light & Dark modes**, a naturally graded **real studio portrait**, the custom sticker logo favicon, **complete experience/education/awards/skills/8-project details**, an interactive **backend-proving engineering lab**, and a live **Terminal** with `theme` switching.
 
 ## Included Templates (`Alt+1`–`Alt+9`, `Alt+M` to open picker, `Alt+T` for Light/Dark)
 
@@ -9,17 +9,17 @@ Interactive portfolio for **Santhosh G (Santo)**, Junior Software Engineer at **
 | `Alt+1` | **Cyber** (`templates/cyber/`) | Obsidian & Cyan/Violet/Emerald (Dark) / Alabaster (Light) | Constellation canvas, **Go/Redis/PostgreSQL Backend Proof Lab**, `SANTO-OS` terminal + Matrix rain, 5-game arcade |
 | `Alt+2` | **Dossier** (`templates/dossier/`) | Swiss Monochrome Paper / Charcoal + Deep Oxblood Burgundy | 6-tab Engineering Sandbox (Offline Conflict, Minimax, Rate Limiter, JWT & RBAC Guard, Frontend Debounce & Rollback, **SQL Index & `EXPLAIN`**), ADR drawer, `Ctrl+K` palette, `DOSSIER://CLI` |
 | `Alt+3` | **Atelier** (`templates/atelier/`) | Warm Ivory / Espresso + Terracotta & Smoked Walnut / Ochre | Editorial spreads, case-study sheet, sync storyboard, **Redis Cache & Exponential Retry Lab**, Editorial Console |
-| `Alt+4` | **Toon** (`templates/toon/`) | Comic pop-art neo-brutalist (Sunday Paper & Midnight Comic) | Speech-bubble hero, halftone portrait, comic issue modal, sticker wall, **Request Pipeline Lab**, `TOON-SHELL` |
+| `Alt+4` | **Toon** (`templates/toon/`) | Comic pop-art neo-brutalist (Sunday Paper & Midnight Comic) | Speech-bubble hero, comic issue modal, sticker wall, **Request Pipeline Lab**, `TOON-SHELL` |
 | `Alt+5` | **Scraper** (`templates/scraper/`) | Newsprint & Warm Carbon structured feed with Burnt Amber | `schema.org/Person` JSON-LD, HTML/JSON/Markdown/CSV view switcher & exports, **Mock REST API Inspector**, `scraper$` CLI |
-| `Alt+6` | **Unix** (`templates/unix/`) | Emerald phosphor `tmux`/i3 4-pane tiling window manager | Live `htop` bars, **Idempotent Webhook & Dead-Letter Queue Lab**, virtual FS explorer, `zsh` shell |
-| `Alt+7` | **Blueprint** (`templates/blueprint/`) | Prussian cyanotype & white architectural CAD drafting sheet | Engineering specs grid, **Distributed Saga & Compensation Rollback Lab**, `dwg>` CLI |
-| `Alt+8` | **Bento** (`templates/bento/`) | Titanium obsidian & signal crimson asymmetric grid | SVG sparkline KPI card, **Round-Robin / Least-Connections Load Balancer Lab**, `ti$` CLI |
-| `Alt+9` | **Zine** (`templates/zine/`) | Acid-yellow & hot-pink punk photocopy collage | Ransom-note headers, tilted collage cards, **Read-Replica Lag & Read-Your-Writes Lab**, `zine>` CLI |
-| `theme clay` | **Clay** (`templates/clay/`) | **Claymorphism** — puffy 3D pastel peach / plum-cocoa | Dual inner+outer soft shadows, **SQL `EXPLAIN ANALYZE` & Composite B-Tree Index Lab**, `clay$` shell |
-| `theme glass` | **Glass** (`templates/glass/`) | **Glassmorphism** — draggable frosted aurora desktop windows | Overlapping translucent window manager, **PostgreSQL ACID Transaction Isolation Lab**, `glass$` shell |
-| `theme neo` | **Neu** (`templates/neo/`) | **Neumorphism** — single-surface extruded alabaster / graphite console | Opposing dual shadows, inset wells, LED dials, **Message Queue / Backoff / DLQ Worker Lab**, `neu>` console |
-| `theme skeuo` | **Skeuo** (`templates/skeuo/`) | **Skeuomorphism** — brushed aluminum, brass & walnut studio rack | Corner screws, physical toggle switch, SVG analog error dial, **Circuit Breaker State-Machine Lab**, `rack$` serial |
-| `theme liquid` | **Liquid** (`templates/liquid/`) | **Liquid / Spatial Acrylic** — organic morphing fluid blobs | Specular acrylic sheets, **PostgreSQL Connection Pool & Little's Law Simulator**, `liq$` shell |
+| `Alt+6` | **Unix** (`templates/unix/`) | Slate charcoal / crisp paper `tmux` 4-pane tiling window manager | Live `htop` bars, **Idempotent Webhook & Dead-Letter Queue Lab**, virtual FS explorer, `zsh` shell, full profile dossier |
+| `Alt+7` | **Blueprint** (`templates/blueprint/`) | Architectural slate-navy & drafting vellum CAD sheet | Engineering specs grid, **Distributed Saga & Compensation Rollback Lab**, `dwg>` CLI, full profile dossier |
+| `Alt+8` | **Bento** (`templates/bento/`) | Titanium obsidian & signal crimson asymmetric grid | SVG sparkline KPI card, **Round-Robin / Least-Connections Load Balancer Lab**, `ti$` CLI, full profile dossier |
+| `Alt+9` | **Zine** (`templates/zine/`) | Editorial risograph newsprint/charcoal with vermilion & steel blue | Cut-paste headers, tilted collage cards, **Read-Replica Lag & Read-Your-Writes Lab**, `zine>` CLI, full profile dossier |
+| `theme clay` | **Clay** (`templates/clay/`) | **Claymorphism** — puffy 3D pastel peach / plum-cocoa | Dual inner+outer soft shadows, **SQL `EXPLAIN ANALYZE` & Composite B-Tree Index Lab**, `clay$` shell, full profile dossier |
+| `theme glass` | **Glass** (`templates/glass/`) | **Glassmorphism** — draggable frosted aurora desktop windows | Overlapping translucent window manager, **PostgreSQL ACID Transaction Isolation Lab**, `glass$` shell, full profile dossier |
+| `theme neo` | **Neu** (`templates/neo/`) | **Neumorphism** — single-surface extruded alabaster / graphite console | Opposing dual shadows, inset wells, LED dials, **Message Queue / Backoff / DLQ Worker Lab**, `neu>` console, full profile dossier |
+| `theme skeuo` | **Skeuo** (`templates/skeuo/`) | **Skeuomorphism** — brushed aluminum, brass & walnut studio rack | Corner screws, physical toggle switch, SVG analog error dial, **Circuit Breaker State-Machine Lab**, `rack$` serial, full profile dossier |
+| `theme liquid` | **Liquid** (`templates/liquid/`) | **Liquid / Spatial Acrylic** — organic morphing fluid blobs | Specular acrylic sheets, **PostgreSQL Connection Pool & Little's Law Simulator**, `liq$` shell, full profile dossier |
 
 ## On-Demand Theme Switching
 
@@ -44,10 +44,13 @@ switcher.css            # Adaptive launcher & 14-template popover styling
 switcher.js             # 14-template router, Alt+1..9 / Alt+M / Alt+T shortcuts
 theme-bridge.js         # Shared iframe sync for Light/Dark & terminal template commands
 assets/
+  portfolio-data.js     # Canonical experience, education, awards, skills & 8 projects
+  details-section.css   # Theme-adaptive styles for the full profile dossier suite
+  details-section.js    # Shared full-detail section renderer across compact templates
   guard.js              # Lightweight client-side view deterrent
   logo.png              # Transparent favicon logo (192×192)
   logo-badge.png        # High-resolution logo sticker (512×512)
-  portraits/            # 14 theme-graded semi-cartoon portraits (<template>.jpg)
+  portraits/            # 14 naturally graded real studio portraits (<template>.jpg)
 templates/
   cyber/ dossier/ atelier/ toon/ scraper/ unix/ blueprint/ bento/ zine/
   clay/ glass/ neo/ skeuo/ liquid/

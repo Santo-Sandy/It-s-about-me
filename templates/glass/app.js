@@ -1,13 +1,13 @@
 (function () {
   const PROJECTS = [
-    ['FieldSync Mobile', 'Flutter · SQLite', 'Offline-first sync & conflict engine'],
-    ['FleetMatrix Backend', 'Go · PG · Redis', '+45% service throughput'],
-    ['StoreLink', 'REST · Go', '-35% JSON payload size'],
-    ['AgriMart Platform', 'Angular · SQL', 'Direct farm commerce portal'],
-    ['FreshHarvest', 'TS · REST', 'Vendor pricing marketplace'],
-    ['ID Card Batch Gen', 'Python · PDF', 'Bulk templated badge generator'],
-    ['MedCare Hospital ERP', 'Angular · RBAC', 'Multi-module clinic suite'],
-    ['LetsChat', 'Android', '3rd Place State Championship'],
+    ['FieldSync Mobile', 'Flutter · Hive · Riverpod', 'Offline-first sync & conflict resolution'],
+    ['FleetMatrix Backend', 'Go · PG · Redis · Bun', '+45% throughput via SQL + Redis'],
+    ['StoreLink', 'Angular 21 · .NET Core', '-35% API payload size'],
+    ['AgriMart Platform', 'Flutter · Angular · Node · PG', 'B2B/B2C farm marketplace'],
+    ['FreshHarvest', 'Flutter · Go · PostgreSQL', 'Real-time commerce & Go REST'],
+    ['ID Card Batch Gen', 'Flutter · XLS Parser', 'Batch spreadsheet badge generator'],
+    ['MedCare Hospital ERP', 'PHP · MySQL · Auth', 'Relational clinic & patient suite'],
+    ['LetsChat', 'Java · XML · Firebase', '3rd Place State Championship'],
   ];
 
   const root = document.documentElement;

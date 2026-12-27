@@ -1,13 +1,13 @@
 (function () {
   const PROJECTS = [
-    { name: 'FieldSync Mobile', stack: 'Flutter · SQLite · Sync', desc: 'Offline-first mobile field workflow app with delta sync and conflict resolution.', gain: 'Zero dropped field writes' },
+    { name: 'FieldSync Mobile', stack: 'Flutter · Hive · Riverpod', desc: 'Offline-first mobile field workflow app with delta sync and conflict resolution.', gain: 'Zero dropped field writes' },
     { name: 'FleetMatrix Backend', stack: 'Go · PostgreSQL · Redis', desc: 'Service dispatch API with indexed queries, Redis caching, and clean boundaries.', gain: '+45% throughput' },
-    { name: 'StoreLink', stack: 'REST · Go · Compression', desc: 'Catalog sync engine trimmed via projection queries and slim DTO schemas.', gain: '-35% payload size' },
-    { name: 'AgriMart Platform', stack: 'Angular · Node · SQL', desc: 'Direct farm-to-buyer commerce portal with inventory locking.', gain: 'Transactional checkout' },
-    { name: 'FreshHarvest', stack: 'TypeScript · REST · SQL', desc: 'Vendor marketplace with pricing tiers, schedules, and order tracking.', gain: 'Role-gated portal' },
-    { name: 'ID Card Batch Gen', stack: 'Python · Imaging · PDF', desc: 'Bulk badge generation pipeline with templated typography and QR exports.', gain: 'Batch automated' },
-    { name: 'MedCare Hospital ERP', stack: 'Angular · API · RBAC', desc: 'Multi-module patient, billing, and clinic operations management suite.', gain: 'RBAC-protected APIs' },
-    { name: 'LetsChat', stack: 'Android · Realtime', desc: 'Championship-winning Android messenger built for fast group chat.', gain: '3rd Place State Award' },
+    { name: 'StoreLink', stack: 'Angular 21 · .NET Core', desc: 'Enterprise admin portal trimmed via reactive forms and lean REST DTOs.', gain: '-35% payload size' },
+    { name: 'AgriMart Platform', stack: 'Flutter · Angular · Node · PG', desc: 'Direct B2B/B2C farm commerce platform with transactional inventory locking.', gain: 'Unified mobile + web' },
+    { name: 'FreshHarvest', stack: 'Flutter · Go · PostgreSQL', desc: 'Commerce client and low-latency Go REST services with SQL caching.', gain: 'Real-time inventory' },
+    { name: 'ID Card Batch Gen', stack: 'Flutter · XLS Parser', desc: 'Batch automation tool parsing spreadsheets into print-ready ID card layouts.', gain: 'Batch automated' },
+    { name: 'MedCare Hospital ERP', stack: 'PHP · MySQL · Auth', desc: 'Normalized relational healthcare system for patients and hospital records.', gain: 'FK data integrity' },
+    { name: 'LetsChat', stack: 'Java · XML · Firebase', desc: 'Championship-winning native Android real-time messenger with offline queue.', gain: '3rd Place State Award' },
   ];
 
   const root = document.documentElement;

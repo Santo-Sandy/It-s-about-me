@@ -13,9 +13,9 @@
     const btn = document.getElementById('themeToggle');
     const apply = (dark) => {
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#110d14' : '#f8f416');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#161513' : '#f4efe4');
       try { localStorage.setItem('zine_theme', dark ? 'dark' : 'light'); } catch (_) {}
-      document.querySelectorAll('[data-theme-label]').forEach((e) => { e.textContent = dark ? 'NIGHT PUNK' : 'ACID'; });
+      document.querySelectorAll('[data-theme-label]').forEach((e) => { e.textContent = dark ? 'CHARCOAL' : 'NEWSPRINT'; });
       btn?.setAttribute('aria-pressed', String(dark));
     };
     apply((localStorage.getItem('zine_theme') || 'light') === 'dark');
@@ -32,7 +32,10 @@
   }
   function boot() {
     initTheme(); initReplicaLab();
-    document.getElementById('pzCards').innerHTML = CARDS.map(([n, t, d]) => `<div class="pz-card"><small>#${n}</small><h3>${t}</h3><p>${d}</p></div>`).join('');
+    const cardsBox = document.getElementById('pzCards');
+    if (cardsBox) {
+      cardsBox.innerHTML = CARDS.map(([n, t, d]) => `<div class="pz-card"><small>#${n}</small><h3>${t}</h3><p>${d}</p></div>`).join('');
+    }
     const out = document.getElementById('znTermOut');
     const inp = document.getElementById('znTermInput');
     const log = (m) => { const d = document.createElement('div'); d.textContent = m; out.appendChild(d); out.scrollTop = out.scrollHeight; };

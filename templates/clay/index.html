@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#ffede2"/>
   <link rel="icon" type="image/png" href="../../assets/logo.png"/>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../assets/details-section.css"/>
   <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
@@ -18,7 +19,7 @@
     <nav class="clay-links" aria-label="Primary sections">
       <a href="#top">Home</a>
       <a href="#sql-lab">SQL Lab</a>
-      <a href="#builds">Builds</a>
+      <a href="#builds">Details</a>
       <a href="#terminal">Shell</a>
     </nav>
     <button type="button" class="clay-pill toggle" id="themeToggle" data-theme-toggle aria-pressed="false">
@@ -47,7 +48,7 @@
 
       <div class="clay-card hero-avatar">
         <div class="avatar-ring">
-          <img src="../../assets/portraits/clay.jpg" alt="Santhosh G stylized portrait"/>
+          <img src="../../assets/portraits/clay.jpg" alt="Santhosh G portrait"/>
         </div>
         <div class="avatar-meta">
           <strong>Santhosh G (Santo)</strong>
@@ -107,24 +108,8 @@
       </div>
     </section>
 
-    <!-- Projects & Experience -->
-    <section class="builds-section" id="builds">
-      <div class="builds-head">
-        <span class="clay-chip">Shipped Work (8)</span>
-        <h2>Production Builds &amp; Timeline</h2>
-      </div>
-      <div class="clay-projects" id="clayProjects"></div>
-      <div class="clay-card edu-strip">
-        <div>
-          <strong>Experience</strong>
-          <p>Junior Software Engineer @ Kriyatec (Jun 15, 2026–Present) · Software Engineering Intern @ Kriyatec (Dec 2025–May 2026)</p>
-        </div>
-        <div>
-          <strong>Education &amp; Awards</strong>
-          <p>M.Sc. CS (2024–2026, 84%) · B.Sc. CS (L. N. Govt College, Univ. of Madras) · 1st Inter-College Debugging · 3rd State Android (LetsChat)</p>
-        </div>
-      </div>
-    </section>
+    <!-- Full Portfolio Details Suite -->
+    <div id="builds" data-santo-details></div>
 
     <!-- Interactive Terminal -->
     <section class="clay-card term-shell" id="terminal">
@@ -159,6 +144,8 @@
     </footer>
   </main>
 
+  <script defer src="../../assets/portfolio-data.js"></script>
+  <script defer src="../../assets/details-section.js"></script>
   <script defer src="app.js"></script>
   <script defer src="../../theme-bridge.js"></script>
   <script defer src="../../assets/guard.js"></script>

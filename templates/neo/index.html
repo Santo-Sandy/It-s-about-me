@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#e3e7ee"/>
   <link rel="icon" type="image/png" href="../../assets/logo.png"/>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../assets/details-section.css"/>
   <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
@@ -27,7 +28,7 @@
       <!-- Left Hardware Column -->
       <aside class="neu-raised neu-profile">
         <div class="portrait-well neu-inset">
-          <img src="../../assets/portraits/neo.jpg" alt="Santhosh G stylized portrait"/>
+          <img src="../../assets/portraits/neo.jpg" alt="Santhosh G portrait"/>
         </div>
         <h1>Santhosh G</h1>
         <p class="sub">Junior Software Engineer</p>
@@ -77,18 +78,6 @@
           <div class="neu-inset q-log" id="qLog">Worker pool ready (max_retries=3, backoff=2^attempt sec).</div>
         </section>
 
-        <!-- Extruded Project Switchboard -->
-        <section class="neu-raised deck-panel">
-          <div class="panel-head">
-            <div>
-              <span class="kicker">MODULE BAY</span>
-              <h2>Shipped Projects (8)</h2>
-            </div>
-            <span class="kicker">2024–2026</span>
-          </div>
-          <div class="proj-grid" id="neuProjects"></div>
-        </section>
-
         <!-- Recessed Terminal Well -->
         <section class="neu-raised deck-panel" id="terminal">
           <div class="panel-head">
@@ -116,8 +105,12 @@
         </section>
       </main>
     </div>
+
+    <div data-santo-details></div>
   </div>
 
+  <script defer src="../../assets/portfolio-data.js"></script>
+  <script defer src="../../assets/details-section.js"></script>
   <script defer src="app.js"></script>
   <script defer src="../../theme-bridge.js"></script>
   <script defer src="../../assets/guard.js"></script>

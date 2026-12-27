@@ -16,6 +16,10 @@
   --warn: #fbbf24;
   --err: #fb7185;
   --shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+  --sd-surface: rgba(8, 22, 36, 0.56); --sd-well: rgba(14, 34, 54, 0.68); --sd-ink: #f3fbff; --sd-muted: rgba(213, 238, 248, 0.84);
+  --sd-accent: #5eead4; --sd-border: 1px solid rgba(165, 243, 252, 0.24); --sd-inner-border: 1px solid rgba(165, 243, 252, 0.16);
+  --sd-rule: rgba(165, 243, 252, 0.2); --sd-shadow: var(--shadow); --sd-blur: blur(26px) saturate(180%);
+  --sd-radius: 28px; --sd-pill: 999px; --sd-chip-bg: rgba(94, 234, 212, 0.16); --sd-chip-ink: #ccfbf1;
 }
 :root[data-theme="light"] {
   --bg: #ebf7fb;
@@ -33,6 +37,9 @@
   --warn: #b45309;
   --err: #be123c;
   --shadow: 0 24px 60px rgba(14, 116, 144, 0.16);
+  --sd-surface: rgba(255, 255, 255, 0.68); --sd-well: rgba(255, 255, 255, 0.84); --sd-ink: #0f2537; --sd-muted: #345063;
+  --sd-accent: #0f766e; --sd-border: 1px solid rgba(255, 255, 255, 0.94); --sd-inner-border: 1px solid rgba(15, 118, 110, 0.14);
+  --sd-rule: rgba(15, 118, 110, 0.16); --sd-chip-bg: rgba(15, 118, 110, 0.11); --sd-chip-ink: #115e59;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
