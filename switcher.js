@@ -1,14 +1,16 @@
 /**
- * Unified Template Switcher & Light/Dark Theme Sync Host Controller.
- * Preserves all 3 complete portfolio templates with zero CSS/JS bleed.
+ * Unified 5-Template Switcher & Light/Dark Theme Sync Host Controller.
+ * Preserves Cyber, Dossier, Atelier, Toon, and Scraper templates with zero CSS/JS bleed.
  */
 (function (global) {
   const TEMPLATES = {
     cyber:   { label: 'Cyber',   src: 'templates/cyber/index.html',   title: 'Santo | Software Engineer Portfolio (Cyber)' },
-    dossier: { label: 'Dossier', src: 'templates/dossier/index.html', title: 'Santhosh G — Engineering Dossier (Swiss)' },
+    dossier: { label: 'Dossier', src: 'templates/dossier/index.html', title: 'Santhosh G — Engineering Dossier (Swiss Oxblood)' },
     atelier: { label: 'Atelier', src: 'templates/atelier/index.html', title: 'Santhosh G — Portfolio Monograph (Atelier)' },
+    toon:    { label: 'Toon',    src: 'templates/toon/index.html',    title: 'Santo! — Cartoon Comic Portfolio (Toon)' },
+    scraper: { label: 'Scraper', src: 'templates/scraper/index.html', title: 'Santhosh G — Structured Scraper Portfolio Feed' },
   };
-  const ORDER = ['cyber', 'dossier', 'atelier'];
+  const ORDER = ['cyber', 'dossier', 'atelier', 'toon', 'scraper'];
 
   const root = document.documentElement;
   const frame = document.getElementById('templateFrame');
@@ -22,6 +24,7 @@
   let currentTpl = 'cyber';
   let currentDark = true;
   let flipTimer = null;
+  let switchTimer = null;
 
   function syncThemeStorage(dark) {
     const mode = dark ? 'dark' : 'light';
@@ -30,6 +33,8 @@
       localStorage.setItem('theme', mode);
       localStorage.setItem('dossier_theme', mode);
       localStorage.setItem('atelier_theme', mode);
+      localStorage.setItem('toon_theme', mode);
+      localStorage.setItem('scraper_theme', mode);
     } catch (_) {}
   }
 
@@ -78,18 +83,24 @@
     const targetUrl = `${TEMPLATES[key].src}?${params.toString()}`;
 
     if (firstLoad) {
+      frame.classList.add('is-switching');
+      frame.onload = () => {
+        requestAnimationFrame(() => frame.classList.remove('is-switching'));
+        frame.contentWindow?.postMessage({ type: 'portfolio:set-theme', dark: currentDark }, '*');
+      };
       frame.src = targetUrl;
       return;
     }
 
+    clearTimeout(switchTimer);
     frame.classList.add('is-switching');
-    setTimeout(() => {
+    switchTimer = setTimeout(() => {
       frame.onload = () => {
-        frame.classList.remove('is-switching');
+        requestAnimationFrame(() => frame.classList.remove('is-switching'));
         frame.contentWindow?.postMessage({ type: 'portfolio:set-theme', dark: currentDark }, '*');
       };
       frame.src = targetUrl;
-    }, 150);
+    }, 160);
   }
 
   function setCollapsed(collapsed) {
@@ -132,21 +143,28 @@
   closeBtn?.addEventListener('click', () => setCollapsed(true));
   reopenBtn?.addEventListener('click', () => setCollapsed(false));
 
-  // Sync upward when user clicks the template's own Light/Dark toggle
+  // Sync upward from template toggles & terminal theme/template commands
   global.addEventListener('message', (e) => {
-    if (e.data && e.data.type === 'portfolio:theme') {
+    if (!e.data) return;
+    if (e.data.type === 'portfolio:theme') {
       const wantDark = Boolean(e.data.dark);
       if (wantDark !== currentDark) {
         applyHostTheme(wantDark, false, true);
       }
+    } else if (e.data.type === 'portfolio:set-template') {
+      const nextTpl = String(e.data.template || '').toLowerCase();
+      if (TEMPLATES[nextTpl] && nextTpl !== currentTpl) {
+        setTemplate(nextTpl);
+      }
     }
   });
 
-  // Keyboard shortcuts: Alt+1 / Alt+2 / Alt+3 switch templates, Alt+T toggles Light/Dark
+  // Keyboard shortcuts: Alt+1..5 switch templates, Alt+T toggles Light/Dark
   global.addEventListener('keydown', (e) => {
     if (!e.altKey) return;
-    if (e.key === '1' || e.key === '2' || e.key === '3') {
-      const pick = ORDER[parseInt(e.key, 10) - 1];
+    const digit = parseInt(e.key, 10);
+    if (digit >= 1 && digit <= ORDER.length) {
+      const pick = ORDER[digit - 1];
       if (pick && pick !== currentTpl) setTemplate(pick);
     } else if (e.key.toLowerCase() === 't') {
       e.preventDefault();

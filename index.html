@@ -4,8 +4,22 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Santo | Software Engineer Portfolio</title>
-  <meta name="description" content="Multi-template portfolio of Santhosh G (Santo) — Junior Software Engineer at Kriyatec. Switch seamlessly between Cyber, Dossier, and Atelier templates with Light and Dark themes."/>
+  <meta name="description" content="Multi-template portfolio of Santhosh G (Santo) — Junior Software Engineer at Kriyatec. Switch seamlessly between Cyber, Dossier, Atelier, Toon, and Scraper templates with Light and Dark modes and built-in terminals."/>
   <link rel="icon" type="image/jpeg" href="icon.jpeg"/>
+  <script>
+    (function () {
+      try {
+        var valid = { cyber: 1, dossier: 1, atelier: 1, toon: 1, scraper: 1 };
+        var qt = new URLSearchParams(window.location.search).get('template');
+        var st = localStorage.getItem('portfolio_template');
+        var tpl = valid[qt] ? qt : valid[st] ? st : 'cyber';
+        var th = localStorage.getItem('portfolio_theme');
+        var dark = th ? th === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-template', tpl);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (_) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet"/>
@@ -19,20 +33,28 @@
     allow="clipboard-write"
   ></iframe>
 
-  <!-- Unified 3-Template & Light/Dark Theme Switcher Dock -->
+  <!-- Unified 5-Template & Light/Dark Theme Switcher Dock -->
   <div class="switcher-dock" id="switcherDock" role="region" aria-label="Portfolio template and theme switcher">
     <div class="dock-group" role="group" aria-label="Choose portfolio template">
-      <button type="button" class="dock-tpl-btn" data-tpl="cyber" aria-pressed="true" title="Cyber Obsidian / Alabaster template (Alt+1)">
+      <button type="button" class="dock-tpl-btn" data-tpl="cyber" aria-pressed="true" title="Cyber Obsidian &amp; Gold / Porcelain &amp; Bronze (Alt+1)">
         <span class="dock-dot cyber" aria-hidden="true"></span>
         <span>Cyber</span>
       </button>
-      <button type="button" class="dock-tpl-btn" data-tpl="dossier" aria-pressed="false" title="Engineering Dossier Swiss template (Alt+2)">
+      <button type="button" class="dock-tpl-btn" data-tpl="dossier" aria-pressed="false" title="Dossier Swiss Monochrome &amp; Oxblood (Alt+2)">
         <span class="dock-dot dossier" aria-hidden="true"></span>
         <span>Dossier</span>
       </button>
-      <button type="button" class="dock-tpl-btn" data-tpl="atelier" aria-pressed="false" title="Atelier Folio Editorial template (Alt+3)">
+      <button type="button" class="dock-tpl-btn" data-tpl="atelier" aria-pressed="false" title="Atelier Editorial Ivory &amp; Espresso (Alt+3)">
         <span class="dock-dot atelier" aria-hidden="true"></span>
         <span>Atelier</span>
+      </button>
+      <button type="button" class="dock-tpl-btn" data-tpl="toon" aria-pressed="false" title="Toon Comic Neo-Brutalist (Alt+4)">
+        <span class="dock-dot toon" aria-hidden="true"></span>
+        <span>Toon</span>
+      </button>
+      <button type="button" class="dock-tpl-btn" data-tpl="scraper" aria-pressed="false" title="Scraper Structured Data Feed (Alt+5)">
+        <span class="dock-dot scraper" aria-hidden="true"></span>
+        <span>Scraper</span>
       </button>
     </div>
 
@@ -54,7 +76,7 @@
   <!-- Minimal Reopen Pill when Dock is Minimized -->
   <button type="button" class="dock-reopen-btn" id="dockReopen" aria-label="Open theme and template switcher">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
-    <span>Themes (3)</span>
+    <span>Themes (5)</span>
   </button>
 
   <script defer src="switcher.js"></script>

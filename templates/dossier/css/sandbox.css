@@ -384,3 +384,130 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Architectural Command Terminal (06 // Command Terminal) */
+.dossier-term {
+  margin-top: var(--space-5);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-mono);
+}
+.dt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.7rem 1rem;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.dt-title {
+  color: var(--fg);
+  font-weight: 600;
+}
+.dt-bar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.dt-hint {
+  color: var(--fg-muted);
+  font-size: 0.68rem;
+}
+.dt-clear {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg-sub);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+.dt-clear:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+.dt-body {
+  padding: 1rem 1.15rem;
+  min-height: 220px;
+  max-height: 340px;
+  overflow-y: auto;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  line-height: 1.58;
+}
+.dt-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.dt-sys { color: var(--fg-muted); }
+.dt-cmd { color: var(--fg); font-weight: 600; }
+.dt-out { color: var(--fg-sub); padding-left: 0.75rem; border-left: 2px solid var(--accent-border); }
+.dt-err { color: var(--status-err); padding-left: 0.75rem; border-left: 2px solid var(--status-err); }
+.dt-line code {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 0.08rem 0.3rem;
+}
+.dt-prompt-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.8rem 1.15rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  cursor: text;
+}
+.dt-prompt {
+  color: var(--accent-text);
+  font-weight: 600;
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+#dossierTermInput {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}
+#dossierTermInput::placeholder { color: var(--fg-muted); }
+.dt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.75rem 1.15rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+.dt-chip {
+  padding: 0.28rem 0.62rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg-sub);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+.dt-chip:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+@media (max-width: 640px) {
+  .dt-hint { display: none; }
+}

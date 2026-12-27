@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Santhosh G (Santo) — Engineering Dossier &amp; Architecture Portfolio</title>
   <meta name="description" content="Architectural engineering dossier of Santhosh G (Santo) — Junior Software Engineer at Kriyatec specializing in offline-first mobile sync, Go microservices, Angular 21, PostgreSQL, and Redis."/>
-  <meta name="theme-color" content="#fafafa"/>
+  <meta name="theme-color" content="#faf9f7"/>
   <script>
     (function () {
       try {
@@ -13,7 +13,7 @@
         var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', dark ? '#0b0d12' : '#fafafa');
+        if (meta) meta.setAttribute('content', dark ? '#111011' : '#faf9f7');
       } catch (_) {}
     })();
   </script>
@@ -76,7 +76,7 @@
           </div>
           <div class="telemetry-cell">
             <span class="telemetry-label">Section</span>
-            <span class="telemetry-val" id="railPos">01 / 06</span>
+            <span class="telemetry-val" id="railPos">01 / 07</span>
           </div>
         </div>
 
@@ -89,14 +89,15 @@
         </button>
 
         <nav aria-label="Primary sections">
-          <div class="rail-nav-label">Index (Keys 1–6)</div>
+          <div class="rail-nav-label">Index (Keys 1–7)</div>
           <div class="rail-nav">
             <a href="#overview" class="active"><span>Overview &amp; Thesis</span><span class="nav-idx">01</span></a>
             <a href="#systems"><span>Selected Systems</span><span class="nav-idx">02</span></a>
             <a href="#matrix"><span>Capability Matrix</span><span class="nav-idx">03</span></a>
             <a href="#ledger"><span>Career Ledger</span><span class="nav-idx">04</span></a>
             <a href="#sandbox"><span>Live Sandbox</span><span class="nav-idx">05</span></a>
-            <a href="#inquiry"><span>Direct Inquiry</span><span class="nav-idx">06</span></a>
+            <a href="#terminal"><span>Command Terminal</span><span class="nav-idx">06</span></a>
+            <a href="#inquiry"><span>Direct Inquiry</span><span class="nav-idx">07</span></a>
           </div>
         </nav>
       </div>
@@ -420,11 +421,53 @@
         </div>
       </section>
 
-      <!-- 06. DIRECT INQUIRY -->
+      <!-- 06. COMMAND TERMINAL -->
+      <section id="terminal" class="doc-section">
+        <div class="doc-inner">
+          <div class="sec-eyebrow">
+            <span class="sec-code">06 // Command Terminal</span>
+            <span>Interactive Shell</span>
+          </div>
+          <h2 class="sec-heading anim">Inspect profile &amp; switch themes</h2>
+          <p class="sec-lead anim">Run structured queries against this dossier or switch color mode and portfolio template directly from the prompt (<code>theme light</code>, <code>theme dark</code>, <code>theme cyber</code>, <code>theme atelier</code>, <code>theme toon</code>, <code>theme scraper</code>).</p>
+
+          <div class="dossier-term anim" role="region" aria-label="Dossier command terminal">
+            <div class="dt-bar">
+              <span class="dt-title">DOSSIER://CLI — santhosh.local</span>
+              <div class="dt-bar-right">
+                <span class="dt-hint">Tab complete · ↑↓ history</span>
+                <button type="button" class="dt-clear" id="dossierTermClear">Clear</button>
+              </div>
+            </div>
+            <div class="dt-body" id="dossierTermOut" aria-live="polite">
+              <div class="dt-line dt-sys">Engineering Dossier Shell ready. Type <code>help</code> to list commands or <code>theme</code> to change appearance.</div>
+            </div>
+            <label class="dt-prompt-row" for="dossierTermInput">
+              <span class="dt-prompt">dossier &gt;</span>
+              <input type="text" id="dossierTermInput" autocomplete="off" spellcheck="false" placeholder="help, skills, theme toggle, theme toon, theme scraper..."/>
+            </label>
+            <div class="dt-chips">
+              <button type="button" class="dt-chip" data-dossier-cmd="help">help</button>
+              <button type="button" class="dt-chip" data-dossier-cmd="about">about</button>
+              <button type="button" class="dt-chip" data-dossier-cmd="skills">skills</button>
+              <button type="button" class="dt-chip" data-dossier-cmd="projects">projects</button>
+              <button type="button" class="dt-chip" data-dossier-cmd="theme">theme</button>
+              <button type="button" class="dt-chip" data-dossier-cmd="theme toggle">theme toggle</button>
+              <button type="button" class="dt-chip" data-dossier-cmd="theme cyber">theme cyber</button>
+              <button type="button" class="dt-chip" data-dossier-cmd="theme atelier">theme atelier</button>
+              <button type="button" class="dt-chip" data-dossier-cmd="theme toon">theme toon</button>
+              <button type="button" class="dt-chip" data-dossier-cmd="theme scraper">theme scraper</button>
+              <button type="button" class="dt-chip" data-dossier-cmd="clear">clear</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. DIRECT INQUIRY -->
       <section id="inquiry" class="doc-section">
         <div class="doc-inner">
           <div class="sec-eyebrow">
-            <span class="sec-code">06 // Direct Inquiry</span>
+            <span class="sec-code">07 // Direct Inquiry</span>
             <span>Contact &amp; Availability</span>
           </div>
           <h2 class="sec-heading anim">Start a technical conversation</h2>
@@ -600,6 +643,7 @@
 
   <script defer src="js/data.js"></script>
   <script defer src="js/sandbox.js"></script>
+  <script defer src="js/terminal.js"></script>
   <script defer src="js/ui.js"></script>
   <script defer src="js/motion.js"></script>
   <script defer src="js/main.js"></script>

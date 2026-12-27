@@ -7,6 +7,7 @@
     if (!Dossier) return;
     Dossier.initUI?.();
     Dossier.initSandbox?.();
+    Dossier.initTerminal?.();
     Dossier.initMotion?.();
   }
 

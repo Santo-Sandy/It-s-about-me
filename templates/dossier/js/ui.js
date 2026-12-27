@@ -400,7 +400,8 @@
       { group: 'Navigate', label: '03 Capability Matrix', meta: 'Jump · 3', action: () => location.assign('#matrix') },
       { group: 'Navigate', label: '04 Career Ledger', meta: 'Jump · 4', action: () => location.assign('#ledger') },
       { group: 'Navigate', label: '05 Engineering Sandbox', meta: 'Jump · 5', action: () => location.assign('#sandbox') },
-      { group: 'Navigate', label: '06 Direct Inquiry', meta: 'Jump · 6', action: () => location.assign('#inquiry') },
+      { group: 'Navigate', label: '06 Command Terminal', meta: 'Jump · 6', action: () => location.assign('#terminal') },
+      { group: 'Navigate', label: '07 Direct Inquiry', meta: 'Jump · 7', action: () => location.assign('#inquiry') },
     ];
     const sysItems = data().systems.map((sys) => ({
       group: 'Architecture Dossiers',
@@ -411,7 +412,7 @@
     const actionItems = [
       {
         group: 'Actions',
-        label: 'Toggle Paper / Slate Theme',
+        label: 'Toggle Paper / Charcoal Theme',
         meta: 'Appearance',
         action: () => Dossier.toggleTheme?.(),
       },
@@ -599,7 +600,7 @@
         btn.setAttribute('aria-label', `Switch to ${dark ? 'Light' : 'Dark'} theme`);
         btn.setAttribute('title', `Switch to ${dark ? 'Light' : 'Dark'} theme`);
       });
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0b0d12' : '#fafafa');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#111011' : '#faf9f7');
     }
 
     const stored = localStorage.getItem('dossier_theme');

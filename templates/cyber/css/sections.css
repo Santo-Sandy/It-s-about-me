@@ -666,9 +666,9 @@
 }
 .tb-dots { display: flex; gap: 8px; }
 .dot { width: 12px; height: 12px; border-radius: 50%; }
-.dot-red    { background: #ff5f56; }
-.dot-yellow { background: #ffbd2e; }
-.dot-green  { background: #27c93f; }
+.dot-red    { background: #a65e46; }
+.dot-yellow { background: #c99b52; }
+.dot-green  { background: #6b635a; }
 
 .tb-title { font-size: 0.8rem; color: var(--term-muted); }
 .tb-actions button {
@@ -703,7 +703,7 @@
 .t-path { color: var(--term-path); }
 #termInput {
   flex: 1; background: none; border: none; outline: none;
-  color: #f8fafc; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;
+  color: var(--term-text); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;
 }
 #termInput::placeholder { color: var(--term-muted); opacity: 0.72; }
 
@@ -719,7 +719,7 @@
   font-size: 0.75rem; cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out-expo);
 }
-.t-chip:hover { background: var(--term-cmd); color: #06101d; transform: translateY(-2px); }
+.t-chip:hover { background: var(--term-cmd); color: #16120e; transform: translateY(-2px); }
 
 /* Contact Section */
 .contact-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: start; }

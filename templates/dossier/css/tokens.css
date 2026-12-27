@@ -1,6 +1,6 @@
 /* ==========================================================================
    SANTO — ENGINEERING DOSSIER DESIGN TOKENS
-   Monochrome Editorial + #2563EB Precision Accent
+   Swiss Monochrome + Deep Oxblood Burgundy Executive Accent
    ========================================================================== */
 
 *, *::before, *::after {
@@ -12,32 +12,32 @@
 :root {
   color-scheme: light;
 
-  /* Paper Theme (Light Default) */
-  --bg:            #fafafa;
+  /* Warm Archival Paper (Light Default) */
+  --bg:            #faf9f7;
   --surface:       #ffffff;
-  --surface-alt:   #f4f4f5;
-  --muted:         #e8ecf0;
-  --fg:            #09090b;
-  --fg-sub:        #3f3f46;
-  --fg-muted:      #52525b; /* >= 7.0:1 on #fafafa / #ffffff */
-  --border:        #e4e4e7;
-  --border-strong: #18181b;
-  --primary:       #18181b;
-  --on-primary:    #ffffff;
-  --accent:        #2563eb; /* 5.17:1 with #ffffff text */
-  --accent-hover:  #1d4ed8;
-  --accent-soft:   rgba(37, 99, 235, 0.08);
-  --accent-border: rgba(37, 99, 235, 0.32);
+  --surface-alt:   #f3f1ed;
+  --muted:         #e8e3dc;
+  --fg:            #121110;
+  --fg-sub:        #3d3935;
+  --fg-muted:      #59524c; /* >= 7.0:1 on #faf9f7 / #ffffff */
+  --border:        #e2ddd5;
+  --border-strong: #1a1816;
+  --primary:       #1a1816;
+  --on-primary:    #faf9f7;
+  --accent:        #8b2635; /* Deep Oxblood Burgundy, 7.7:1 with #ffffff */
+  --accent-hover:  #701d2a;
+  --accent-soft:   rgba(139, 38, 53, 0.08);
+  --accent-border: rgba(139, 38, 53, 0.34);
   --on-accent:     #ffffff;
-  --accent-text:   #1d4ed8; /* 6.7:1 on #fafafa */
-  --status-ok:     #047857;
-  --status-ok-bg:  rgba(4, 120, 87, 0.08);
-  --status-warn:   #b45309;
-  --status-warn-bg:rgba(180, 83, 9, 0.09);
-  --status-err:    #dc2626;
-  --status-err-bg: rgba(220, 38, 38, 0.08);
-  --scrim:         rgba(9, 9, 11, 0.56);
-  --ring:          #2563eb;
+  --accent-text:   #7c1f2e; /* 8.1:1 on #faf9f7 */
+  --status-ok:     #785a32; /* Warm Bronze */
+  --status-ok-bg:  rgba(120, 90, 50, 0.10);
+  --status-warn:   #92400e;
+  --status-warn-bg:rgba(146, 64, 14, 0.10);
+  --status-err:    #991b1b;
+  --status-err-bg: rgba(153, 27, 27, 0.09);
+  --scrim:         rgba(18, 16, 15, 0.56);
+  --ring:          #8b2635;
 
   /* Typography */
   --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -73,32 +73,32 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  /* Slate Theme (Dark Mode) */
-  --bg:            #0b0d12;
-  --surface:       #12151c;
-  --surface-alt:   #171b24;
-  --muted:         #1f2430;
-  --fg:            #f4f4f5;
-  --fg-sub:        #d4d4d8;
-  --fg-muted:      #a1a1aa; /* >= 7.1:1 on #0b0d12 / #12151c */
-  --border:        #272b36;
-  --border-strong: #f4f4f5;
-  --primary:       #f4f4f5;
-  --on-primary:    #09090b;
-  --accent:        #2563eb; /* 5.17:1 with #ffffff */
-  --accent-hover:  #3b82f6;
-  --accent-soft:   rgba(59, 130, 246, 0.14);
-  --accent-border: rgba(96, 165, 250, 0.38);
+  /* Charcoal Folio (Dark Mode) */
+  --bg:            #111011;
+  --surface:       #181617;
+  --surface-alt:   #211e20;
+  --muted:         #2a2628;
+  --fg:            #f4f1ee;
+  --fg-sub:        #d6cfc8;
+  --fg-muted:      #a69d95; /* >= 6.9:1 on #111011 / #181617 */
+  --border:        #302b2d;
+  --border-strong: #f4f1ee;
+  --primary:       #f4f1ee;
+  --on-primary:    #111011;
+  --accent:        #a63446; /* Warm Oxblood, 5.7:1 with #ffffff */
+  --accent-hover:  #bd4155;
+  --accent-soft:   rgba(166, 52, 70, 0.16);
+  --accent-border: rgba(232, 160, 171, 0.40);
   --on-accent:     #ffffff;
-  --accent-text:   #60a5fa; /* 7.2:1 on #0b0d12 */
-  --status-ok:     #34d399;
-  --status-ok-bg:  rgba(52, 211, 153, 0.12);
-  --status-warn:   #fbbf24;
-  --status-warn-bg:rgba(251, 191, 36, 0.12);
-  --status-err:    #f87171;
-  --status-err-bg: rgba(248, 113, 113, 0.12);
+  --accent-text:   #e8a0ab; /* 8.1:1 on #111011 */
+  --status-ok:     #d4a574; /* Champagne Bronze */
+  --status-ok-bg:  rgba(212, 165, 116, 0.13);
+  --status-warn:   #e0a458;
+  --status-warn-bg:rgba(224, 164, 88, 0.13);
+  --status-err:    #e87b7b;
+  --status-err-bg: rgba(232, 123, 123, 0.13);
   --scrim:         rgba(0, 0, 0, 0.72);
-  --ring:          #60a5fa;
+  --ring:          #e8a0ab;
 }
 
 html {

@@ -78,23 +78,23 @@
     }
 
     function render() {
-      ctx.fillStyle = '#060814';
+      ctx.fillStyle = '#110f0d';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.fillStyle = '#ff0055';
+      ctx.fillStyle = '#d96b6b';
       ctx.font = '700 16px "JetBrains Mono", monospace';
       ctx.fillText('YOU: X', 28, 32);
 
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = '#a39b90';
       ctx.textAlign = 'center';
       ctx.fillText(`W:${stats.wins}  D:${stats.draws}  O:${stats.losses}`, canvas.width / 2, 32);
 
-      ctx.fillStyle = '#00ff9d';
+      ctx.fillStyle = '#d4a359';
       ctx.textAlign = 'right';
       ctx.fillText('CPU: O', canvas.width - 28, 32);
       ctx.textAlign = 'left';
 
-      ctx.strokeStyle = 'rgba(0, 240, 255, 0.7)';
+      ctx.strokeStyle = 'rgba(212, 163, 89, 0.58)';
       ctx.lineWidth = 4;
       ctx.lineCap = 'round';
       for (let i = 1; i < 3; i++) {
@@ -113,7 +113,7 @@
         const cx = boardLeft + (idx % 3) * size + size / 2;
         const cy = boardTop + Math.floor(idx / 3) * size + size / 2;
         if (cell === 'X') {
-          ctx.strokeStyle = '#ff0055';
+          ctx.strokeStyle = '#d96b6b';
           ctx.lineWidth = 7;
           ctx.beginPath();
           ctx.moveTo(cx - 24, cy - 24);
@@ -122,7 +122,7 @@
           ctx.lineTo(cx - 24, cy + 24);
           ctx.stroke();
         } else if (cell === 'O') {
-          ctx.strokeStyle = '#00ff9d';
+          ctx.strokeStyle = '#d4a359';
           ctx.lineWidth = 7;
           ctx.beginPath();
           ctx.arc(cx, cy, 26, 0, Math.PI * 2);
@@ -136,7 +136,7 @@
         const y1 = boardTop + Math.floor(start / 3) * size + size / 2;
         const x2 = boardLeft + (end % 3) * size + size / 2;
         const y2 = boardTop + Math.floor(end / 3) * size + size / 2;
-        ctx.strokeStyle = '#ffb703';
+        ctx.strokeStyle = '#f5e1be';
         ctx.lineWidth = 6;
         ctx.beginPath();
         ctx.moveTo(x1, y1);

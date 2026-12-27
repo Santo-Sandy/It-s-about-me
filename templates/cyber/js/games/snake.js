@@ -118,11 +118,11 @@
     }
 
     function render() {
-      ctx.fillStyle = '#060814';
+      ctx.fillStyle = '#110f0d';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Subtle cyber grid
-      ctx.strokeStyle = 'rgba(0, 240, 255, 0.05)';
+      // Subtle warm grid
+      ctx.strokeStyle = 'rgba(212, 163, 89, 0.06)';
       ctx.lineWidth = 1;
       for (let x = 0; x <= canvas.width; x += grid) {
         ctx.beginPath();
@@ -138,16 +138,16 @@
       }
 
       // Food
-      ctx.fillStyle = '#ff0055';
-      ctx.shadowColor = '#ff0055';
-      ctx.shadowBlur = 12;
+      ctx.fillStyle = '#d96b6b';
+      ctx.shadowColor = '#d96b6b';
+      ctx.shadowBlur = 10;
       CanvasUtils.drawRoundRect(ctx, food.x * grid + 3, food.y * grid + 3, grid - 6, grid - 6, 5);
       ctx.fill();
       ctx.shadowBlur = 0;
 
       // Snake
       snake.forEach((seg, idx) => {
-        ctx.fillStyle = idx === 0 ? '#00ff9d' : '#00f0ff';
+        ctx.fillStyle = idx === 0 ? '#e6d2b5' : '#d4a359';
         ctx.globalAlpha = idx === 0 ? 1 : Math.max(0.45, 1 - idx * 0.02);
         CanvasUtils.drawRoundRect(ctx, seg.x * grid + 2, seg.y * grid + 2, grid - 4, grid - 4, 4);
         ctx.fill();

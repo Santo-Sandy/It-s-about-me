@@ -413,6 +413,7 @@
     initCraft();
     Folio.initStoryboard?.();
     initJourney();
+    Folio.initTerminal?.();
     initContact();
     initScrollAndNav();
   }

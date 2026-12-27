@@ -7,18 +7,18 @@
   const { CanvasUtils, ScoreStore, setControls } = games;
 
   const TILE_COLORS = {
-    0: { bg: '#11172a', fg: 'transparent' },
-    2: { bg: '#162844', fg: '#e2e8f0' },
-    4: { bg: '#183b5c', fg: '#00f0ff' },
-    8: { bg: '#0d5c63', fg: '#00ff9d' },
-    16: { bg: '#2c3e8c', fg: '#f8fafc' },
-    32: { bg: '#5b2a86', fg: '#f8fafc' },
-    64: { bg: '#7c3aed', fg: '#ffffff' },
-    128: { bg: '#9d4edd', fg: '#ffffff' },
-    256: { bg: '#c026d3', fg: '#ffffff' },
-    512: { bg: '#db2777', fg: '#ffffff' },
-    1024: { bg: '#ea580c', fg: '#ffffff' },
-    2048: { bg: '#00ff9d', fg: '#060814' },
+    0: { bg: '#211d19', fg: 'transparent' },
+    2: { bg: '#2d2620', fg: '#f3ede2' },
+    4: { bg: '#3e3226', fg: '#f5dfb8' },
+    8: { bg: '#5a3f28', fg: '#fdf8f0' },
+    16: { bg: '#734625', fg: '#fdf8f0' },
+    32: { bg: '#8b4528', fg: '#fdf8f0' },
+    64: { bg: '#9e3828', fg: '#ffffff' },
+    128: { bg: '#8b2635', fg: '#ffffff' },
+    256: { bg: '#b06d2e', fg: '#ffffff' },
+    512: { bg: '#c87d55', fg: '#16120e' },
+    1024: { bg: '#d4a359', fg: '#16120e' },
+    2048: { bg: '#e8c584', fg: '#16120e' },
   };
 
   function create2048(ctx, canvas, controls) {
@@ -131,13 +131,13 @@
     }
 
     function render() {
-      ctx.fillStyle = '#060814';
+      ctx.fillStyle = '#110f0d';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       CanvasUtils.drawRoundRect(ctx, boardX - 10, boardY - 10, boardDim + 20, boardDim + 20, 14);
-      ctx.fillStyle = '#0b1024';
+      ctx.fillStyle = '#191613';
       ctx.fill();
-      ctx.strokeStyle = 'rgba(0, 240, 255, 0.25)';
+      ctx.strokeStyle = 'rgba(212, 163, 89, 0.30)';
       ctx.lineWidth = 2;
       ctx.stroke();
 
@@ -146,7 +146,7 @@
           const val = grid[r][c];
           const x = boardX + c * (cellSize + gap);
           const y = boardY + r * (cellSize + gap);
-          const palette = TILE_COLORS[val] || { bg: '#00f0ff', fg: '#060814' };
+          const palette = TILE_COLORS[val] || { bg: '#e8c584', fg: '#16120e' };
 
           CanvasUtils.drawRoundRect(ctx, x, y, cellSize, cellSize, 10);
           ctx.fillStyle = palette.bg;

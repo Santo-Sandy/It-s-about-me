@@ -287,7 +287,7 @@ body.cursor-click .shuriken-wrap {
 .theme-toggle-icon {
   width: 30px; height: 30px; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center;
-  background: var(--grad-primary); color: #fff; font-size: 0.85rem;
+  background: var(--grad-primary); color: var(--accent-on-solid); font-size: 0.85rem;
   transition: transform 0.45s var(--ease-spring);
 }
 .theme-toggle:hover .theme-toggle-icon {
@@ -303,7 +303,7 @@ body.cursor-click .shuriken-wrap {
 
 .nav-cta {
   padding: 0.58rem 1.35rem; border-radius: var(--radius-sm); font-size: 0.84rem; font-weight: 700;
-  background: var(--grad-primary); color: #fff;
+  background: var(--grad-primary); color: var(--accent-on-solid);
   display: flex; align-items: center; gap: 0.5rem;
   box-shadow: 0 8px 20px rgba(var(--accent-cyan-rgb), 0.24);
   transition: transform 0.25s var(--ease-out-expo), box-shadow 0.3s ease;
@@ -495,7 +495,7 @@ body.cursor-click .shuriken-wrap {
 .btn-primary {
   position: relative; overflow: hidden;
   padding: 0.92rem 2.15rem; border-radius: var(--radius-sm);
-  font-size: 0.94rem; font-weight: 700; color: #fff;
+  font-size: 0.94rem; font-weight: 700; color: var(--accent-on-solid);
   background: var(--grad-primary);
   display: inline-flex; align-items: center; gap: 0.6rem;
   box-shadow: 0 10px 26px rgba(var(--accent-cyan-rgb), 0.28);
@@ -566,7 +566,7 @@ body.cursor-click .shuriken-wrap {
   transform: translateY(-2px);
 }
 .filter-btn.active {
-  background: var(--grad-primary); color: #fff;
+  background: var(--grad-primary); color: var(--accent-on-solid);
   border-color: transparent;
   box-shadow: 0 8px 22px rgba(var(--accent-cyan-rgb), 0.28);
 }

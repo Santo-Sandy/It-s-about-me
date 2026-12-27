@@ -42,13 +42,14 @@
       <a href="#works">Works</a>
       <a href="#craft">Craft</a>
       <a href="#journey">Journey</a>
+      <a href="#console">Console</a>
       <a href="#contact">Contact</a>
     </nav>
 
     <div class="header-actions">
       <button type="button" class="theme-toggle-pill" data-theme-toggle aria-pressed="false" aria-label="Switch theme">
         <span class="theme-badge-icon" aria-hidden="true">
-          <svg class="ico-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="ico-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"/></svg>
           <svg class="ico-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
         </span>
         <span class="theme-lbl" data-theme-label>Light</span>
@@ -65,6 +66,7 @@
     <a href="#works">Selected Works</a>
     <a href="#craft">Craft &amp; Sync Storyboard</a>
     <a href="#journey">Journey</a>
+    <a href="#console">Console</a>
     <a href="#contact">Contact</a>
   </nav>
 
@@ -205,10 +207,46 @@
       </div>
     </section>
 
-    <!-- CHAPTER 05: CONTACT -->
+    <!-- CHAPTER 05: EDITORIAL CONSOLE -->
+    <section id="console" class="band">
+      <div class="wrap">
+        <div class="chapter-kicker reveal">Chapter 05 · Editorial Console</div>
+        <h2 class="chapter-title reveal">A quiet prompt to browse &amp; <em>switch</em></h2>
+        <p class="chapter-intro reveal">Ask for a summary of my work or shift color modes and portfolio templates directly from the console using <code>theme light</code>, <code>theme dark</code>, <code>theme cyber</code>, <code>theme dossier</code>, <code>theme toon</code>, or <code>theme scraper</code>.</p>
+
+        <div class="atelier-term reveal" role="region" aria-label="Atelier editorial terminal">
+          <div class="at-bar">
+            <span class="at-bar-title"><span class="at-dots" aria-hidden="true"><span class="at-dot"></span><span class="at-dot"></span><span class="at-dot"></span></span>Atelier Shell · Santhosh G</span>
+            <button type="button" class="at-clear" id="atelierTermClear">Clear</button>
+          </div>
+          <div class="at-body" id="atelierTermOut" aria-live="polite">
+            <div class="at-line at-sys">Editorial console ready. Type <code>help</code> to list notes, or <code>theme toggle</code> to switch Ivory / Espresso.</div>
+          </div>
+          <label class="at-prompt-row" for="atelierTermInput">
+            <span class="at-prompt">atelier ~ $</span>
+            <input type="text" id="atelierTermInput" autocomplete="off" spellcheck="false" placeholder="help, projects, theme toggle, theme toon, theme scraper..."/>
+          </label>
+          <div class="at-chips">
+            <button type="button" class="at-chip" data-atelier-cmd="help">help</button>
+            <button type="button" class="at-chip" data-atelier-cmd="about">about</button>
+            <button type="button" class="at-chip" data-atelier-cmd="skills">skills</button>
+            <button type="button" class="at-chip" data-atelier-cmd="projects">projects</button>
+            <button type="button" class="at-chip" data-atelier-cmd="theme">theme</button>
+            <button type="button" class="at-chip" data-atelier-cmd="theme toggle">theme toggle</button>
+            <button type="button" class="at-chip" data-atelier-cmd="theme cyber">theme cyber</button>
+            <button type="button" class="at-chip" data-atelier-cmd="theme dossier">theme dossier</button>
+            <button type="button" class="at-chip" data-atelier-cmd="theme toon">theme toon</button>
+            <button type="button" class="at-chip" data-atelier-cmd="theme scraper">theme scraper</button>
+            <button type="button" class="at-chip" data-atelier-cmd="clear">clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 06: CONTACT -->
     <section id="contact" class="band linen">
       <div class="wrap">
-        <div class="chapter-kicker reveal">Chapter 05 · Correspondence</div>
+        <div class="chapter-kicker reveal">Chapter 06 · Correspondence</div>
         <h2 class="chapter-title reveal">Let's build something <em>dependable</em> together.</h2>
         <p class="chapter-intro reveal">Open to Junior Software Engineer, Full-Stack, Flutter Mobile, and Go Backend opportunities. Reach out directly or send a short note below.</p>
 
@@ -331,6 +369,7 @@
 
   <script defer src="js/data.js"></script>
   <script defer src="js/storyboard.js"></script>
+  <script defer src="js/terminal.js"></script>
   <script defer src="js/app.js"></script>
   <script defer src="../../theme-bridge.js"></script>
 </body>

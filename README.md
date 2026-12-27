@@ -1,41 +1,47 @@
-# Hi, I'm Santo.
+# Santhosh G (Santo) — Multi-Template Portfolio
 
-**Master of Science in Computer Science (84%)**  
-**Junior Software Engineer** specializing in mobile, web, and high-concurrency microservices.
+Interactive portfolio for **Santhosh G (Santo)**, Junior Software Engineer at **Kriyatec**, uniting **five complete standalone designs** behind a lightweight floating switcher dock. Every template features its own **Light & Dark modes**, smooth load/scroll choreography, and an interactive **Terminal** with live `theme` switching.
 
----
+## Included Templates
 
-## Project: It-s-about-me
+| Shortcut | Template | Visual Style & Palette | Interactive Highlights |
+| --- | --- | --- | --- |
+| `Alt+1` | **Cyber** (`templates/cyber/`) | Executive Obsidian & Champagne Gold (Dark) / Warm Porcelain & Deep Bronze (Light) | Constellation hero canvas, skill gauges, filterable projects, `SANTO-OS` terminal (with gold glyph cascade), 5-game arcade |
+| `Alt+2` | **Dossier** (`templates/dossier/`) | Swiss Monochrome Paper & Charcoal with Deep Oxblood Burgundy accents | Dual Architect/Recruiter lens, slide-over ADR drawer, capability matrix, live sandbox, `Ctrl+K` palette, `DOSSIER://CLI` terminal |
+| `Alt+3` | **Atelier** (`templates/atelier/`) | Warm Archival Ivory / Espresso monograph with Terracotta & Smoked Walnut / Ochre | Arched portrait cover, bespoke SVG plates, case-study sheet, offline-sync storyboard, scroll-drawn spine, editorial console |
+| `Alt+4` | **Toon** (`templates/toon/`) | Cartoon / comic-book neo-brutalist in Sunday Paper & Midnight Comic (Tangerine, Marigold, Berry Coral, Plum Ink) | Speech-bubble hero, tilted sticker badges, comic issue modal cards, sticker stack wall, 4-panel origin strip, `TOON-SHELL` terminal, postcard form |
+| `Alt+5` | **Scraper** (`templates/scraper/`) | Newsprint & Warm Carbon structured feed with Burnt Amber accents | Embedded `schema.org/Person` JSON-LD, `data-field` attributes, live **HTML / JSON / Markdown / CSV** view switcher, Copy/Download exports, Scraper CLI terminal |
 
-Personal developer portfolio featuring **three complete, live-switchable UI/UX templates**, each supporting **Light & Dark modes** through a unified switcher dock (bottom bar) as well as each template's own theme toggle button:
+## Switching Themes & Templates
 
-1. **Cyber** (`templates/cyber/`) — Obsidian / Alabaster glassmorphic layout with bi-directional scroll animations, interactive terminal (`SANTO-OS v2.0`), and mini-games arcade.
-2. **Dossier** (`templates/dossier/`) — Monochrome editorial architectural layout with `#2563EB` precision accent, dual-lens switcher (`Architect` / `Recruiter`), `Ctrl+K` command palette, slide-over ADR drawer, capability matrix, and interactive sync / Minimax / rate-limiter sandbox.
-3. **Atelier** (`templates/atelier/`) — Warm Ivory / Espresso editorial monograph with `Fraunces` serif typography, bespoke SVG story plates, slide-up case-study sheet, craft accordion, and 5-stage offline-sync storyboard.
+- **Floating Dock**: Click any of the 5 template buttons or the **Light / Dark** toggle pill (`Alt+T`). Collapse it into the `Themes (5)` pill anytime.
+- **In-Template Toggle**: Clicking the Light/Dark button inside any template keeps the host dock and `localStorage` synchronized automatically via [`theme-bridge.js`](theme-bridge.js).
+- **Inside Any Terminal**: Every template includes a working terminal supporting:
+  - `theme` — show active template and mode
+  - `theme light` / `theme dark` / `theme toggle` — switch color mode live
+  - `theme cyber` / `theme dossier` / `theme atelier` / `theme toon` / `theme scraper` — switch portfolio template live
 
-**Keyboard shortcuts:** `Alt+1` (Cyber), `Alt+2` (Dossier), `Alt+3` (Atelier), `Alt+T` (toggle Light / Dark).
+## Running Locally
 
----
+```bash
+python3 -m http.server 4177
+```
 
-## Engineering Identity
+Open the served root URL to launch all 5 templates with full switching and clipboard export support, or open any directory under `templates/` directly for standalone browsing.
 
-- **Architecting Resilient Systems:** Offline-first mobile synchronization engines, microservice API gateways, and distributed database models.
-- **Core Tech Stack:** Flutter, Dart, Go (Golang), Angular 21, TypeScript, Node.js, .NET Core, PostgreSQL, and Redis.
-- **Root-Cause Problem Solving:** Tracing cross-layer issues across client state management, network protocols, query performance, and infrastructure.
+## Structure
 
----
-
-## Key Project Implementations
-
-- **FieldSync Mobile Application:** Offline-first mobile engine with local transactional DB and multi-user conflict resolution.
-- **FleetMatrix Microservice Backend:** Go microservices architecture with API Gateway, IAM RBAC auth, Redis caching, and PostgreSQL.
-- **StoreLink Enterprise Web:** Modular Angular frontend with reactive RxJS pipelines and .NET REST APIs.
-- **AgriMart E-Commerce Platform:** Full-stack marketplace spanning Flutter mobile, Angular web admin, Node.js, and PostgreSQL.
-
----
-
-## Connect With Me
-
-- **GitHub:** [@Santo-Sandy](https://github.com/Santo-Sandy)
-- **LinkedIn:** [Santhosh G](https://www.linkedin.com/in/santhosh-g-584398276)
-- **Email:** slantzer3112@gmail.com
+```text
+index.html          # Unified host shell with pre-paint anti-flash script
+switcher.css        # Executive non-blue/green adaptive dock styles
+switcher.js         # 5-template router, Alt+1..5 / Alt+T shortcuts, message sync
+theme-bridge.js     # Shared iframe bridge for Light/Dark & template switching
+profile.jpeg        # Shared portrait asset
+icon.jpeg           # Shared favicon asset
+templates/
+  cyber/            # Executive Obsidian/Gold & Porcelain/Bronze template
+  dossier/          # Swiss Monochrome & Oxblood Burgundy template
+  atelier/          # Warm Ivory/Espresso & Walnut Editorial template
+  toon/             # Cartoon / Comic Neo-Brutalist template
+  scraper/          # Structured HTML/JSON/MD/CSV Feed template
+```

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Santo | Software Engineer Portfolio</title>
   <meta name="description" content="Junior Software Engineer portfolio of Santo — Flutter, Angular 21, Go microservices, Node.js, .NET Core, PostgreSQL, Redis, interactive terminal, and mini-games arcade."/>
-  <meta name="theme-color" content="#070b14"/>
-  <meta name="msapplication-navbutton-color" content="#070b14"/>
+  <meta name="theme-color" content="#0e0d0c"/>
+  <meta name="msapplication-navbutton-color" content="#0e0d0c"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <script>
     (function () {
@@ -16,7 +16,7 @@
         if (isLight) {
           document.documentElement.classList.add('light');
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', '#f6f8fc');
+          if (meta) meta.setAttribute('content', '#f7f4ef');
         }
       } catch (_) {}
     })();
@@ -811,7 +811,7 @@
 
         <div class="terminal-prompt-bar">
           <span class="t-user">guest@santo-os</span>:<span class="t-path">~</span>$ 
-          <input type="text" id="termInput" autocomplete="off" spellcheck="false" placeholder="type a command (e.g. help, skills, projects, matrix, sudo hire)..."/>
+          <input type="text" id="termInput" autocomplete="off" spellcheck="false" placeholder="type help, theme light, theme dossier, theme toon, theme scraper..."/>
         </div>
 
         <div class="terminal-chips">
@@ -819,8 +819,11 @@
           <button class="t-chip" data-cmd="about">about</button>
           <button class="t-chip" data-cmd="skills">skills</button>
           <button class="t-chip" data-cmd="projects">projects</button>
-          <button class="t-chip" data-cmd="contact">contact</button>
-          <button class="t-chip" data-cmd="sudo hire santo">sudo hire santo</button>
+          <button class="t-chip" data-cmd="theme">theme</button>
+          <button class="t-chip" data-cmd="theme toggle">theme toggle</button>
+          <button class="t-chip" data-cmd="theme dossier">theme dossier</button>
+          <button class="t-chip" data-cmd="theme toon">theme toon</button>
+          <button class="t-chip" data-cmd="theme scraper">theme scraper</button>
           <button class="t-chip" data-cmd="matrix">matrix</button>
           <button class="t-chip" data-cmd="clear">clear</button>
         </div>
