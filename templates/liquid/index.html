@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Santhosh G — Liquid Acrylic Portfolio</title>
+  <meta name="theme-color" content="#071220"/>
+  <link rel="icon" type="image/png" href="../../assets/logo.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../assets/details-section.css"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="fluid-bg" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <nav class="liq-nav acrylic">
+    <div class="liq-brand">
+      <img src="../../assets/logo.png" alt="" width="24" height="24"/>
+      <span>Santo · Liquid</span>
+    </div>
+    <div class="liq-links">
+      <a href="#top">Overview</a>
+      <a href="#pool-lab">Pool Lab</a>
+      <a href="#gallery">Details</a>
+      <a href="#terminal">Shell</a>
+    </div>
+    <button type="button" class="liq-pill" id="themeToggle" data-theme-toggle aria-pressed="true">
+      <span data-theme-label>Abyss</span>
+    </button>
+  </nav>
+
+  <main class="liq-wrap" id="top">
+    <!-- Asymmetric Fluid Hero -->
+    <section class="liq-hero">
+      <div class="acrylic hero-sheet">
+        <span class="liq-chip">Spatial Acrylic · Software Engineer</span>
+        <h1>Fluid interfaces.<br/><span>Rock-solid pools &amp; APIs.</span></h1>
+        <p>Santhosh G (Santo) builds concurrent Go microservices, Spring Boot 3.3 (Java 21) APIs, offline-first Flutter sync engines, and lean PostgreSQL systems at Kriyatec in Tamil Nadu, India.</p>
+        <div class="liq-actions">
+          <a href="#pool-lab" class="liq-pill solid">Open Pool Simulator</a>
+          <a href="mailto:slantzer3112@gmail.com" class="liq-pill">Email</a>
+          <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="liq-pill">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer" class="liq-pill">LinkedIn ↗</a>
+        </div>
+        <div class="hero-kpis">
+          <div><strong>+45%</strong><span>FleetMatrix speed</span></div>
+          <div><strong>-35%</strong><span>StoreLink payload</span></div>
+          <div><strong>84%</strong><span>M.Sc. CS score</span></div>
+        </div>
+      </div>
+
+      <div class="acrylic portrait-sheet">
+        <div class="liquid-frame">
+          <img src="../../assets/portraits/liquid.jpg" alt="Santhosh G portrait"/>
+        </div>
+        <div class="p-cap">
+          <strong>Santhosh G</strong>
+          <span>Kriyatec · Jun 2026–Present</span>
+          <small>1st Debugging · 3rd State Android (LetsChat)</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Backend Proving Lab: PostgreSQL Connection Pool & Concurrency Simulator -->
+    <section class="acrylic lab-sheet" id="pool-lab">
+      <div class="liq-head">
+        <div>
+          <span class="liq-chip">Backend Proof · Little's Law (L = λW)</span>
+          <h2>PostgreSQL Connection Pool Simulator</h2>
+        </div>
+        <span class="health-pill" id="poolHealth">HEALTHY</span>
+      </div>
+
+      <div class="pool-sliders">
+        <label><span>Pool Size (<code>max_conns</code>): <strong id="vPool">20</strong></span>
+          <input type="range" id="sPool" min="4" max="50" value="20"/>
+        </label>
+        <label><span>Traffic Load (RPS λ): <strong id="vRps">240</strong></span>
+          <input type="range" id="sRps" min="40" max="900" step="20" value="240"/>
+        </label>
+        <label><span>Avg Query Time (W ms): <strong id="vQuery">45</strong></span>
+          <input type="range" id="sQuery" min="10" max="150" step="5" value="45"/>
+        </label>
+      </div>
+
+      <div class="pool-metrics">
+        <div class="metric-bubble"><span>REQUIRED (λ×W)</span><strong id="mReq">10.8</strong></div>
+        <div class="metric-bubble"><span>UTILIZATION</span><strong id="mUtil">54%</strong></div>
+        <div class="metric-bubble"><span>QUEUE DEPTH</span><strong id="mQueue">0</strong></div>
+        <div class="metric-bubble"><span>EST. P95 LAT</span><strong id="mP95">48 ms</strong></div>
+      </div>
+
+      <div class="slot-grid" id="poolSlots" aria-label="Database connection pool slots"></div>
+      <p class="pool-advice" id="poolAdvice"></p>
+    </section>
+
+    <!-- Full Portfolio Details Suite -->
+    <div id="gallery" data-santo-details></div>
+
+    <!-- Liquid Shell -->
+    <section class="acrylic term-sheet" id="terminal">
+      <div class="liq-head">
+        <div>
+          <span class="liq-chip">Interactive Console</span>
+          <h2>liq&gt; Shell</h2>
+        </div>
+        <button type="button" class="liq-pill" id="liqClear">Clear</button>
+      </div>
+      <div class="liq-out" id="liqTermOut">
+        <div>Liquid acrylic shell ready. Try: help, pool, projects, theme toggle, theme clay, theme glass, theme skeuo.</div>
+      </div>
+      <label class="liq-in" for="liqTermInput">
+        <span>liq&gt;</span>
+        <input id="liqTermInput" autocomplete="off" spellcheck="false" placeholder="help | pool | theme light | theme neo"/>
+      </label>
+      <div class="liq-actions">
+        <button type="button" class="liq-pill" data-l-cmd="pool">pool</button>
+        <button type="button" class="liq-pill" data-l-cmd="theme toggle">theme toggle</button>
+        <button type="button" class="liq-pill" data-l-cmd="theme clay">clay</button>
+        <button type="button" class="liq-pill" data-l-cmd="theme glass">glass</button>
+        <button type="button" class="liq-pill" data-l-cmd="theme neo">neo</button>
+        <button type="button" class="liq-pill" data-l-cmd="theme skeuo">skeuo</button>
+      </div>
+    </section>
+
+    <footer class="liq-foot">
+      <span>Santhosh G · +91 98947 89376 · slantzer3112@gmail.com</span>
+      <span>Gummidipoondi, Tamil Nadu, India</span>
+    </footer>
+  </main>
+
+  <script defer src="../../assets/portfolio-data.js"></script>
+  <script defer src="../../assets/details-section.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="../../theme-bridge.js"></script>
+  <script defer src="../../assets/guard.js"></script>
+</body>
+</html>

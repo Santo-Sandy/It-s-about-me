@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Santo! — Cartoon Comic Portfolio</title>
+  <meta name="description" content="Comic-book neo-brutalist portfolio of Santhosh G (Santo) — Software Engineer at Kriyatec building Flutter mobile apps, Go microservices, Angular 21 dashboards, and PostgreSQL backends."/>
+  <meta name="theme-color" content="#fff8e7"/>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('toon_theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', dark ? '#1b1620' : '#fff8e7');
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="../../assets/logo.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="../../assets/details-section.css"/>
+</head>
+<body>
+  <a href="#hero" class="skip-link">Skip to comic</a>
+
+  <div class="comic-progress" aria-hidden="true">
+    <div class="comic-progress-bar" id="comicProgress"></div>
+  </div>
+
+  <!-- Sticky Chunky Comic Navigation -->
+  <header class="toon-header">
+    <a href="#hero" class="toon-brand" aria-label="Santo Home">
+      <span class="brand-burst">SANTO!</span>
+      <span class="brand-sub">VOL. 02</span>
+    </a>
+
+    <nav class="toon-nav" aria-label="Comic sections">
+      <a href="#hero" class="active">Hero</a>
+      <a href="#issues">Issues</a>
+      <a href="#stickers">Skills</a>
+      <a href="#origin">Origin</a>
+      <a href="#terminal">Terminal</a>
+      <a href="#postcard">Postcard</a>
+    </nav>
+
+    <div class="toon-actions">
+      <button type="button" class="toon-theme-pill" id="themeToggle" data-theme-toggle aria-pressed="false" aria-label="Switch theme">
+        <span class="ttp-badge" aria-hidden="true">
+          <svg class="ico-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="ico-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        </span>
+        <span data-theme-label>Paper</span>
+      </button>
+      <button type="button" class="toon-burger" id="toonBurger" aria-label="Open menu" aria-expanded="false" aria-controls="toonMobileNav">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="toon-mobile-nav" id="toonMobileNav" aria-label="Mobile comic sections">
+    <a href="#hero">Hero Panel</a>
+    <a href="#issues">Project Issues</a>
+    <a href="#stickers">Sticker Skills</a>
+    <a href="#origin">Origin Strip</a>
+    <a href="#terminal">Toon Terminal</a>
+    <a href="#postcard">Contact Postcard</a>
+  </nav>
+
+  <main>
+    <!-- PANEL 01: HERO -->
+    <section id="hero" class="toon-section hero-section">
+      <div class="toon-wrap hero-grid">
+        <div class="hero-copy">
+          <div class="speech-bubble pop-in" style="--d:40ms;">
+            <span>HI! I'M SANTHOSH (SANTO) — SOFTWARE ENGINEER</span>
+          </div>
+          <h1 class="hero-title pop-in" style="--d:110ms;">
+            I ship <span class="ink-mark mark-tangerine">snappy</span> apps &amp; <span class="ink-mark mark-marigold">sturdy</span> backends!
+          </h1>
+          <p class="hero-lead pop-in" style="--d:180ms;">
+            Building offline-first Flutter mobile apps, fast Go microservices, Angular 21 dashboards, and PostgreSQL engines at <strong>Kriyatec</strong> in Tamil Nadu, India.
+          </p>
+          <div class="hero-btns pop-in" style="--d:250ms;">
+            <a href="#issues" class="toon-btn btn-primary">Read Project Issues →</a>
+            <a href="#terminal" class="toon-btn btn-secondary">Open Terminal &gt;_</a>
+          </div>
+          <div class="hero-stats pop-in" style="--d:320ms;">
+            <div class="stat-badge"><strong>8+</strong><span>Shipped Builds</span></div>
+            <div class="stat-badge"><strong>84%</strong><span>M.Sc. CS Score</span></div>
+            <div class="stat-badge"><strong>2×</strong><span>Hack/Code Awards</span></div>
+          </div>
+        </div>
+
+        <div class="hero-art pop-in" style="--d:200ms;">
+          <div class="portrait-card">
+            <span class="sticker sticker-top">POW! SWE</span>
+            <span class="sticker sticker-side">KRIYATEC</span>
+            <div class="portrait-frame">
+              <img src="../../assets/portraits/toon.jpg" alt="Santhosh G (Santo) portrait"/>
+            </div>
+            <div class="portrait-caption">
+              <span>SANTHOSH G</span>
+              <span class="caption-tag">TAMIL NADU · IN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE BANNER -->
+    <div class="toon-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>★ FLUTTER</span>
+        <span>★ GO MICROSERVICES</span>
+        <span>★ ANGULAR 21</span>
+        <span>★ POSTGRESQL</span>
+        <span>★ REDIS</span>
+        <span>★ OFFLINE-FIRST SYNC</span>
+        <span>★ NODE.JS &amp; .NET</span>
+        <span>★ FLUTTER</span>
+        <span>★ GO MICROSERVICES</span>
+        <span>★ ANGULAR 21</span>
+        <span>★ POSTGRESQL</span>
+        <span>★ REDIS</span>
+        <span>★ OFFLINE-FIRST SYNC</span>
+        <span>★ NODE.JS &amp; .NET</span>
+      </div>
+    </div>
+
+    <!-- PANEL 02: ISSUES (PROJECTS) -->
+    <section id="issues" class="toon-section alt-band">
+      <div class="toon-wrap">
+        <div class="sec-head reveal">
+          <span class="sec-tag">ISSUE ARCHIVE</span>
+          <h2 class="sec-title">Featured Builds &amp; Case Files</h2>
+          <p class="sec-sub">Filter by craft and pop open any issue card to inspect the story behind the code.</p>
+        </div>
+
+        <div class="issue-filters reveal" role="group" aria-label="Filter project issues">
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All (8)</button>
+          <button type="button" class="filter-pill" data-filter="mobile" aria-pressed="false">Mobile</button>
+          <button type="button" class="filter-pill" data-filter="backend" aria-pressed="false">Backend</button>
+          <button type="button" class="filter-pill" data-filter="web" aria-pressed="false">Web &amp; Full-Stack</button>
+        </div>
+
+        <div class="issues-grid" id="issuesGrid"></div>
+      </div>
+    </section>
+
+    <!-- PANEL 03: STICKER SKILLS WALL -->
+    <section id="stickers" class="toon-section">
+      <div class="toon-wrap">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-marigold">TOOLBOX</span>
+          <h2 class="sec-title">Sticker Stack Wall</h2>
+          <p class="sec-sub">Every language, framework, and datastore in my day-to-day engineering kit.</p>
+        </div>
+
+        <div class="sticker-groups" id="stickerGroups"></div>
+      </div>
+    </section>
+
+    <!-- PANEL 04: ORIGIN COMIC STRIP -->
+    <section id="origin" class="toon-section alt-band">
+      <div class="toon-wrap">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-berry">ORIGIN STRIP</span>
+          <h2 class="sec-title">How the Story Unfolded</h2>
+          <p class="sec-sub">Four comic panels from university competitions to shipping production systems.</p>
+        </div>
+
+        <div class="origin-strip" id="originStrip"></div>
+      </div>
+    </section>
+
+    <!-- PANEL 05: COMIC TERMINAL -->
+    <section id="terminal" class="toon-section">
+      <div class="toon-wrap">
+        <div class="sec-head reveal">
+          <span class="sec-tag tag-plum">INTERACTIVE SHELL</span>
+          <h2 class="sec-title">TOON-SHELL Terminal</h2>
+          <p class="sec-sub">Type <code>help</code> to explore or switch themes live with <code>theme toggle</code>, <code>theme dark</code>, <code>theme cyber</code>, <code>theme dossier</code>, <code>theme atelier</code>, or <code>theme scraper</code>.</p>
+        </div>
+
+        <div class="toon-term reveal" role="region" aria-label="Toon frontend and backend logic toy" style="margin-bottom:1.5rem;background:var(--surface);color:var(--ink);">
+          <div class="tt-bar">
+            <span class="tt-title">⚡ LOGIC LAB · Frontend → Gateway → Go → Redis/Postgres</span>
+            <span id="toonLabBadge" style="font-size:0.72rem;font-weight:700;padding:0.15rem 0.5rem;border:2px solid #1e1b18;border-radius:8px;background:#fff;">READY</span>
+          </div>
+          <div style="padding:1rem 1.2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;align-items:center;">
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+              <button type="button" class="tt-chip" data-toon-req="ok">GET /api/projects (200)</button>
+              <button type="button" class="tt-chip" data-toon-req="auth">No JWT Token (401)</button>
+              <button type="button" class="tt-chip" data-toon-req="limit">Spam Burst (429)</button>
+              <button type="button" class="tt-chip" data-toon-req="offline">Offline Queue (Sync)</button>
+            </div>
+            <div id="toonLabLog" style="font-family:var(--font-mono);font-size:0.76rem;font-weight:600;padding:0.75rem 0.9rem;border:2.5px solid var(--border);border-radius:12px;background:var(--bg-alt);min-height:74px;">
+              Click any scenario button to trace how UI state &amp; Go backend handle it!
+            </div>
+          </div>
+        </div>
+
+        <div class="toon-term reveal" role="region" aria-label="Toon comic terminal">
+          <div class="tt-bar">
+            <div class="tt-dots" aria-hidden="true">
+              <span class="tt-dot d1"></span>
+              <span class="tt-dot d2"></span>
+              <span class="tt-dot d3"></span>
+            </div>
+            <span class="tt-title">santo@toon-shell:~</span>
+            <button type="button" class="tt-clear" id="toonTermClear">Clear</button>
+          </div>
+
+          <div class="tt-body" id="toonTermOut" aria-live="polite">
+            <div class="tt-line tt-sys">BAM! TOON-SHELL booted. Try <code>help</code>, <code>pow</code>, or <code>theme toggle</code>!</div>
+          </div>
+
+          <label class="tt-prompt-row" for="toonTermInput">
+            <span class="tt-prompt">toon! &gt;</span>
+            <input type="text" id="toonTermInput" autocomplete="off" spellcheck="false" placeholder="help, pow, skills, theme toggle, theme scraper..."/>
+          </label>
+
+          <div class="tt-chips">
+            <button type="button" class="tt-chip" data-toon-cmd="help">help</button>
+            <button type="button" class="tt-chip" data-toon-cmd="about">about</button>
+            <button type="button" class="tt-chip" data-toon-cmd="skills">skills</button>
+            <button type="button" class="tt-chip" data-toon-cmd="projects">projects</button>
+            <button type="button" class="tt-chip" data-toon-cmd="pow">pow</button>
+            <button type="button" class="tt-chip" data-toon-cmd="theme">theme</button>
+            <button type="button" class="tt-chip" data-toon-cmd="theme toggle">theme toggle</button>
+            <button type="button" class="tt-chip" data-toon-cmd="theme cyber">theme cyber</button>
+            <button type="button" class="tt-chip" data-toon-cmd="theme dossier">theme dossier</button>
+            <button type="button" class="tt-chip" data-toon-cmd="theme scraper">theme scraper</button>
+            <button type="button" class="tt-chip" data-toon-cmd="clear">clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 06: CONTACT POSTCARD -->
+    <section id="postcard" class="toon-section alt-band">
+      <div class="toon-wrap">
+        <div class="sec-head reveal">
+          <span class="sec-tag">SEND A POSTCARD</span>
+          <h2 class="sec-title">Let's Team Up!</h2>
+          <p class="sec-sub">Open for Software Engineer, Full-Stack, Flutter Mobile, and Go Backend roles.</p>
+        </div>
+
+        <div class="postcard-grid reveal">
+          <div class="postcard-info">
+            <div class="pc-row">
+              <div>
+                <span class="pc-label">Email</span>
+                <a href="mailto:slantzer3112@gmail.com" class="pc-val">slantzer3112@gmail.com</a>
+              </div>
+              <button type="button" class="pc-copy" data-copy="slantzer3112@gmail.com" data-label="Email">Copy</button>
+            </div>
+            <div class="pc-row">
+              <div>
+                <span class="pc-label">Phone</span>
+                <a href="tel:+919894789376" class="pc-val">+91 98947 89376</a>
+              </div>
+              <button type="button" class="pc-copy" data-copy="+919894789376" data-label="Phone">Copy</button>
+            </div>
+            <div class="pc-row">
+              <div>
+                <span class="pc-label">GitHub</span>
+                <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="pc-val">@Santo-Sandy</a>
+              </div>
+              <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="pc-copy">Visit ↗</a>
+            </div>
+            <div class="pc-row">
+              <div>
+                <span class="pc-label">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer" class="pc-val">Santhosh G</a>
+              </div>
+              <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer" class="pc-copy">Visit ↗</a>
+            </div>
+            <div class="pc-row">
+              <div>
+                <span class="pc-label">Home Base</span>
+                <span class="pc-val">Gummidipoondi, Tamil Nadu 601201</span>
+              </div>
+              <span class="pc-stamp">IN</span>
+            </div>
+          </div>
+
+          <form class="postcard-form" id="toonForm" novalidate>
+            <div class="tf-field">
+              <label for="tfName">Your Name</label>
+              <input id="tfName" type="text" placeholder="Jane Doe" required/>
+            </div>
+            <div class="tf-field">
+              <label for="tfEmail">Your Email</label>
+              <input id="tfEmail" type="email" placeholder="you@company.com" required/>
+            </div>
+            <div class="tf-field">
+              <label for="tfMsg">Quick Note</label>
+              <textarea id="tfMsg" rows="4" placeholder="Tell me about the role or build..." required></textarea>
+            </div>
+            <button type="submit" class="toon-btn btn-primary btn-block">Mail Postcard →</button>
+            <div class="tf-status" id="tfStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="toon-section" aria-label="Engineering knowledge and repositories"><div data-santo-knowledge style="--sd-surface:var(--surface);--sd-well:var(--bg-alt);--sd-ink:var(--ink);--sd-muted:var(--ink-sub);--sd-accent:#ff6b35;--sd-on-accent:#1e1b18;--sd-border:2.5px solid var(--border);--sd-inner-border:2px solid var(--border);--sd-rule:var(--border);--sd-shadow:5px 5px 0 var(--border);--sd-chip-bg:var(--bg-alt);--sd-chip-ink:var(--ink);--sd-radius:18px;--sd-pill:999px;"></div></section>
+
+  <footer class="toon-footer">
+    <div class="toon-wrap footer-row">
+      <span>© 2026 Santhosh G (Santo) · Comic Edition</span>
+      <div class="footer-links">
+        <a href="#hero">Top ↑</a>
+        <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:slantzer3112@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Comic Issue Modal -->
+  <div class="issue-modal-backdrop" id="issueBackdrop" aria-hidden="true">
+    <div class="issue-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <span class="modal-kicker" id="modalKicker">ISSUE #01</span>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close issue">✕</button>
+      </div>
+      <div class="modal-body">
+        <h2 class="modal-title" id="modalTitle">Issue Title</h2>
+        <p class="modal-lead" id="modalLead"></p>
+        <div class="modal-panels">
+          <div class="m-panel p-problem">
+            <h3>THE PROBLEM</h3>
+            <p id="modalProblem"></p>
+          </div>
+          <div class="m-panel p-build">
+            <h3>THE BUILD</h3>
+            <p id="modalBuild"></p>
+          </div>
+          <div class="m-panel p-result">
+            <h3>THE PAYOFF</h3>
+            <p id="modalOutcome"></p>
+          </div>
+        </div>
+        <div class="modal-tags" id="modalTags"></div>
+      </div>
+      <div class="modal-foot">
+        <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="toon-btn btn-primary" id="modalRepo">Inspect Repo ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="toon-top" id="toonTop" aria-label="Back to top">↑</button>
+  <div class="toon-toast" id="toonToast" role="status" aria-live="polite"></div>
+
+  <script defer src="app.js"></script>
+  <script defer src="../../assets/portfolio-data.js"></script>
+  <script defer src="../../assets/details-section.js"></script>
+  <script defer src="../../theme-bridge.js"></script>
+  <script defer src="../../assets/guard.js"></script>
+</body>
+</html>

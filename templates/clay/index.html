@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Santhosh G — Claymorphism Portfolio</title>
+  <meta name="theme-color" content="#ffede2"/>
+  <link rel="icon" type="image/png" href="../../assets/logo.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../assets/details-section.css"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="clay-nav clay-card">
+    <div class="clay-brand">
+      <img src="../../assets/logo.png" alt="" width="30" height="30"/>
+      <span>santo.clay</span>
+    </div>
+    <nav class="clay-links" aria-label="Primary sections">
+      <a href="#top">Home</a>
+      <a href="#sql-lab">SQL Lab</a>
+      <a href="#builds">Details</a>
+      <a href="#terminal">Shell</a>
+    </nav>
+    <button type="button" class="clay-pill toggle" id="themeToggle" data-theme-toggle aria-pressed="false">
+      <span data-theme-label>Peach</span>
+    </button>
+  </header>
+
+  <main class="clay-wrap" id="top">
+    <!-- Hero -->
+    <section class="clay-hero">
+      <div class="clay-card hero-copy">
+        <span class="clay-chip">Software Engineer · Kriyatec</span>
+        <h1>Soft tactile UI.<br/><span>Hard backend rigor.</span></h1>
+        <p>Hi, I'm <strong>Santhosh G</strong> — crafting Go microservices (+45% throughput), Java 21 Spring Boot backends, offline-first Flutter apps, and fast PostgreSQL schemas in Tamil Nadu, India.</p>
+        <div class="hero-actions">
+          <a href="#sql-lab" class="clay-pill primary">Run SQL Plan Lab</a>
+          <a href="mailto:slantzer3112@gmail.com" class="clay-pill">Email Me</a>
+          <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="clay-pill">GitHub ↗</a>
+        </div>
+        <div class="hero-stats">
+          <div class="mini-clay"><strong>+45%</strong><span>API speed</span></div>
+          <div class="mini-clay"><strong>-35%</strong><span>JSON size</span></div>
+          <div class="mini-clay"><strong>84%</strong><span>M.Sc. CS</span></div>
+        </div>
+      </div>
+
+      <div class="clay-card hero-avatar">
+        <div class="avatar-ring">
+          <img src="../../assets/portraits/clay.jpg" alt="Santhosh G portrait"/>
+        </div>
+        <div class="avatar-meta">
+          <strong>Santhosh G (Santo)</strong>
+          <span>Gummidipoondi, TN · 2026</span>
+          <small>1st Place Code Debugging · 3rd Place LetsChat</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Backend Proving Lab: SQL EXPLAIN ANALYZE & B-Tree Index -->
+    <section class="clay-card lab-shell" id="sql-lab">
+      <div class="section-head">
+        <div>
+          <span class="clay-chip">Backend Proof · PostgreSQL Planner</span>
+          <h2>SQL Execution Plan &amp; B-Tree Index Lab</h2>
+        </div>
+        <span class="speed-badge" id="sqlSpeedBadge">1.0× baseline</span>
+      </div>
+
+      <div class="sql-controls">
+        <div class="ctrl-group">
+          <label for="sqlRows">Table Rows (<code>jobs</code>)</label>
+          <select id="sqlRows" class="clay-input">
+            <option value="10000">10,000 rows</option>
+            <option value="100000" selected>100,000 rows</option>
+            <option value="1000000">1,000,000 rows</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="sqlIndex">Index Strategy</label>
+          <select id="sqlIndex" class="clay-input">
+            <option value="none">No Index (Seq Scan)</option>
+            <option value="single">Single B-Tree (status)</option>
+            <option value="composite" selected>Composite B-Tree (tenant_id, status, created_at DESC)</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="sqlLimit">Query Predicate</label>
+          <select id="sqlLimit" class="clay-input">
+            <option value="active">tenant=42 AND status='open' LIMIT 50</option>
+            <option value="range">tenant=42 AND status='open' (last 7d)</option>
+            <option value="count">COUNT(*) tenant=42 AND status='open'</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sql-grid">
+        <div class="clay-well">
+          <div class="well-label">GENERATED SQL &amp; EXPLAIN ANALYZE</div>
+          <pre id="sqlPlanOut" class="mono-block"></pre>
+        </div>
+        <div class="clay-well">
+          <div class="well-label">LATENCY &amp; BUFFER COMPARISON</div>
+          <div id="sqlBars" class="bar-stack"></div>
+          <p class="sql-note" id="sqlNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Portfolio Details Suite -->
+    <div id="builds" data-santo-details></div>
+
+    <!-- Interactive Terminal -->
+    <section class="clay-card term-shell" id="terminal">
+      <div class="section-head">
+        <div>
+          <span class="clay-chip">Interactive Console</span>
+          <h2>Clay Shell</h2>
+        </div>
+        <button type="button" class="clay-pill" id="clayClear">Clear</button>
+      </div>
+      <div class="clay-well term-out" id="clayTermOut">
+        <div>Welcome to clay$. Try <code>help</code>, <code>sql</code>, <code>projects</code>, <code>theme toggle</code>, <code>theme glass</code>, <code>theme skeuo</code>, or <code>theme liquid</code>.</div>
+      </div>
+      <label class="term-in" for="clayTermInput">
+        <span>clay$</span>
+        <input id="clayTermInput" type="text" autocomplete="off" spellcheck="false" placeholder="help | sql | contact | theme glass | theme neo"/>
+      </label>
+      <div class="chip-row">
+        <button type="button" class="clay-pill" data-clay-cmd="sql">sql</button>
+        <button type="button" class="clay-pill" data-clay-cmd="projects">projects</button>
+        <button type="button" class="clay-pill" data-clay-cmd="theme toggle">theme toggle</button>
+        <button type="button" class="clay-pill" data-clay-cmd="theme glass">theme glass</button>
+        <button type="button" class="clay-pill" data-clay-cmd="theme neo">theme neo</button>
+        <button type="button" class="clay-pill" data-clay-cmd="theme skeuo">theme skeuo</button>
+        <button type="button" class="clay-pill" data-clay-cmd="theme liquid">theme liquid</button>
+      </div>
+    </section>
+
+    <footer class="clay-foot">
+      <span>Santhosh G · +91 98947 89376 · slantzer3112@gmail.com</span>
+      <span><a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+    </footer>
+  </main>
+
+  <script defer src="../../assets/portfolio-data.js"></script>
+  <script defer src="../../assets/details-section.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="../../theme-bridge.js"></script>
+  <script defer src="../../assets/guard.js"></script>
+</body>
+</html>

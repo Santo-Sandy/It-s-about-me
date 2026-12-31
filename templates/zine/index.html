@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SANTO // RISOGRAPH PRINT ZINE</title>
+  <meta name="theme-color" content="#f4efe4"/>
+  <link rel="icon" type="image/png" href="../../assets/logo.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../assets/details-section.css"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="pz-wrap">
+    <div class="tape-bar">
+      <span>★ CUT-PASTE EDITION #09 ★</span>
+      <button type="button" class="pz-btn" id="themeToggle" data-theme-toggle aria-pressed="false"><span data-theme-label>NEWSPRINT</span></button>
+    </div>
+
+    <header class="pz-hero">
+      <div class="ransom">
+        <span class="r1">SANTHOSH</span>
+        <span class="r2">BUILDS</span>
+        <span class="r3">BACKENDS!</span>
+        <p class="pz-sub">SOFTWARE ENGINEER @ KRIYATEC · FLUTTER · GO · JAVA 21 · ANGULAR 21 · REDIS · POSTGRESQL</p>
+        <div class="pz-links">
+          <a href="mailto:slantzer3112@gmail.com">EMAIL ME!</a>
+          <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+        </div>
+      </div>
+      <div class="pz-cutout">
+        <img src="../../assets/portraits/zine.jpg" alt="Santhosh G portrait"/>
+        <span class="stamp">SWE · 84% MSC</span>
+      </div>
+    </header>
+
+    <section class="pz-lab">
+      <h2>⚡ BACKEND PROOF: READ-REPLICA LAG &amp; CONSISTENCY</h2>
+      <div class="pz-lab-row">
+        <button type="button" class="pz-btn pink" id="pzWrite">1. WRITE Primary (v++)</button>
+        <button type="button" class="pz-btn" id="pzReadRep">2. READ Replica (lagging)</button>
+        <button type="button" class="pz-btn" id="pzReadPin">3. Read-Your-Writes (Primary)</button>
+        <button type="button" class="pz-btn" id="pzCatchUp">Sync Replica</button>
+      </div>
+      <div class="pz-state" id="pzState">PRIMARY: v1 | REPLICA: v1 | STATUS: IN SYNC</div>
+    </section>
+
+    <div data-santo-details></div>
+
+    <section class="pz-term-box" id="terminal">
+      <div class="pz-thead"><span>ZINE SHELL</span><button type="button" class="pz-btn" id="znClear">WIPE</button></div>
+      <div class="pz-out" id="znTermOut"><div>YO! Type help, projects, theme clay, theme glass, theme skeuo!</div></div>
+      <label class="pz-in" for="znTermInput"><span>zine&gt;</span><input id="znTermInput" autocomplete="off" spellcheck="false" placeholder="help | theme clay | theme liquid"/></label>
+    </section>
+  </div>
+  <script defer src="../../assets/portfolio-data.js"></script>
+  <script defer src="../../assets/details-section.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="../../theme-bridge.js"></script>
+  <script defer src="../../assets/guard.js"></script>
+</body>
+</html>

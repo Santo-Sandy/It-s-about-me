@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Santhosh G — Titanium Bento Grid</title>
+  <meta name="theme-color" content="#09090b"/>
+  <link rel="icon" type="image/png" href="../../assets/logo.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../assets/details-section.css"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <main class="ti-wrap">
+    <section class="ti-grid">
+      <div class="ti span-2 hero">
+        <div class="ti-pill-row">
+          <span class="ti-badge">TITANIUM EDITION</span>
+          <button type="button" class="ti-btn" id="themeToggle" data-theme-toggle aria-pressed="true"><span data-theme-label>OBSIDIAN</span></button>
+        </div>
+        <h1>Santhosh G.<br/><em>Backend velocity &amp; crisp UI.</em></h1>
+        <p>Software Engineer at Kriyatec building high-concurrency Go APIs, Java 21 Spring Boot services, offline-first Flutter apps, and Angular 21 consoles.</p>
+      </div>
+
+      <div class="ti portrait">
+        <img src="../../assets/portraits/bento.jpg" alt="Santhosh G portrait"/>
+      </div>
+
+      <div class="ti stat-crimson">
+        <small>FLEETMATRIX GAIN</small>
+        <strong>+45%</strong>
+        <span>Go microservices throughput</span>
+        <svg viewBox="0 0 120 34" class="spark"><polyline fill="none" stroke="currentColor" stroke-width="2.5" points="0,28 22,25 45,20 70,17 95,9 120,4"/></svg>
+      </div>
+
+      <div class="ti span-2 lb-tile">
+        <div class="ti-head"><span>BACKEND PROOF · LOAD BALANCER ROUTER</span><span id="lbAlgoBadge">ROUND-ROBIN</span></div>
+        <div class="lb-ctrl">
+          <select id="lbAlgo" class="ti-sel">
+            <option value="rr">Round-Robin</option>
+            <option value="lc">Least-Connections</option>
+          </select>
+          <button type="button" class="ti-btn solid" id="lbFire">Send Request</button>
+          <button type="button" class="ti-btn" id="lbBurst">Burst ×6</button>
+          <button type="button" class="ti-btn" id="lbDown">Toggle Node-2 Down</button>
+        </div>
+        <div class="lb-nodes" id="lbNodes"></div>
+      </div>
+
+      <div class="ti span-3 proj-strip">
+        <div class="ti-head"><span>SHIPPED BUILDS (8)</span><span>KRIYATEC · 2024–2026</span></div>
+        <div class="proj-row" id="bnProjects"></div>
+      </div>
+
+      <div class="ti span-2 term" id="terminal">
+        <div class="ti-head"><span>BENTO CLI</span><button type="button" class="ti-btn" id="bnClear">Clear</button></div>
+        <div class="ti-out" id="bnTermOut"><div>Try: help, lb, contact, theme clay, theme liquid, theme zine.</div></div>
+        <label class="ti-in" for="bnTermInput"><span>ti$</span><input id="bnTermInput" autocomplete="off" spellcheck="false" placeholder="help | lb | theme clay | theme neo"/></label>
+      </div>
+
+      <div class="ti contact-tile">
+        <small>CONNECT</small>
+        <a href="mailto:slantzer3112@gmail.com">slantzer3112@gmail.com</a>
+        <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer">github.com/Santo-Sandy ↗</a>
+        <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <span>+91 98947 89376</span>
+      </div>
+    </section>
+
+    <div data-santo-details></div>
+  </main>
+  <script defer src="../../assets/portfolio-data.js"></script>
+  <script defer src="../../assets/details-section.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="../../theme-bridge.js"></script>
+  <script defer src="../../assets/guard.js"></script>
+</body>
+</html>

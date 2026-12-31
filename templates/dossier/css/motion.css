@@ -1,0 +1,89 @@
+/* ==========================================================================
+   ARCHITECTURAL MOTION SYSTEM & REDUCED-MOTION COMPLIANCE
+   Crisp Swiss easing, 300-460ms stagger entrances, bi-directional scroll
+   reveals, zero parallax nausea, 100% static under prefers-reduced-motion.
+   ========================================================================== */
+
+.anim {
+  opacity: 0;
+  translate: 0 18px;
+  transition: opacity 420ms var(--ease-arch), translate 460ms var(--ease-arch);
+  transition-delay: var(--delay, 0ms);
+  will-change: opacity, translate;
+}
+.anim.from-top {
+  translate: 0 -14px;
+}
+.anim.in-view {
+  opacity: 1;
+  translate: 0 0;
+}
+.anim.settled {
+  transition-delay: 0ms;
+}
+
+/* Above-the-fold Hero instant staggered choreography */
+.hero-enter {
+  opacity: 0;
+  translate: 0 16px;
+  animation: heroRise 460ms var(--ease-arch) forwards;
+  animation-delay: var(--hero-delay, 0ms);
+}
+@keyframes heroRise {
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Panel swap animation (Sandbox tabs & Lens text update) */
+@keyframes panelIn {
+  from { opacity: 0; translate: 0 8px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+.sandbox-panel.active {
+  animation: panelIn 260ms var(--ease-arch) forwards;
+}
+.lens-fade {
+  opacity: 1;
+  translate: 0 0;
+  animation: panelIn 240ms var(--ease-arch) forwards;
+}
+
+/* Hairline divider sweep */
+.sec-eyebrow {
+  position: relative;
+}
+.sec-eyebrow::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 620ms var(--ease-arch);
+}
+.sec-eyebrow.in-view::after {
+  transform: scaleX(0.22);
+}
+
+/* Respect Reduced Motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .anim,
+  .hero-enter {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+  .sec-eyebrow::after {
+    transform: scaleX(0.22) !important;
+  }
+}

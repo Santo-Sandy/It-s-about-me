@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>santo@tmux — Slate Tiling Terminal OS</title>
+  <meta name="theme-color" content="#0d1117"/>
+  <link rel="icon" type="image/png" href="../../assets/logo.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../assets/details-section.css"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="wm-bar">
+    <span>[1:shell] [2:htop] [3:webhooks] [4:files]</span>
+    <span class="wm-mid">santo@prod-in-south :: Software Engineer @ Kriyatec</span>
+    <button type="button" class="wm-btn" id="themeToggle" data-theme-toggle aria-pressed="true"><span data-theme-label>SLATE</span></button>
+  </div>
+
+  <main class="tiling-grid">
+    <!-- Pane 1: Identity & Live htop Telemetry -->
+    <section class="pane p-id">
+      <div class="p-head"><span>pane 01 · sysinfo &amp; htop</span><span id="uxClock">--:-- IST</span></div>
+      <div class="id-flex">
+        <img src="../../assets/portraits/unix.jpg" alt="Santhosh G portrait" class="ux-img"/>
+        <div class="id-kv">
+          <div><b>USER</b> Santhosh G (Santo)</div>
+          <div><b>ROLE</b> Software Engineer</div>
+          <div><b>CORP</b> Kriyatec (Jun 2026–Now)</div>
+          <div><b>EDU</b>  M.Sc. CS (84%)</div>
+          <div><b>LOC</b>  Tamil Nadu, India</div>
+          <div><b>MAIL</b> slantzer3112@gmail.com</div>
+        </div>
+      </div>
+      <div class="htop-bars">
+        <div class="hbar"><span>go-svc</span><div class="track"><div id="hb1" style="width:42%"></div></div><span id="hv1">42%</span></div>
+        <div class="hbar"><span>redis </span><div class="track"><div id="hb2" style="width:19%"></div></div><span id="hv2">19%</span></div>
+        <div class="hbar"><span>pg-sql</span><div class="track"><div id="hb3" style="width:58%"></div></div><span id="hv3">58%</span></div>
+        <div class="hbar"><span>sync-q</span><div class="track"><div id="hb4" style="width:27%"></div></div><span id="hv4">27%</span></div>
+      </div>
+    </section>
+
+    <!-- Pane 2: Idempotent Webhook & Dead-Letter Queue Backend Lab -->
+    <section class="pane p-lab">
+      <div class="p-head"><span>pane 02 · backend proof: idempotency &amp; dlq worker</span><span id="uxStat">READY</span></div>
+      <div class="lab-btns">
+        <button type="button" class="wm-btn" id="uxSendNew">POST /webhook (New Key)</button>
+        <button type="button" class="wm-btn" id="uxSendDup">Replay Duplicate Key</button>
+        <button type="button" class="wm-btn" id="uxSendFail">Poison Payload → DLQ</button>
+        <button type="button" class="wm-btn" id="uxDrainDlq">Retry DLQ</button>
+      </div>
+      <div class="metrics-row">
+        <div><span>PROCESSED</span><strong id="mProc">0</strong></div>
+        <div><span>DEDUPED (200)</span><strong id="mDup">0</strong></div>
+        <div><span>DEAD-LETTER</span><strong id="mDlq">0</strong></div>
+      </div>
+      <div class="log-box" id="uxWebhookLog">
+        <div class="lg">&gt; Idempotency-Key store initialized (Redis SET NX EX 86400).</div>
+      </div>
+    </section>
+
+    <!-- Pane 3: File Explorer + Viewer -->
+    <section class="pane p-fs">
+      <div class="p-head"><span>pane 03 · /home/santo/files</span><span id="uxFilePath">projects.tbl</span></div>
+      <div class="fs-split">
+        <nav class="fs-list" id="uxFiles"></nav>
+        <pre class="fs-view" id="uxViewer"></pre>
+      </div>
+    </section>
+
+    <!-- Pane 4: Interactive Shell -->
+    <section class="pane p-sh" id="terminal">
+      <div class="p-head"><span>pane 04 · zsh (try: ls, cat, grep, theme clay, theme glass)</span><button type="button" class="wm-btn" id="uxTermClear">clear</button></div>
+      <div class="sh-out" id="uxTermOut">
+        <div class="ux-line">tmux attached :: try <code>help</code>, <code>backend</code>, <code>ls</code>, <code>theme clay</code>, or <code>theme blueprint</code>.</div>
+      </div>
+      <label class="sh-in" for="uxTermInput">
+        <span>santo@tty0$</span>
+        <input id="uxTermInput" type="text" autocomplete="off" spellcheck="false" placeholder="help | ls | backend | theme glass | theme zine"/>
+      </label>
+      <div class="chips">
+        <button type="button" class="wm-btn" data-ux-cmd="ls">ls</button>
+        <button type="button" class="wm-btn" data-ux-cmd="backend">backend</button>
+        <button type="button" class="wm-btn" data-ux-cmd="theme toggle">theme toggle</button>
+        <button type="button" class="wm-btn" data-ux-cmd="theme clay">theme clay</button>
+        <button type="button" class="wm-btn" data-ux-cmd="theme glass">theme glass</button>
+        <button type="button" class="wm-btn" data-ux-cmd="theme blueprint">theme blueprint</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="unix-details-wrap" aria-label="Full portfolio dossier">
+    <div data-santo-details></div>
+  </section>
+
+  <footer class="tmux-status">
+    <span>[0] SANTO-OS</span>
+    <span><a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer">github</a> · <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer">linkedin</a></span>
+    <span>UP 99.98% · MEM 42%</span>
+  </footer>
+
+  <script defer src="../../assets/portfolio-data.js"></script>
+  <script defer src="../../assets/details-section.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="../../theme-bridge.js"></script>
+  <script defer src="../../assets/guard.js"></script>
+</body>
+</html>

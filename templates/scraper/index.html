@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Santhosh G — Structured Scraper Portfolio Feed</title>
+  <meta name="description" content="Machine-readable structured portfolio feed of Santhosh G (Santo), Software Engineer at Kriyatec. Browse semantic HTML, JSON, Markdown, and CSV exports plus an interactive query terminal."/>
+  <meta name="theme-color" content="#f7f4ef"/>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Santhosh G",
+    "alternateName": "Santo",
+    "jobTitle": "Software Engineer",
+    "worksFor": { "@type": "Organization", "name": "Kriyatec" },
+    "email": "mailto:slantzer3112@gmail.com",
+    "telephone": "+91-98947-89376",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Gummidipoondi",
+      "addressRegion": "Tamil Nadu",
+      "postalCode": "601201",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "https://github.com/Santo-Sandy",
+      "https://www.linkedin.com/in/santhosh-g-584398276"
+    ],
+    "knowsAbout": [
+      "Flutter", "Dart", "Go", "Angular 21", "TypeScript", "Node.js",
+      "Express.js", ".NET Core", "PostgreSQL", "Redis", "Offline-First Sync", "Docker"
+    ]
+  }
+  </script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('scraper_theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', dark ? '#121110' : '#f7f4ef');
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="../../assets/logo.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="../../assets/details-section.css"/>
+</head>
+<body>
+  <a href="#feed" class="skip-link">Skip to structured feed</a>
+
+  <header class="sc-header">
+    <div class="sc-wrap header-inner">
+      <a href="#feed" class="sc-brand">
+        <span class="sc-tag">FEED/V1</span>
+        <span class="sc-brand-name">santhosh.index</span>
+      </a>
+
+      <nav class="sc-nav" aria-label="Feed sections">
+        <a href="#feed">Profile</a>
+        <a href="#projects-view">Projects</a>
+        <a href="#skills-view">Skills</a>
+        <a href="#terminal">CLI</a>
+      </nav>
+
+      <div class="sc-head-actions">
+        <button type="button" class="sc-theme-pill" id="themeToggle" data-theme-toggle aria-pressed="false" aria-label="Switch theme">
+          <span class="stp-ico" aria-hidden="true">
+            <svg class="ico-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="ico-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          </span>
+          <span data-theme-label>Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="sc-wrap sc-main" itemscope itemtype="https://schema.org/Person">
+    <!-- TOP RECORD SUMMARY & FORMAT TOOLBAR -->
+    <section id="feed" class="sc-hero sc-enter" data-entity="profile">
+      <div class="hero-row">
+        <img src="../../assets/portraits/scraper.jpg" alt="Santhosh G portrait" class="sc-avatar" itemprop="image"/>
+        <div class="hero-meta">
+          <p class="sc-kicker">STRUCTURED PORTFOLIO · SCHEMA.ORG/PERSON · EASY SCRAPER EDITION</p>
+          <h1 class="sc-title" data-field="name" itemprop="name">Santhosh G <span class="sc-alias">(Santo)</span></h1>
+          <p class="sc-role" data-field="role" itemprop="jobTitle">Software Engineer · <span itemprop="worksFor">Kriyatec</span></p>
+          <p class="sc-summary" data-field="summary" itemprop="description">
+            Semantic, low-noise portfolio designed for effortless reading, parsing, copying, and exporting. Clean <code>data-field</code> selectors, embedded JSON-LD metadata, and live HTML / JSON / Markdown / CSV outputs.
+          </p>
+        </div>
+      </div>
+
+      <div class="toolbar" role="region" aria-label="Export and format controls">
+        <div class="fmt-tabs" role="tablist" aria-label="Output format">
+          <button type="button" class="fmt-tab" role="tab" data-format="html" aria-selected="true">HTML</button>
+          <button type="button" class="fmt-tab" role="tab" data-format="json" aria-selected="false">JSON</button>
+          <button type="button" class="fmt-tab" role="tab" data-format="md" aria-selected="false">Markdown</button>
+          <button type="button" class="fmt-tab" role="tab" data-format="csv" aria-selected="false">CSV</button>
+        </div>
+        <div class="tool-actions">
+          <button type="button" class="sc-btn" id="copyBtn">Copy Output</button>
+          <button type="button" class="sc-btn sc-btn-primary" id="downloadBtn">Download .json</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HTML SEMANTIC VIEW -->
+    <div id="htmlView" class="view-pane active sc-enter" style="--d:80ms;">
+      <section class="record-card" data-entity="identity">
+        <div class="card-head">
+          <h2>01 · Identity &amp; Contact Schema</h2>
+          <span class="selector-hint">[data-entity="identity"]</span>
+        </div>
+        <dl class="kv-grid">
+          <dt>full_name</dt><dd data-field="full_name">Santhosh G</dd>
+          <dt>handle</dt><dd data-field="handle">Santo</dd>
+          <dt>role</dt><dd data-field="current_role">Software Engineer @ Kriyatec (Jun 15, 2026 – Present)</dd>
+          <dt>prior_role</dt><dd data-field="prior_role">Software Engineering Intern @ Kriyatec (Dec 1, 2025 – May 31, 2026)</dd>
+          <dt>location</dt><dd data-field="location" itemprop="homeLocation">Gummidipoondi, Tamil Nadu 601201, India</dd>
+          <dt>email</dt><dd><a href="mailto:slantzer3112@gmail.com" data-field="email" itemprop="email">slantzer3112@gmail.com</a></dd>
+          <dt>phone</dt><dd><a href="tel:+919894789376" data-field="phone" itemprop="telephone">+91 98947 89376</a></dd>
+          <dt>github</dt><dd><a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" data-field="github">https://github.com/Santo-Sandy</a></dd>
+          <dt>linkedin</dt><dd><a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer" data-field="linkedin">https://www.linkedin.com/in/santhosh-g-584398276</a></dd>
+        </dl>
+      </section>
+
+      <section class="record-card" data-entity="education_awards">
+        <div class="card-head">
+          <h2>02 · Education &amp; Awards</h2>
+          <span class="selector-hint">[data-entity="education_awards"]</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th>Type</th><th>Record</th><th>Institution / Event</th><th>Period / Result</th></tr>
+            </thead>
+            <tbody id="eduTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="projects-view" class="record-card" data-entity="projects">
+        <div class="card-head">
+          <h2>03 · Projects Registry (8 Records)</h2>
+          <span class="selector-hint">[data-entity="projects"] tbody tr</span>
+        </div>
+        <div class="search-row">
+          <input type="search" id="projectSearch" class="sc-search" placeholder="Filter rows by name, domain, or stack (e.g. Flutter, Go, Redis)..." aria-label="Filter projects table"/>
+          <span class="row-count" id="projectCount">8 / 8 rows</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th>ID</th><th>Project</th><th>Domain</th><th>Stack</th><th>Outcome / Highlight</th></tr>
+            </thead>
+            <tbody id="projectsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="skills-view" class="record-card" data-entity="skills">
+        <div class="card-head">
+          <h2>04 · Technical Stack Index</h2>
+          <span class="selector-hint">[data-entity="skills"]</span>
+        </div>
+        <div class="skills-grid" id="skillsGrid"></div>
+      </section>
+    </div>
+
+    <!-- RAW STRUCTURED VIEW (JSON / MARKDOWN / CSV) -->
+    <section id="rawView" class="view-pane" aria-live="polite">
+      <div class="record-card raw-card">
+        <div class="card-head">
+          <h2 id="rawHeading">JSON Payload</h2>
+          <span class="selector-hint" id="rawMime">application/json</span>
+        </div>
+        <pre class="raw-pre" id="rawOutput"></pre>
+      </div>
+    </section>
+
+    <!-- MOCK REST API & VALIDATION INSPECTOR -->
+    <section class="record-card sc-enter" style="--d:100ms;" aria-label="Mock REST API endpoint inspector">
+      <div class="card-head">
+        <h2>05 · Mock REST API &amp; Error Handling</h2>
+        <span class="selector-hint">GET /api/v1/* · live JSON response</span>
+      </div>
+      <div style="padding:1rem 1.25rem;display:grid;gap:0.75rem;">
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
+          <button type="button" class="sc-btn sc-btn-primary" data-sc-api="/api/v1/profile">GET /profile</button>
+          <button type="button" class="sc-btn" data-sc-api="/api/v1/projects?domain=Backend">GET /projects?domain=Backend</button>
+          <button type="button" class="sc-btn" data-sc-api="/api/v1/skills/go">GET /skills/go</button>
+          <button type="button" class="sc-btn" data-sc-api="/api/v1/invalid">GET /unknown (404)</button>
+          <span class="mono-cell" id="scApiStatus" style="margin-left:auto;color:var(--accent-text);font-weight:700;">READY</span>
+        </div>
+        <pre class="raw-pre" id="scApiOut" style="max-height:190px;margin:0;">{ "hint": "Click an endpoint above to inspect structured headers + body." }</pre>
+      </div>
+    </section>
+
+    <!-- SCRAPER CLI TERMINAL -->
+    <section id="terminal" class="record-card term-card sc-enter" style="--d:120ms;" role="region" aria-label="Scraper CLI terminal">
+      <div class="card-head">
+        <h2>06 · Query &amp; Theme Terminal</h2>
+        <div class="term-head-right">
+          <span class="selector-hint">Tab complete · ↑↓ history</span>
+          <button type="button" class="sc-btn sc-btn-sm" id="scTermClear">Clear</button>
+        </div>
+      </div>
+
+      <div class="sc-term-body" id="scTermOut" aria-live="polite">
+        <div class="st-line st-sys">Scraper Feed CLI ready. Run <code>scrape projects</code>, <code>format json</code>, <code>download csv</code>, or <code>theme toggle</code>.</div>
+      </div>
+
+      <label class="sc-prompt-row" for="scTermInput">
+        <span class="sc-prompt">scraper$</span>
+        <input type="text" id="scTermInput" autocomplete="off" spellcheck="false" placeholder="help, scrape profile, format json, theme dark, theme toon..."/>
+      </label>
+
+      <div class="sc-chips">
+        <button type="button" class="sc-chip" data-sc-cmd="help">help</button>
+        <button type="button" class="sc-chip" data-sc-cmd="scrape profile">scrape profile</button>
+        <button type="button" class="sc-chip" data-sc-cmd="scrape projects">scrape projects</button>
+        <button type="button" class="sc-chip" data-sc-cmd="scrape skills">scrape skills</button>
+        <button type="button" class="sc-chip" data-sc-cmd="format json">format json</button>
+        <button type="button" class="sc-chip" data-sc-cmd="format md">format md</button>
+        <button type="button" class="sc-chip" data-sc-cmd="format csv">format csv</button>
+        <button type="button" class="sc-chip" data-sc-cmd="format html">format html</button>
+        <button type="button" class="sc-chip" data-sc-cmd="theme toggle">theme toggle</button>
+        <button type="button" class="sc-chip" data-sc-cmd="theme cyber">theme cyber</button>
+        <button type="button" class="sc-chip" data-sc-cmd="theme dossier">theme dossier</button>
+        <button type="button" class="sc-chip" data-sc-cmd="theme toon">theme toon</button>
+        <button type="button" class="sc-chip" data-sc-cmd="clear">clear</button>
+      </div>
+    </section>
+  </main>
+
+  <div data-santo-knowledge style="--sd-surface:var(--surface);--sd-well:var(--surface-alt);--sd-ink:var(--ink);--sd-muted:var(--ink-sub);--sd-accent:var(--accent);--sd-on-accent:#ffffff;--sd-border:1px solid var(--border-strong);--sd-rule:var(--border);--sd-chip-bg:var(--accent-soft);--sd-chip-ink:var(--ink);--sd-radius:4px;--sd-pill:3px;"></div>
+
+  <footer class="sc-footer">
+    <div class="sc-wrap footer-inner">
+      <span>© 2026 Santhosh G (Santo) · Machine-Readable Portfolio Feed</span>
+      <span class="footer-links">
+        <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:slantzer3112@gmail.com">Email</a>
+      </span>
+    </div>
+  </footer>
+
+  <div class="sc-toast" id="scToast" role="status" aria-live="polite"></div>
+
+  <script defer src="app.js"></script>
+  <script defer src="../../assets/portfolio-data.js"></script>
+  <script defer src="../../assets/details-section.js"></script>
+  <script defer src="../../theme-bridge.js"></script>
+  <script defer src="../../assets/guard.js"></script>
+</body>
+</html>

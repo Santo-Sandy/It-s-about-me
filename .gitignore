@@ -1,0 +1,5 @@
+# Local tooling & caches
+.agents/
+__pycache__/
+*.pyc
+.DS_Store

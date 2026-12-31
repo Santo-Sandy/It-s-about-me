@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Santhosh G — Skeuomorphic Studio Rack</title>
+  <meta name="theme-color" content="#1e1916"/>
+  <link rel="icon" type="image/png" href="../../assets/logo.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../assets/details-section.css"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="cabinet">
+    <div class="wood-cheek left" aria-hidden="true"></div>
+    <div class="wood-cheek right" aria-hidden="true"></div>
+
+    <main class="rack-stack">
+      <!-- 1U Identity & Patchbay Unit -->
+      <section class="rack-unit">
+        <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+        <div class="unit-head">
+          <span class="engraved">UNIT 01 · SANTO ENGINEERING RACK · MK-IV</span>
+          <button type="button" class="metal-btn" id="themeToggle" data-theme-toggle aria-pressed="true">
+            <span class="lamp on"></span><span data-theme-label>ANODIZED</span>
+          </button>
+        </div>
+        <div class="id-strip">
+          <div class="bezel-photo">
+            <img src="../../assets/portraits/skeuo.jpg" alt="Santhosh G portrait"/>
+          </div>
+          <div class="id-plate">
+            <div class="lcd-panel main-lcd">
+              <div class="lcd-title">SANTHOSH G // SOFTWARE ENGINEER @ KRIYATEC</div>
+              <div class="lcd-sub">GO (+45% TPUT) · JAVA 21 SPRING · REST (-35% PAYLOAD) · FLUTTER · ANGULAR 21</div>
+              <div class="lcd-foot">M.SC. CS (84%) · 1ST DEBUG · 3RD LETSCHAT · GUMMIDIPOONDI, TN</div>
+            </div>
+            <div class="patch-links">
+              <a href="mailto:slantzer3112@gmail.com" class="metal-btn">MAIL</a>
+              <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer" class="metal-btn">GITHUB ↗</a>
+              <a href="https://www.linkedin.com/in/santhosh-g-584398276" target="_blank" rel="noopener noreferrer" class="metal-btn">LINKEDIN ↗</a>
+              <span class="engraved">+91 98947 89376</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2U Circuit Breaker State-Machine Unit -->
+      <section class="rack-unit" id="breaker-lab">
+        <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+        <div class="unit-head">
+          <span class="engraved">UNIT 02 · BACKEND PROOF: CIRCUIT BREAKER (CLOSED → OPEN → HALF-OPEN)</span>
+          <div class="state-lamps">
+            <span class="lamp-tag"><i class="lamp" id="lampClosed"></i>CLOSED</span>
+            <span class="lamp-tag"><i class="lamp" id="lampHalf"></i>HALF-OPEN</span>
+            <span class="lamp-tag"><i class="lamp" id="lampOpen"></i>OPEN</span>
+          </div>
+        </div>
+
+        <div class="breaker-grid">
+          <!-- Analog VU / Error Gauge -->
+          <div class="meter-box">
+            <svg viewBox="0 0 220 130" class="vu-svg" aria-label="Failure rate analog meter">
+              <defs>
+                <linearGradient id="vuFace" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f7edd6"/>
+                  <stop offset="100%" stop-color="#dfc89b"/>
+                </linearGradient>
+              </defs>
+              <rect x="4" y="4" width="212" height="122" rx="12" fill="url(#vuFace)" stroke="#5b4932" stroke-width="4"/>
+              <path d="M 32 104 A 78 78 0 0 1 188 104" fill="none" stroke="#2c241b" stroke-width="3"/>
+              <path d="M 140 31 A 78 78 0 0 1 188 104" fill="none" stroke="#b91c1c" stroke-width="6"/>
+              <text x="15" y="108" font-size="8.5" fill="#2c241b" font-family="Share Tech Mono">0%</text>
+              <text x="101" y="21" font-size="8.5" fill="#2c241b" font-family="Share Tech Mono">50%</text>
+              <text x="184" y="108" font-size="8.5" fill="#991b1b" font-family="Share Tech Mono">100%</text>
+              <text x="110" y="78" text-anchor="middle" font-size="10" fill="#4f3e2b" font-weight="bold" font-family="Share Tech Mono">ERR RATE</text>
+              <g id="vuNeedle" transform="rotate(-70 110 108)">
+                <line x1="110" y1="108" x2="110" y2="30" stroke="#b91c1c" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="110" cy="108" r="8" fill="#2b2620" stroke="#c89b52" stroke-width="2"/>
+              </g>
+            </svg>
+            <div class="meter-cap" id="cbRateCap">ERROR RATE: 0% · FAILURES: 0 / 3</div>
+          </div>
+
+          <!-- Physical Switches & Actions -->
+          <div class="switch-deck">
+            <div class="toggle-row">
+              <button type="button" class="phys-toggle" id="cbOutageBtn" aria-pressed="false">
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                <span id="cbOutageLabel">DOWNSTREAM: HEALTHY</span>
+              </button>
+              <label class="knob-label">THRESHOLD: <strong id="cbThreshVal">3</strong>
+                <input type="range" id="cbThresh" min="2" max="5" value="3"/>
+              </label>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="metal-btn amber" id="cbFire">FIRE REQUEST</button>
+              <button type="button" class="metal-btn" id="cbBurst">BURST ×4</button>
+              <button type="button" class="metal-btn" id="cbCooldown">COOLDOWN → HALF-OPEN</button>
+              <button type="button" class="metal-btn" id="cbReset">RESET</button>
+            </div>
+            <div class="lcd-panel cb-log" id="cbLog">BREAKER CLOSED — forwarding traffic to payments-svc.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3U Complete Portfolio Dossier Bay -->
+      <section class="rack-unit">
+        <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+        <div class="unit-head">
+          <span class="engraved">UNIT 03 · COMPLETE ENGINEERING DOSSIER (EXPERIENCE · EDU · SKILLS · PROJECTS)</span>
+          <span class="engraved">2021–2026</span>
+        </div>
+        <div data-santo-details style="margin-top:0;"></div>
+      </section>
+
+      <!-- 1U Serial Console Drawer -->
+      <section class="rack-unit" id="terminal">
+        <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+        <div class="unit-head">
+          <span class="engraved">UNIT 04 · RS-232 SERIAL TERMINAL</span>
+          <button type="button" class="metal-btn" id="skClear">CLEAR</button>
+        </div>
+        <div class="lcd-panel sk-out" id="skTermOut">
+          <div>rack$ ready. Try: help, status, projects, theme clay, theme glass, theme liquid.</div>
+        </div>
+        <label class="lcd-panel sk-in" for="skTermInput">
+          <span>rack$</span>
+          <input id="skTermInput" autocomplete="off" spellcheck="false" placeholder="help | status | theme light | theme liquid"/>
+        </label>
+        <div class="btn-row">
+          <button type="button" class="metal-btn" data-s-cmd="status">status</button>
+          <button type="button" class="metal-btn" data-s-cmd="theme toggle">theme toggle</button>
+          <button type="button" class="metal-btn" data-s-cmd="theme clay">clay</button>
+          <button type="button" class="metal-btn" data-s-cmd="theme glass">glass</button>
+          <button type="button" class="metal-btn" data-s-cmd="theme neo">neo</button>
+          <button type="button" class="metal-btn" data-s-cmd="theme liquid">liquid</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="../../assets/portfolio-data.js"></script>
+  <script defer src="../../assets/details-section.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="../../theme-bridge.js"></script>
+  <script defer src="../../assets/guard.js"></script>
+</body>
+</html>

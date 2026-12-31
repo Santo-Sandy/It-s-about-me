@@ -1,0 +1,343 @@
+/* ==========================================================================
+   SANTO PORTFOLIO - DESIGN TOKENS, RESET & BASE UTILITIES
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Dark Obsidian Theme Palette */
+  --bg:               #070b14;
+  --bg-alt:           #0c1220;
+  --bg-elevated:      #11192c;
+  --bg-card:          rgba(15, 22, 40, 0.78);
+  --bg-card-hover:    rgba(22, 32, 58, 0.92);
+  --bg-nav:           rgba(7, 11, 20, 0.84);
+  --bg-footer-strip:  rgba(4, 7, 14, 0.48);
+  --bg-input:         rgba(10, 15, 28, 0.88);
+  --bg-gauge-track:   rgba(148, 163, 184, 0.22);
+  --bg-modal-overlay: rgba(3, 6, 14, 0.82);
+  --bg-tooltip:       #11192c;
+  --bg-spot:          rgba(34, 211, 238, 0.10);
+
+  /* Accent RGB channels for clean tinting */
+  --accent-cyan-rgb:    34, 211, 238;
+  --accent-violet-rgb:  167, 139, 250;
+  --accent-emerald-rgb: 16, 229, 160;
+  --accent-amber-rgb:   251, 191, 36;
+  --accent-rose-rgb:    251, 113, 133;
+
+  --accent-cyan:     #22d3ee;
+  --accent-violet:   #a78bfa;
+  --accent-emerald:  #10e5a0;
+  --accent-amber:    #fbbf24;
+  --accent-rose:     #fb7185;
+  --accent-on-solid: #06101d;
+
+  /* Harmonious Soft Tints */
+  --tint-cyan:        rgba(var(--accent-cyan-rgb), 0.10);
+  --tint-cyan-soft:   rgba(var(--accent-cyan-rgb), 0.06);
+  --tint-cyan-strong: rgba(var(--accent-cyan-rgb), 0.16);
+  --tint-violet:      rgba(var(--accent-violet-rgb), 0.12);
+  --tint-emerald:     rgba(var(--accent-emerald-rgb), 0.12);
+  --tint-amber:       rgba(var(--accent-amber-rgb), 0.12);
+  --tint-rose:        rgba(var(--accent-rose-rgb), 0.12);
+
+  /* Gradients */
+  --grad-primary:   linear-gradient(135deg, #22d3ee 0%, #818cf8 55%, #a78bfa 100%);
+  --grad-secondary: linear-gradient(135deg, #10e5a0 0%, #22d3ee 100%);
+  --grad-amber:     linear-gradient(135deg, #fbbf24 0%, #fb7185 100%);
+  --grad-card:      linear-gradient(145deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.008) 100%);
+
+  /* High-Contrast Typography (WCAG AA+) */
+  --text-main:   #f1f5f9;
+  --text-sub:    #cbd5e1;
+  --text-muted:  #8ea0b8;
+
+  /* Borders */
+  --border-subtle:   rgba(148, 163, 184, 0.14);
+  --border-glass:    rgba(var(--accent-cyan-rgb), 0.18);
+  --border-featured: rgba(var(--accent-cyan-rgb), 0.38);
+  --border-hover:    rgba(var(--accent-cyan-rgb), 0.52);
+  --border-glow:     rgba(var(--accent-violet-rgb), 0.34);
+  --border-emerald:  rgba(var(--accent-emerald-rgb), 0.32);
+  --border-violet:   rgba(var(--accent-violet-rgb), 0.32);
+  --border-amber:    rgba(var(--accent-amber-rgb), 0.32);
+  --border-rose:     rgba(var(--accent-rose-rgb), 0.32);
+
+  /* Ambient Background Orbs */
+  --orb-1: rgba(34, 211, 238, 0.09);
+  --orb-2: rgba(167, 139, 250, 0.08);
+  --orb-3: rgba(16, 229, 160, 0.06);
+  --hero-glow-center: rgba(34, 211, 238, 0.06);
+  --hero-glow-corner: rgba(167, 139, 250, 0.07);
+
+  /* Tech Icon & Gauge Colors (Theme-Calibrated) */
+  --chip-flutter: #54c5f8;
+  --chip-go:      #38bdf8;
+  --chip-angular: #f43f5e;
+  --chip-dotnet:  #818cf8;
+  --chip-pg:      #34d399;
+
+  --g-flutter: #38bdf8;
+  --g-go:      #10e5a0;
+  --g-angular: #60a5fa;
+  --g-node:    #fb7185;
+  --g-pg:      #22d3ee;
+  --g-redis:   #4ade80;
+  --g-db:      #c084fc;
+  --g-tools:   #fbbf24;
+
+  /* Contact Icon Accents */
+  --cc-li-bg:    rgba(56, 189, 248, 0.12);
+  --cc-li-br:    rgba(56, 189, 248, 0.32);
+  --cc-li-fg:    #38bdf8;
+  --cc-mail-bg:  rgba(251, 113, 133, 0.12);
+  --cc-mail-br:  rgba(251, 113, 133, 0.32);
+  --cc-mail-fg:  #fb7185;
+
+  /* Terminal Palette */
+  --term-bg:      #080d18;
+  --term-bar:     #0f1626;
+  --term-prompt:  #0b1120;
+  --term-border:  rgba(var(--accent-cyan-rgb), 0.22);
+  --term-divider: rgba(148, 163, 184, 0.12);
+  --term-text:    #e2e8f0;
+  --term-muted:   #94a3b8;
+  --term-cmd:     #22d3ee;
+  --term-accent:  #10e5a0;
+  --term-path:    #a78bfa;
+  --term-error:   #fb7185;
+  --term-chip-bg: rgba(34, 211, 238, 0.10);
+  --term-shadow:  0 28px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(34, 211, 238, 0.10);
+
+  /* Game Arcade Viewport */
+  --game-stage-bg: #060a14;
+  --game-preview-bg: #0a101e;
+  --game-preview-border: rgba(var(--accent-cyan-rgb), 0.14);
+
+  /* Watermark */
+  --proj-num-color: rgba(var(--accent-cyan-rgb), 0.08);
+
+  /* Radii */
+  --radius-sm:   10px;
+  --radius-md:   16px;
+  --radius-lg:   24px;
+  --radius-full: 999px;
+
+  /* Elevation & Glows */
+  --shadow-nav:        0 10px 32px rgba(0, 0, 0, 0.42);
+  --shadow-card:       0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-card-hover: 0 22px 48px rgba(0, 0, 0, 0.55), 0 0 32px rgba(var(--accent-cyan-rgb), 0.16);
+  --shadow-chip:       0 10px 26px rgba(0, 0, 0, 0.48);
+  --shadow-deep:       0 30px 65px rgba(0, 0, 0, 0.72);
+  --glow-cyan:         0 0 28px rgba(var(--accent-cyan-rgb), 0.22);
+  --glow-violet:       0 0 28px rgba(var(--accent-violet-rgb), 0.22);
+  --glow-emerald:      0 0 22px rgba(var(--accent-emerald-rgb), 0.25);
+
+  /* Scroll-linked runtime variables */
+  --scroll-progress: 0;
+  --hero-shift: 0px;
+  --hero-fade: 1;
+  --hero-scale: 1;
+  --avatar-shift: 0px;
+  --tl-progress: 0;
+
+  /* Motion Curves */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring:   cubic-bezier(0.34, 1.45, 0.64, 1);
+  --ease-smooth:   cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+:root.light {
+  color-scheme: light;
+
+  /* Crisp Alabaster Light Theme Palette */
+  --bg:               #f6f8fc;
+  --bg-alt:           #ebf0f7;
+  --bg-elevated:      #ffffff;
+  --bg-card:          rgba(255, 255, 255, 0.90);
+  --bg-card-hover:    rgba(255, 255, 255, 0.99);
+  --bg-nav:           rgba(246, 248, 252, 0.88);
+  --bg-footer-strip:  rgba(226, 232, 240, 0.55);
+  --bg-input:         #ffffff;
+  --bg-gauge-track:   rgba(15, 23, 42, 0.18);
+  --bg-modal-overlay: rgba(15, 23, 42, 0.55);
+  --bg-tooltip:       #0f172a;
+  --bg-spot:          rgba(3, 105, 161, 0.06);
+
+  /* Calibrated Accessible Accents for Light Surfaces */
+  --accent-cyan-rgb:    3, 105, 161;
+  --accent-violet-rgb:  109, 40, 217;
+  --accent-emerald-rgb: 4, 120, 87;
+  --accent-amber-rgb:   180, 83, 9;
+  --accent-rose-rgb:    190, 18, 60;
+
+  --accent-cyan:     #0369a1;
+  --accent-violet:   #6d28d9;
+  --accent-emerald:  #047857;
+  --accent-amber:    #b45309;
+  --accent-rose:     #be123c;
+  --accent-on-solid: #ffffff;
+
+  /* Harmonious Soft Tints */
+  --tint-cyan:        rgba(var(--accent-cyan-rgb), 0.08);
+  --tint-cyan-soft:   rgba(var(--accent-cyan-rgb), 0.045);
+  --tint-cyan-strong: rgba(var(--accent-cyan-rgb), 0.14);
+  --tint-violet:      rgba(var(--accent-violet-rgb), 0.09);
+  --tint-emerald:     rgba(var(--accent-emerald-rgb), 0.09);
+  --tint-amber:       rgba(var(--accent-amber-rgb), 0.10);
+  --tint-rose:        rgba(var(--accent-rose-rgb), 0.09);
+
+  /* Gradients */
+  --grad-primary:   linear-gradient(135deg, #0369a1 0%, #4f46e5 55%, #6d28d9 100%);
+  --grad-secondary: linear-gradient(135deg, #047857 0%, #0369a1 100%);
+  --grad-amber:     linear-gradient(135deg, #b45309 0%, #be123c 100%);
+  --grad-card:      linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.65) 100%);
+
+  /* High-Contrast Typography (WCAG AA+) */
+  --text-main:   #0f172a;
+  --text-sub:    #334155;
+  --text-muted:  #526277;
+
+  /* Borders */
+  --border-subtle:   rgba(15, 23, 42, 0.10);
+  --border-glass:    rgba(15, 23, 42, 0.11);
+  --border-featured: rgba(var(--accent-cyan-rgb), 0.34);
+  --border-hover:    rgba(var(--accent-cyan-rgb), 0.48);
+  --border-glow:     rgba(var(--accent-violet-rgb), 0.28);
+  --border-emerald:  rgba(var(--accent-emerald-rgb), 0.28);
+  --border-violet:   rgba(var(--accent-violet-rgb), 0.28);
+  --border-amber:    rgba(var(--accent-amber-rgb), 0.28);
+  --border-rose:     rgba(var(--accent-rose-rgb), 0.28);
+
+  /* Ambient Background Orbs */
+  --orb-1: rgba(3, 105, 161, 0.08);
+  --orb-2: rgba(109, 40, 217, 0.06);
+  --orb-3: rgba(4, 120, 87, 0.06);
+  --hero-glow-center: rgba(3, 105, 161, 0.055);
+  --hero-glow-corner: rgba(109, 40, 217, 0.055);
+
+  /* Tech Icon & Gauge Colors (High Contrast on Light) */
+  --chip-flutter: #0284c7;
+  --chip-go:      #0369a1;
+  --chip-angular: #be123c;
+  --chip-dotnet:  #4f46e5;
+  --chip-pg:      #047857;
+
+  --g-flutter: #0284c7;
+  --g-go:      #047857;
+  --g-angular: #2563eb;
+  --g-node:    #be123c;
+  --g-pg:      #0369a1;
+  --g-redis:   #15803d;
+  --g-db:      #7e22ce;
+  --g-tools:   #b45309;
+
+  /* Contact Icon Accents */
+  --cc-li-bg:    rgba(3, 105, 161, 0.10);
+  --cc-li-br:    rgba(3, 105, 161, 0.26);
+  --cc-li-fg:    #0369a1;
+  --cc-mail-bg:  rgba(190, 18, 60, 0.09);
+  --cc-mail-br:  rgba(190, 18, 60, 0.24);
+  --cc-mail-fg:  #be123c;
+
+  /* Terminal Palette (Crisp deep-slate console framed softly on porcelain) */
+  --term-bg:      #0f172a;
+  --term-bar:     #1e293b;
+  --term-prompt:  #141e33;
+  --term-border:  rgba(15, 23, 42, 0.18);
+  --term-divider: rgba(255, 255, 255, 0.08);
+  --term-text:    #e2e8f0;
+  --term-muted:   #94a3b8;
+  --term-cmd:     #38bdf8;
+  --term-accent:  #34d399;
+  --term-path:    #c4b5fd;
+  --term-error:   #fda4af;
+  --term-chip-bg: rgba(56, 189, 248, 0.12);
+  --term-shadow:  0 24px 55px rgba(15, 23, 42, 0.18), 0 4px 14px rgba(15, 23, 42, 0.08);
+
+  /* Game Arcade Viewport */
+  --game-stage-bg: #0f172a;
+  --game-preview-bg: #e2e8f0;
+  --game-preview-border: rgba(15, 23, 42, 0.08);
+
+  /* Watermark */
+  --proj-num-color: rgba(var(--accent-cyan-rgb), 0.09);
+
+  /* Elevation & Glows */
+  --shadow-nav:        0 8px 28px rgba(15, 23, 42, 0.07);
+  --shadow-card:       0 6px 24px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 18px 40px rgba(3, 105, 161, 0.12), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-chip:       0 10px 26px rgba(15, 23, 42, 0.11);
+  --shadow-deep:       0 24px 54px rgba(15, 23, 42, 0.16);
+  --glow-cyan:         0 8px 26px rgba(var(--accent-cyan-rgb), 0.18);
+  --glow-violet:       0 8px 26px rgba(var(--accent-violet-rgb), 0.18);
+  --glow-emerald:      0 8px 22px rgba(var(--accent-emerald-rgb), 0.18);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-main);
+  background: var(--bg);
+  line-height: 1.7;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth theme crossfade when toggling Dark <-> Light */
+html.theme-animating,
+html.theme-animating *,
+html.theme-animating *::before,
+html.theme-animating *::after {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.3s ease,
+    box-shadow 0.35s ease,
+    fill 0.3s ease,
+    stroke 0.3s ease !important;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+strong {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+/* Selection styling */
+::selection {
+  background: var(--tint-cyan-strong);
+  color: var(--text-main);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: var(--grad-primary);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
