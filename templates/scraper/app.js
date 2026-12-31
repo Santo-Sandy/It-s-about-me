@@ -9,7 +9,7 @@
     profile: {
       name: 'Santhosh G',
       alias: 'Santo',
-      role: 'Junior Software Engineer',
+      role: 'Software Engineer',
       company: 'Kriyatec',
       current_period: 'Jun 15, 2026 – Present',
       prior_role: 'Software Engineering Intern',
@@ -425,7 +425,7 @@
     const status = document.getElementById('scApiStatus');
     if (!out || !status) return;
     const RESPONSES = {
-      '/api/v1/profile': ['HTTP 200 · 6ms (Redis HIT)', { name: 'Santhosh G', role: 'Junior Software Engineer', company: 'Kriyatec', location: 'Tamil Nadu, IN' }],
+      '/api/v1/profile': ['HTTP 200 · 6ms (Redis HIT)', { name: 'Santhosh G', role: 'Software Engineer', company: 'Kriyatec', location: 'Tamil Nadu, IN' }],
       '/api/v1/projects?domain=Backend': ['HTTP 200 · 14ms (Postgres IDX)', { count: 1, items: [{ id: 'PRJ-02', title: 'FleetMatrix Service Backend', gain: '+45% throughput' }] }],
       '/api/v1/skills/go': ['HTTP 200 · 5ms (Redis HIT)', { skill: 'Go (Golang)', areas: ['Microservices', 'API Gateway', 'IAM RBAC', 'Bun ORM'] }],
       '/api/v1/invalid': ['HTTP 404 · 3ms', { error: 'ROUTE_NOT_FOUND', message: 'Endpoint does not exist in v1 router', hint: 'Try /api/v1/profile' }],

@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Santhosh G — Structured Scraper Portfolio Feed</title>
-  <meta name="description" content="Machine-readable structured portfolio feed of Santhosh G (Santo), Junior Software Engineer at Kriyatec. Browse semantic HTML, JSON, Markdown, and CSV exports plus an interactive query terminal."/>
+  <meta name="description" content="Machine-readable structured portfolio feed of Santhosh G (Santo), Software Engineer at Kriyatec. Browse semantic HTML, JSON, Markdown, and CSV exports plus an interactive query terminal."/>
   <meta name="theme-color" content="#f7f4ef"/>
   <script type="application/ld+json">
   {
@@ -12,7 +12,7 @@
     "@type": "Person",
     "name": "Santhosh G",
     "alternateName": "Santo",
-    "jobTitle": "Junior Software Engineer",
+    "jobTitle": "Software Engineer",
     "worksFor": { "@type": "Organization", "name": "Kriyatec" },
     "email": "mailto:slantzer3112@gmail.com",
     "telephone": "+91-98947-89376",
@@ -49,6 +49,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="../../assets/details-section.css"/>
+  <link rel="stylesheet" href="../../assets/audience-mode.css"/>
 </head>
 <body>
   <a href="#feed" class="skip-link">Skip to structured feed</a>
@@ -87,7 +89,7 @@
         <div class="hero-meta">
           <p class="sc-kicker">STRUCTURED PORTFOLIO · SCHEMA.ORG/PERSON · EASY SCRAPER EDITION</p>
           <h1 class="sc-title" data-field="name" itemprop="name">Santhosh G <span class="sc-alias">(Santo)</span></h1>
-          <p class="sc-role" data-field="role" itemprop="jobTitle">Junior Software Engineer · <span itemprop="worksFor">Kriyatec</span></p>
+          <p class="sc-role" data-field="role" itemprop="jobTitle">Software Engineer · <span itemprop="worksFor">Kriyatec</span></p>
           <p class="sc-summary" data-field="summary" itemprop="description">
             Semantic, low-noise portfolio designed for effortless reading, parsing, copying, and exporting. Clean <code>data-field</code> selectors, embedded JSON-LD metadata, and live HTML / JSON / Markdown / CSV outputs.
           </p>
@@ -118,7 +120,7 @@
         <dl class="kv-grid">
           <dt>full_name</dt><dd data-field="full_name">Santhosh G</dd>
           <dt>handle</dt><dd data-field="handle">Santo</dd>
-          <dt>role</dt><dd data-field="current_role">Junior Software Engineer @ Kriyatec (Jun 15, 2026 – Present)</dd>
+          <dt>role</dt><dd data-field="current_role">Software Engineer @ Kriyatec (Jun 15, 2026 – Present)</dd>
           <dt>prior_role</dt><dd data-field="prior_role">Software Engineering Intern @ Kriyatec (Dec 1, 2025 – May 31, 2026)</dd>
           <dt>location</dt><dd data-field="location" itemprop="homeLocation">Gummidipoondi, Tamil Nadu 601201, India</dd>
           <dt>email</dt><dd><a href="mailto:slantzer3112@gmail.com" data-field="email" itemprop="email">slantzer3112@gmail.com</a></dd>
@@ -183,7 +185,7 @@
     </section>
 
     <!-- MOCK REST API & VALIDATION INSPECTOR -->
-    <section class="record-card sc-enter" style="--d:100ms;" aria-label="Mock REST API endpoint inspector">
+    <section class="record-card sc-enter" data-interview-only style="--d:100ms;" aria-label="Mock REST API endpoint inspector">
       <div class="card-head">
         <h2>05 · Mock REST API &amp; Error Handling</h2>
         <span class="selector-hint">GET /api/v1/* · live JSON response</span>
@@ -237,6 +239,8 @@
     </section>
   </main>
 
+  <div data-santo-knowledge style="--sd-surface:var(--surface);--sd-well:var(--surface-alt);--sd-ink:var(--ink);--sd-muted:var(--ink-sub);--sd-accent:var(--accent);--sd-on-accent:#ffffff;--sd-border:1px solid var(--border-strong);--sd-rule:var(--border);--sd-chip-bg:var(--accent-soft);--sd-chip-ink:var(--ink);--sd-radius:4px;--sd-pill:3px;"></div>
+
   <footer class="sc-footer">
     <div class="sc-wrap footer-inner">
       <span>© 2026 Santhosh G (Santo) · Machine-Readable Portfolio Feed</span>
@@ -251,6 +255,8 @@
   <div class="sc-toast" id="scToast" role="status" aria-live="polite"></div>
 
   <script defer src="app.js"></script>
+  <script defer src="../../assets/portfolio-data.js"></script>
+  <script defer src="../../assets/details-section.js"></script>
   <script defer src="../../theme-bridge.js"></script>
   <script defer src="../../assets/guard.js"></script>
 </body>

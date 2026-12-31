@@ -36,7 +36,7 @@
         `  clear       Clear console`,
 
       about: () =>
-        `Santhosh G (Santo) — Junior Software Engineer at Kriyatec, based in Tamil Nadu, India.\n` +
+        `Santhosh G (Santo) — Software Engineer at Kriyatec, based in Tamil Nadu, India.\n` +
         `M.Sc. Computer Science (84%) & B.Sc. Computer Science.\n` +
         `Crafting calm, dependable offline-first Flutter apps, Go microservices, and Angular 21 interfaces.`,
 
@@ -47,7 +47,7 @@
         `Data     · PostgreSQL, Redis, Bun ORM, MySQL, Firebase, Docker`,
 
       experience: () =>
-        `2026–Present · Junior Software Engineer, Kriyatec (Jun 15, 2026 – Present)\n` +
+        `2026–Present · Software Engineer, Kriyatec (Jun 15, 2026 – Present)\n` +
         `2025–2026    · Software Engineering Intern, Kriyatec (Dec 1, 2025 – May 31, 2026)`,
 
       projects: () =>

@@ -242,7 +242,7 @@
       {
         year: '2026',
         kind: 'Full-Time · Current',
-        role: 'Junior Software Engineer',
+        role: 'Software Engineer',
         org: 'Kriyatec · June 15, 2026 – Present',
         points: [
           'Architected and delivered mobile and microservices backend platforms with 99.9% uptime, offline transactional database sync, and multi-user conflict resolution.',

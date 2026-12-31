@@ -1,6 +1,6 @@
 # Santhosh G (Santo) — 14-Template Portfolio
 
-Interactive portfolio for **Santhosh G (Santo)**, Junior Software Engineer at **Kriyatec**, uniting **14 distinct standalone designs** behind a compact on-demand **Themes** launcher. Every template includes **Light & Dark modes**, a naturally graded **real studio portrait**, the custom sticker logo favicon, **complete experience/education/awards/skills/8-project details**, an interactive **backend-proving engineering lab**, and a live **Terminal** with `theme` switching.
+Interactive portfolio for **Santhosh G (Santo)**, Software Engineer at **Kriyatec**, uniting **14 distinct standalone designs** behind a compact on-demand **Themes** launcher. Every template includes **Light & Dark modes**, a naturally graded **real studio portrait**, the custom sticker logo favicon, **complete experience/education/awards/skills/8-project details**, an interactive **backend-proving engineering lab**, and a live **Terminal** with `theme` switching.
 
 ## Included Templates (`Alt+1`–`Alt+9`, `Alt+M` to open picker, `Alt+T` for Light/Dark)
 
@@ -21,10 +21,17 @@ Interactive portfolio for **Santhosh G (Santo)**, Junior Software Engineer at **
 | `theme skeuo` | **Skeuo** (`templates/skeuo/`) | **Skeuomorphism** — brushed aluminum, brass & walnut studio rack | Corner screws, physical toggle switch, SVG analog error dial, **Circuit Breaker State-Machine Lab**, `rack$` serial, full profile dossier |
 | `theme liquid` | **Liquid** (`templates/liquid/`) | **Liquid / Spatial Acrylic** — organic morphing fluid blobs | Specular acrylic sheets, **PostgreSQL Connection Pool & Little's Law Simulator**, `liq$` shell, full profile dossier |
 
-## On-Demand Theme Switching
+## Separate HR vs. Interview Mode Toggle
 
-- **Minimal Launcher**: Only the compact **Themes** button appears in the bottom corner so the full layout stays unobstructed. Click it (or press `Alt+M`) to open the 14-template picker and Light/Dark switch; selecting a template closes the picker automatically.
-- **Inside Any Terminal**: Run `theme` (list/status), `theme light`, `theme dark`, `theme toggle`, or `theme <template>`.
+All **14 visual themes** stay intact inside the hidden-by-default **Themes** popover (`Alt+M`), while a **separate `HR | Interview` pill toggle** sits right beside it:
+
+- **HR Mode (`Alt+H` or `theme hr`)**: Clean, recruiter-friendly presentation focused on summary, measurable impact (`99.9%` uptime, `+45%` throughput, `-35%` payload, `20+` GitHub repos), hiring snapshot, full experience timeline, education, awards, skills, concise 8-project outcomes, and contact details (heavy labs and technical Q&A stay tucked away).
+- **Interview Mode (`Alt+I` or `theme interview`)**: Full technical engineering view unlocking every interactive backend-proving lab across all 14 themes, **14 inspected public GitHub repository deep dives** (`App_Hub`, `access_hub`, `hema-fruits-go`, `hema-fruits-flutter`, `idcard`, `firebase_circle`, `rest_catalog`, `cmp`, `flutter_modules`, `StoreLink`, `Store-link-web`, `trainx`, `TESM & GASCRKNagar`, `E-com`), **6 architecture trade-off deep dives**, and **8 interactive technical interview Q&A accordions**.
+
+## On-Demand Visual Theme Switching
+
+- **Minimal Launcher**: Click **Themes** (or press `Alt+M`) to open the 14-template picker and Light/Dark switch; selecting a template closes the picker automatically while preserving your active `HR` or `Interview` mode.
+- **Inside Any Terminal**: Run `theme` (list/status), `theme light`, `theme dark`, `theme toggle`, `theme hr`, `theme interview`, or `theme <template>`.
 
 ## View Deterrent Note
 
@@ -39,14 +46,15 @@ python3 -m http.server 4177
 ## Structure
 
 ```text
-index.html              # Host shell with pre-paint script & hidden-by-default picker
-switcher.css            # Adaptive launcher & 14-template popover styling
-switcher.js             # 14-template router, Alt+1..9 / Alt+M / Alt+T shortcuts
-theme-bridge.js         # Shared iframe sync for Light/Dark & terminal template commands
+index.html              # Host shell with Themes launcher + separate HR/Interview toggle
+switcher.css            # Adaptive launcher, audience toggle & 14-template popover styling
+switcher.js             # 14-template router, Alt+1..9 / Alt+M / Alt+T / Alt+H / Alt+I
+theme-bridge.js         # Shared iframe sync for Light/Dark, HR/Interview & terminal commands
 assets/
-  portfolio-data.js     # Canonical experience, education, awards, skills & 8 projects
+  portfolio-data.js     # Canonical experience, edu, awards, 14 repos, architecture & Q&A
   details-section.css   # Theme-adaptive styles for the full profile dossier suite
-  details-section.js    # Shared full-detail section renderer across compact templates
+  audience-mode.css     # HR vs Interview visibility & deep-knowledge panel styles
+  details-section.js    # Shared HR/Interview dossier & [data-santo-knowledge] renderer
   guard.js              # Lightweight client-side view deterrent
   logo.png              # Transparent favicon logo (192×192)
   logo-badge.png        # High-resolution logo sticker (512×512)

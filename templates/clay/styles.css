@@ -41,7 +41,7 @@
   --clay-in: inset 5px 5px 12px rgba(255, 224, 212, 0.12), inset -6px -8px 14px rgba(14, 7, 20, 0.52);
   --clay-well: inset 5px 5px 12px rgba(12, 6, 18, 0.62), inset -4px -4px 10px rgba(102, 78, 126, 0.16);
   --sd-surface: #31253a; --sd-well: #23192b; --sd-ink: #fdeee7; --sd-muted: #ccb7c8;
-  --sd-accent: #ff9a76; --sd-rule: rgba(255, 224, 212, 0.16);
+  --sd-accent: #ff9a76; --sd-on-accent: #231724; --sd-rule: rgba(255, 224, 212, 0.16);
   --sd-chip-bg: #3c2d46; --sd-chip-ink: #fdeee7;
 }
 

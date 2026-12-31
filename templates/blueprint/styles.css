@@ -5,7 +5,7 @@
   --line: rgba(176, 196, 217, 0.30); --grid: rgba(148, 184, 218, 0.08);
   --accent: #6cb4ee; --gold: #e5b567; --on-accent: #0b1828; --warn: #e5b567; --err: #f08080;
   --sd-surface: rgba(19, 39, 64, 0.9); --sd-well: rgba(12, 26, 44, 0.85); --sd-ink: #eef4fa; --sd-muted: #b0c4d9;
-  --sd-accent: #e5b567; --sd-border: 1.5px solid rgba(176, 196, 217, 0.42); --sd-rule: rgba(176, 196, 217, 0.25);
+  --sd-accent: #e5b567; --sd-on-accent: #0b1828; --sd-border: 1.5px solid rgba(176, 196, 217, 0.42); --sd-rule: rgba(176, 196, 217, 0.25);
   --sd-radius: 2px; --sd-pill: 2px; --sd-chip-bg: rgba(108, 180, 238, 0.14); --sd-chip-ink: #d8e9fa;
   --sd-mono: 'JetBrains Mono', monospace;
 }

@@ -151,7 +151,7 @@
       return;
     }
     if (cmd === 'about') {
-      appendLine('Santhosh G (Santo) — Junior Software Engineer @ Kriyatec. Go, PostgreSQL, Redis, Flutter, Angular.');
+      appendLine('Santhosh G (Santo) — Software Engineer @ Kriyatec. Go, PostgreSQL, Redis, Flutter, Angular.');
       return;
     }
     if (cmd === 'contact') {

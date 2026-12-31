@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Santo | Software Engineer Portfolio</title>
-  <meta name="description" content="Junior Software Engineer portfolio of Santo — Flutter, Angular 21, Go microservices, Node.js, .NET Core, PostgreSQL, Redis, interactive terminal, and mini-games arcade."/>
+  <meta name="description" content="Software Engineer portfolio of Santo — Flutter, Angular 21, Go microservices, Node.js, .NET Core, PostgreSQL, Redis, interactive terminal, and mini-games arcade."/>
   <meta name="theme-color" content="#070b14"/>
   <meta name="msapplication-navbutton-color" content="#070b14"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
@@ -30,6 +30,8 @@
   <link rel="stylesheet" href="css/games.css"/>
   <link rel="stylesheet" href="css/animations.css"/>
   <link rel="stylesheet" href="css/responsive.css"/>
+  <link rel="stylesheet" href="../../assets/details-section.css"/>
+  <link rel="stylesheet" href="../../assets/audience-mode.css"/>
 </head>
 <body>
 
@@ -110,7 +112,7 @@
       <div class="hero-left">
         <div class="hero-badge magnetic hero-anim" style="--hero-delay: 40ms;">
           <span class="badge-dot"></span>
-          <span>Junior Software Engineer @ Kriyatec</span>
+          <span>Software Engineer @ Kriyatec</span>
         </div>
         <h1 class="hero-name">
           <span class="hn-hello hero-anim" style="--hero-delay: 110ms;">Hello, World! I'm</span>
@@ -118,7 +120,7 @@
           <span class="hn-role hero-anim" style="--hero-delay: 260ms;"><span id="typed"></span><span class="cursor">|</span></span>
         </h1>
         <p class="hero-desc hero-anim" style="--hero-delay: 340ms;">
-          Junior Software Engineer architecting high-performance mobile, web, and distributed backend systems with a focus on microservice scalability, offline-first sync engines, and robust relational data models. Experienced across Flutter, Angular 21, Go, Node.js, .NET Core, PostgreSQL, and Redis.
+         Software Engineer architecting high-performance mobile, web, and distributed backend systems with a focus on microservice scalability, offline-first sync engines, and robust relational data models. Experienced across Flutter, Angular 21, Go, Node.js, .NET Core, PostgreSQL, and Redis.
         </p>
         <div class="hero-stats hero-anim" style="--hero-delay: 420ms;">
           <div class="stat tilt-card" data-tilt-max="10">
@@ -201,7 +203,7 @@
       </div>
       <div class="about-layout">
         <div class="about-text reveal-left">
-          <p class="about-intro">I am <strong>Santo</strong>, a <strong>Junior Software Engineer architecting mobile, web, and distributed backend microservices</strong> with professional experience at <strong>Kriyatec</strong>.</p>
+          <p class="about-intro">I am <strong>Santo</strong>, a <strong>Software Engineer architecting mobile, web, and distributed backend microservices</strong> with professional experience at <strong>Kriyatec</strong>.</p>
           <p>Proficient across Flutter, Angular 21, Go (Golang), Node.js, .NET Core, PostgreSQL, and Redis, specializing in high-concurrency microservices, offline-first mobile sync engines, API gateway security, and clean system architecture.</p>
           <p>I specialize in end-to-end software design across application layers—from reactive client state management to high-throughput REST endpoints, relational schema optimization, distributed caching, and zero-downtime microservices.</p>
           <p>Demonstrated mastery in diagnostic engineering across complex Flutter/Dart builds, multi-user offline conflict reconciliation, PostgreSQL query tuning, Redis cache invalidation, API rate limiting, and enterprise web frontend performance optimization.</p>
@@ -216,7 +218,7 @@
             </div>
             <div class="ah-item">
               <i class="fas fa-briefcase"></i>
-              <span>Junior Software Engineer — Kriyatec</span>
+              <span>Software Engineer — Kriyatec</span>
             </div>
           </div>
         </div>
@@ -780,7 +782,7 @@
   </section>
 
   <!-- BACKEND PROOF BENCHMARK STRIP -->
-  <section id="backend-proof" class="section alt" aria-label="Interactive backend engineering proofs">
+  <section id="backend-proof" class="section alt" data-interview-only aria-label="Interactive backend engineering proofs">
     <div class="container">
       <div class="sec-header">
         <span class="sec-label">// 05B - Backend Engineering Proofs</span>
@@ -959,6 +961,8 @@
   </section>
 
   <!-- CONTACT -->
+  <section class="section alt" aria-label="HR and Interview deep knowledge"><div data-santo-knowledge style="--sd-surface:var(--bg-card);--sd-well:var(--bg-input);--sd-ink:var(--text-main);--sd-muted:var(--text-sub);--sd-accent:var(--accent-cyan);--sd-on-accent:var(--accent-on-solid,#06101d);--sd-border:1px solid var(--border);--sd-rule:var(--border);--sd-chip-bg:var(--tint-cyan);--sd-chip-ink:var(--text-main);--sd-radius:16px;"></div></section>
+
   <section id="contact" class="section">
     <div class="container">
       <div class="sec-header">
@@ -1098,6 +1102,8 @@
   <script defer src="js/games/game-2048.js"></script>
   <script defer src="js/games/chess-clock.js"></script>
   <script defer src="js/main.js"></script>
+  <script defer src="../../assets/portfolio-data.js"></script>
+  <script defer src="../../assets/details-section.js"></script>
   <script defer src="../../theme-bridge.js"></script>
   <script defer src="../../assets/guard.js"></script>
 </body>

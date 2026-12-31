@@ -17,7 +17,7 @@
   --o4: #a855f7;
   --shadow: 0 24px 60px rgba(4, 6, 24, 0.55);
   --sd-surface: rgba(18, 20, 44, 0.6); --sd-well: rgba(14, 16, 36, 0.72); --sd-ink: #f6f8ff; --sd-muted: rgba(226, 232, 255, 0.84);
-  --sd-accent: #7dd3fc; --sd-border: 1px solid rgba(255, 255, 255, 0.24); --sd-inner-border: 1px solid rgba(255, 255, 255, 0.16);
+  --sd-accent: #7dd3fc; --sd-on-accent: #0c0d20; --sd-border: 1px solid rgba(255, 255, 255, 0.24); --sd-inner-border: 1px solid rgba(255, 255, 255, 0.16);
   --sd-rule: rgba(255, 255, 255, 0.2); --sd-shadow: var(--shadow); --sd-blur: blur(26px) saturate(175%);
   --sd-radius: 20px; --sd-pill: 999px; --sd-chip-bg: rgba(56, 189, 248, 0.22); --sd-chip-ink: #e0f2fe;
 }

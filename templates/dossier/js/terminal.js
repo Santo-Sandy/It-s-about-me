@@ -37,7 +37,7 @@
         `  clear       Reset console buffer`,
 
       about: () =>
-        `Santhosh G (Santo) — Junior Software Engineer at Kriyatec\n` +
+        `Santhosh G (Santo) — Software Engineer at Kriyatec\n` +
         `Location : Gummidipoondi, Tamil Nadu, India\n` +
         `Degree   : M.Sc. Computer Science (84%, 2024–2026) | B.Sc. CS (2024)\n` +
         `Focus    : Offline-first Flutter apps, Go microservices, Angular 21, PostgreSQL, Redis`,
@@ -49,7 +49,7 @@
         `DATA/OPS : PostgreSQL, Redis, Bun ORM, MySQL, Firebase, Docker, Linux, Git`,
 
       experience: () =>
-        `[01] Junior Software Engineer — Kriyatec (Jun 15, 2026 – Present)\n` +
+        `[01] Software Engineer — Kriyatec (Jun 15, 2026 – Present)\n` +
         `[02] Software Engineering Intern — Kriyatec (Dec 01, 2025 – May 31, 2026)`,
 
       projects: () =>

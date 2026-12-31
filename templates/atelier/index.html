@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Santhosh G (Santo) — Portfolio Monograph</title>
-  <meta name="description" content="Editorial portfolio of Santhosh G (Santo), Junior Software Engineer at Kriyatec specializing in Flutter offline-first mobile apps, Go microservices, Angular 21, PostgreSQL, and Redis."/>
+  <meta name="description" content="Editorial portfolio of Santhosh G (Santo), Software Engineer at Kriyatec specializing in Flutter offline-first mobile apps, Go microservices, Angular 21, PostgreSQL, and Redis."/>
   <meta name="theme-color" content="#f6f2ea"/>
   <script>
     (function () {
@@ -25,6 +25,8 @@
   <link rel="stylesheet" href="css/layout.css"/>
   <link rel="stylesheet" href="css/editorial.css"/>
   <link rel="stylesheet" href="css/motion.css"/>
+  <link rel="stylesheet" href="../../assets/details-section.css"/>
+  <link rel="stylesheet" href="../../assets/audience-mode.css"/>
 </head>
 <body>
   <a href="#story" class="skip-link">Skip to content</a>
@@ -75,12 +77,12 @@
     <section id="story" class="band cover-hero">
       <div class="wrap cover-grid">
         <div>
-          <p class="cover-eyebrow cover-in" style="--hd: 40ms;">Junior Software Engineer · Kriyatec</p>
+          <p class="cover-eyebrow cover-in" style="--hd: 40ms;">Software Engineer · Kriyatec</p>
           <h1 class="cover-headline cover-in" style="--hd: 110ms;">
             Thoughtful software that stays <em>steady</em> when the signal fades.
           </h1>
           <p class="cover-lead cover-in" style="--hd: 190ms;">
-            I'm Santhosh G (Santo), a Junior Software Engineer crafting offline-first Flutter apps, clean Go microservices, Angular 21 dashboards, and resilient PostgreSQL data models from Tamil Nadu, India.
+            I'm Santhosh G (Santo), a Software Engineer crafting offline-first Flutter apps, clean Go microservices, Angular 21 dashboards, and resilient PostgreSQL data models from Tamil Nadu, India.
           </p>
           <div class="cover-actions cover-in" style="--hd: 260ms;">
             <a href="#works" class="pill-btn">Explore Selected Works →</a>
@@ -95,7 +97,7 @@
 
         <figure class="portrait-stage cover-in" style="--hd: 210ms;">
           <div class="portrait-arch">
-            <img src="../../assets/portraits/atelier.jpg" alt="Santhosh G — Junior Software Engineer portrait"/>
+            <img src="../../assets/portraits/atelier.jpg" alt="Santhosh G — Software Engineer portrait"/>
           </div>
           <figcaption class="portrait-caption">
             <span>Santhosh G · Santo</span>
@@ -214,7 +216,7 @@
         <h2 class="chapter-title reveal">A quiet prompt to browse &amp; <em>switch</em></h2>
         <p class="chapter-intro reveal">Ask for a summary of my work or shift color modes and portfolio templates directly from the console using <code>theme light</code>, <code>theme dark</code>, <code>theme cyber</code>, <code>theme dossier</code>, <code>theme toon</code>, or <code>theme scraper</code>.</p>
 
-        <div class="atelier-term reveal" role="region" aria-label="Atelier backend cache and retry simulator" style="margin-bottom:1.5rem;">
+        <div class="atelier-term reveal" data-interview-only role="region" aria-label="Atelier backend cache and retry simulator" style="margin-bottom:1.5rem;">
           <div class="at-bar">
             <span class="at-bar-title">Live Logic Lab · Redis Cache &amp; Exponential Retry</span>
             <button type="button" class="at-clear" id="atLabReset">Reset Metrics</button>
@@ -265,11 +267,13 @@
     </section>
 
     <!-- CHAPTER 06: CONTACT -->
+    <section class="band" aria-label="HR and Interview deep knowledge"><div data-santo-knowledge style="--sd-surface:var(--bg-elev);--sd-well:var(--bg-band);--sd-ink:var(--ink);--sd-muted:var(--ink-sub);--sd-accent:var(--accent);--sd-on-accent:#ffffff;--sd-border:1px solid var(--rule);--sd-rule:var(--rule);--sd-chip-bg:var(--accent-soft);--sd-chip-ink:var(--ink);--sd-radius:14px;"></div></section>
+
     <section id="contact" class="band linen">
       <div class="wrap">
         <div class="chapter-kicker reveal">Chapter 06 · Correspondence</div>
         <h2 class="chapter-title reveal">Let's build something <em>dependable</em> together.</h2>
-        <p class="chapter-intro reveal">Open to Junior Software Engineer, Full-Stack, Flutter Mobile, and Go Backend opportunities. Reach out directly or send a short note below.</p>
+        <p class="chapter-intro reveal">Open to Software Engineer, Full-Stack, Flutter Mobile, and Go Backend opportunities. Reach out directly or send a short note below.</p>
 
         <div class="contact-sheet">
           <div class="reveal">
@@ -392,6 +396,8 @@
   <script defer src="js/storyboard.js"></script>
   <script defer src="js/terminal.js"></script>
   <script defer src="js/app.js"></script>
+  <script defer src="../../assets/portfolio-data.js"></script>
+  <script defer src="../../assets/details-section.js"></script>
   <script defer src="../../theme-bridge.js"></script>
   <script defer src="../../assets/guard.js"></script>
 </body>

@@ -99,7 +99,7 @@
     { sfx: 'POW!', year: '2021 – 2024', title: 'B.Sc. CS & Competitions', desc: 'University of Madras alumnus. Won 1st Place in Inter-College Code Debugging and 3rd Place in State-Level Android App Championship (LetsChat).' },
     { sfx: 'BAM!', year: '2024 – 2026', title: 'M.Sc. Computer Science', desc: 'Completed Master of Science in Computer Science with 84%, deepening systems design, databases, and mobile engineering craft.' },
     { sfx: 'ZAP!', year: 'Dec 2025 – May 2026', title: 'Intern @ Kriyatec', desc: '6-month Software Engineering Internship contributing production Flutter modules, Go endpoints, and database optimizations.' },
-    { sfx: 'SHIP!', year: 'Jun 2026 – Present', title: 'Junior Software Engineer', desc: 'Full-time Junior Software Engineer at Kriyatec building offline-first mobile sync, Go microservices, and Angular 21 apps.' },
+    { sfx: 'SHIP!', year: 'Jun 2026 – Present', title: 'Software Engineer', desc: 'Full-time Software Engineer at Kriyatec building offline-first mobile sync, Go microservices, and Angular 21 apps.' },
   ];
 
   const esc = (s) =>
@@ -274,10 +274,10 @@
         `  date        Current time\n` +
         `  clear       Clear screen`,
       about: () =>
-        `Santhosh G (Santo) — Junior Software Engineer @ Kriyatec\nM.Sc. CS (84%) & B.Sc. CS · Gummidipoondi, Tamil Nadu, India.\nBuilding sturdy Flutter apps, Go microservices, Angular 21 UIs & PostgreSQL backends.`,
+        `Santhosh G (Santo) — Software Engineer @ Kriyatec\nM.Sc. CS (84%) & B.Sc. CS · Gummidipoondi, Tamil Nadu, India.\nBuilding sturdy Flutter apps, Go microservices, Angular 21 UIs & PostgreSQL backends.`,
       skills: () => SKILL_GROUPS.map((g) => `${g.name}: ${g.items.join(', ')}`).join('\n'),
       experience: () =>
-        `1. Junior Software Engineer — Kriyatec (Jun 15, 2026 – Present)\n2. Software Engineering Intern — Kriyatec (Dec 1, 2025 – May 31, 2026)`,
+        `1. Software Engineer — Kriyatec (Jun 15, 2026 – Present)\n2. Software Engineering Intern — Kriyatec (Dec 1, 2025 – May 31, 2026)`,
       projects: () => ISSUES.map((i) => `${i.num}  ${i.title} (${i.domain})`).join('\n'),
       contact: () => `Email: slantzer3112@gmail.com\nPhone: +91 98947 89376\nGitHub: github.com/Santo-Sandy`,
       pow: () => `POW! SHIP! ZERO CRASHES! "Make it clear, make it resilient, then make it fun."`,

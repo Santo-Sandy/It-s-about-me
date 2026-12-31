@@ -29,7 +29,7 @@
   --warn: #fbbf24;
   --err: #fb7185;
   --sd-surface: #1f2228; --sd-well: #1f2228; --sd-ink: #e9edf5; --sd-muted: #98a2b3;
-  --sd-accent: #38bdf8; --sd-rule: rgba(233, 237, 245, 0.12); --sd-chip-ink: #e9edf5;
+  --sd-accent: #38bdf8; --sd-on-accent: #0f172a; --sd-rule: rgba(233, 237, 245, 0.12); --sd-chip-ink: #e9edf5;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }

@@ -2,7 +2,7 @@
   const FILES = {
     'projects.tbl': `ID     | SYSTEM                 | STACK\n-------+------------------------+-------------------------------\nPRJ-01 | FieldSync Mobile       | Flutter, Riverpod, Hive/SQLite\nPRJ-02 | FleetMatrix Backend    | Go, Redis, Postgres (+45%)\nPRJ-03 | StoreLink              | Angular 21, .NET Core (-35%)\nPRJ-04 | AgriMart E-Commerce    | Flutter, Angular, Node/Express\nPRJ-05 | FreshHarvest           | Flutter, Go, Postgres\nPRJ-06 | ID Card Batch Gen      | Flutter, XLS Import\nPRJ-07 | MedCare Hospital ERP   | PHP, MySQL\nPRJ-08 | LetsChat               | Java, Firebase (3rd State)`,
     'skills.env': `BACKEND="Go,Node.js,Express.js,.NET Core,REST,IAM RBAC,Redis,PostgreSQL,Bun ORM"\nMOBILE="Flutter,Dart,Riverpod,Hive,SQLite,Offline-First Sync,Java/XML"\nFRONTEND="Angular 21,TypeScript,RxJS,Formly,HTML5,CSS3"\nOPS="Docker,Linux,Git,API Gateway,Idempotency,DLQ Workers"`,
-    'career.log': `[2026-06-15..NOW]  Junior Software Engineer @ Kriyatec\n[2025-12-01..05-31] Software Engineering Intern @ Kriyatec\n[2024..2026]       M.Sc. Computer Science (84%)\n[2021..2024]       B.Sc. Computer Science (Univ. of Madras)`,
+    'career.log': `[2026-06-15..NOW] Software Engineer @ Kriyatec\n[2025-12-01..05-31] Software Engineering Intern @ Kriyatec\n[2024..2026]       M.Sc. Computer Science (84%)\n[2021..2024]       B.Sc. Computer Science (Univ. of Madras)`,
     'contact.vcf': `FN:Santhosh G (Santo)\nEMAIL:slantzer3112@gmail.com\nTEL:+91 98947 89376\nGITHUB:https://github.com/Santo-Sandy`,
   };
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

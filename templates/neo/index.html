@@ -8,6 +8,7 @@
   <link rel="icon" type="image/png" href="../../assets/logo.png"/>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="../../assets/details-section.css"/>
+  <link rel="stylesheet" href="../../assets/audience-mode.css"/>
   <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
@@ -18,7 +19,7 @@
         <img src="../../assets/logo.png" alt="" width="24" height="24"/>
         <span>SANTO · HW-03</span>
       </div>
-      <div class="top-meta">JUNIOR SOFTWARE ENGINEER · KRIYATEC</div>
+      <div class="top-meta">SOFTWARE ENGINEER · KRIYATEC</div>
       <button type="button" class="neu-btn" id="themeToggle" data-theme-toggle aria-pressed="false">
         <span data-theme-label>Alabaster</span>
       </button>
@@ -31,7 +32,7 @@
           <img src="../../assets/portraits/neo.jpg" alt="Santhosh G portrait"/>
         </div>
         <h1>Santhosh G</h1>
-        <p class="sub">Junior Software Engineer</p>
+        <p class="sub">Software Engineer</p>
         <div class="dial-row">
           <div class="neu-dial"><strong>+45%</strong><span>Throughput</span></div>
           <div class="neu-dial"><strong>-35%</strong><span>Payload</span></div>
@@ -51,8 +52,20 @@
 
       <!-- Main Deck -->
       <main class="neu-main">
+        <!-- HR Mode Summary Panel -->
+        <section class="neu-raised deck-panel hr-slot-card" data-hr-only>
+          <span class="kicker">HR OVERVIEW · SOFTWARE ENGINEER</span>
+          <h2>Production delivery across mobile, web &amp; backend</h2>
+          <p>Full-time Software Engineer at Kriyatec building Flutter apps, Angular 21 consoles, Go microservices, and Java 21 Spring Boot services with 99.9% uptime. Toggle <strong>Interview</strong> in the bottom bar to inspect the Message Queue/DLQ Lab, 14 GitHub repo deep dives &amp; Q&amp;A.</p>
+          <div class="hr-slot-stats">
+            <div><strong>20+</strong><span>Public Repos</span></div>
+            <div><strong>+45%</strong><span>Throughput</span></div>
+            <div><strong>84%</strong><span>M.Sc. CS</span></div>
+          </div>
+        </section>
+
         <!-- Backend Proving Lab: Message Queue, Backoff Retry & Dead-Letter Worker -->
-        <section class="neu-raised deck-panel" id="queue-lab">
+        <section class="neu-raised deck-panel" id="queue-lab" data-interview-only>
           <div class="panel-head">
             <div>
               <span class="kicker">BACKEND PROOF · ASYNC WORKER</span>

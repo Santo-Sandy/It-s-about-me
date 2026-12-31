@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Santo | Software Engineer Portfolio</title>
-  <meta name="description" content="Multi-template portfolio of Santhosh G (Santo) — Junior Software Engineer at Kriyatec. Switch between 14 distinct designs including Claymorphism, Glassmorphism, Neumorphism, Skeuomorphism, and Liquid Acrylic with interactive backend labs."/>
+  <meta name="description" content="Multi-template portfolio of Santhosh G (Santo) — Software Engineer at Kriyatec. Switch between 14 distinct designs including Claymorphism, Glassmorphism, Neumorphism, Skeuomorphism, and Liquid Acrylic with interactive backend labs."/>
   <link rel="icon" type="image/png" href="assets/logo.png"/>
   <script>
     (function () {
@@ -19,8 +19,12 @@
         var tpl = valid[qt] ? qt : valid[st] ? st : 'cyber';
         var th = localStorage.getItem('portfolio_theme');
         var dark = th ? th === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var qm = new URLSearchParams(window.location.search).get('mode');
+        var sm = localStorage.getItem('portfolio_mode');
+        var mode = (qm === 'hr' || qm === 'interview') ? qm : (sm === 'hr' || sm === 'interview') ? sm : 'hr';
         document.documentElement.setAttribute('data-template', tpl);
         document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-audience', mode);
       } catch (_) {}
     })();
   </script>
@@ -37,20 +41,27 @@
     allow="clipboard-write"
   ></iframe>
 
-  <!-- Minimal On-Demand Theme Trigger (Options stay hidden until clicked) -->
-  <button
-    type="button"
-    class="theme-launcher"
-    id="dockTrigger"
-    aria-haspopup="dialog"
-    aria-expanded="false"
-    aria-controls="themePopover"
-    title="Choose portfolio theme (Alt+M)"
-  >
-    <img src="assets/logo.png" alt="" class="launcher-logo" width="22" height="22"/>
-    <span class="launcher-label">Themes</span>
-    <span class="launcher-active" id="launcherActive">Cyber</span>
-  </button>
+  <!-- Separate On-Demand Theme Trigger + Dedicated HR / Interview Switch -->
+  <div class="host-controls" id="hostControls">
+    <button
+      type="button"
+      class="theme-launcher"
+      id="dockTrigger"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls="themePopover"
+      title="Choose portfolio visual theme (Alt+M)"
+    >
+      <img src="assets/logo.png" alt="" class="launcher-logo" width="22" height="22"/>
+      <span class="launcher-label">Themes</span>
+      <span class="launcher-active" id="launcherActive">Cyber</span>
+    </button>
+
+    <div class="audience-switch" id="audienceSwitch" role="group" aria-label="Portfolio audience view">
+      <button type="button" class="aud-btn" id="audHrBtn" data-audience-btn="hr" aria-pressed="true" title="HR / Recruiter Portfolio View (Alt+H)">HR</button>
+      <button type="button" class="aud-btn" id="audIntBtn" data-audience-btn="interview" aria-pressed="false" title="Technical Interview Portfolio View (Alt+I)">Interview</button>
+    </div>
+  </div>
 
   <!-- Hidden-by-Default Popover Picker (Opens only when user clicks Themes) -->
   <div class="theme-popover" id="themePopover" role="dialog" aria-modal="false" aria-label="Select portfolio theme and color mode" hidden>

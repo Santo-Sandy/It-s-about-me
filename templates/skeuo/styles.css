@@ -16,7 +16,7 @@
   --wood-b: #381f11;
   --cart: #1d2024;
   --sd-surface: #25282c; --sd-well: #1a1d20; --sd-ink: #ebe6de; --sd-muted: #c2b8a8;
-  --sd-accent: #d4a153; --sd-border: 1px solid rgba(0, 0, 0, 0.55); --sd-inner-border: 1px solid rgba(255, 255, 255, 0.08);
+  --sd-accent: #d4a153; --sd-on-accent: #1d1406; --sd-border: 1px solid rgba(0, 0, 0, 0.55); --sd-inner-border: 1px solid rgba(255, 255, 255, 0.08);
   --sd-rule: rgba(212, 161, 83, 0.25); --sd-radius: 6px; --sd-pill: 4px;
   --sd-chip-bg: #122116; --sd-chip-ink: #9bff8f; --sd-mono: 'Share Tech Mono', monospace;
 }

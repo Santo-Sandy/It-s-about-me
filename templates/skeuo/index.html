@@ -8,6 +8,7 @@
   <link rel="icon" type="image/png" href="../../assets/logo.png"/>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="../../assets/details-section.css"/>
+  <link rel="stylesheet" href="../../assets/audience-mode.css"/>
   <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
@@ -31,8 +32,8 @@
           </div>
           <div class="id-plate">
             <div class="lcd-panel main-lcd">
-              <div class="lcd-title">SANTHOSH G // JUNIOR SOFTWARE ENGINEER @ KRIYATEC</div>
-              <div class="lcd-sub">GO (+45% TPUT) · REST (-35% PAYLOAD) · FLUTTER · ANGULAR 21 · PG/REDIS</div>
+              <div class="lcd-title">SANTHOSH G // SOFTWARE ENGINEER @ KRIYATEC</div>
+              <div class="lcd-sub">GO (+45% TPUT) · JAVA 21 SPRING · REST (-35% PAYLOAD) · FLUTTER · ANGULAR 21</div>
               <div class="lcd-foot">M.SC. CS (84%) · 1ST DEBUG · 3RD LETSCHAT · GUMMIDIPOONDI, TN</div>
             </div>
             <div class="patch-links">
@@ -45,8 +46,18 @@
         </div>
       </section>
 
-      <!-- 2U Circuit Breaker State-Machine Unit -->
-      <section class="rack-unit" id="breaker-lab">
+      <!-- 1U HR Operational Record (HR mode) -->
+      <section class="rack-unit" data-hr-only>
+        <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+        <div class="unit-head">
+          <span class="engraved">UNIT 02 · HR SUMMARY &amp; OPERATIONAL RECORD</span>
+          <span class="engraved">OPEN TO ROLES</span>
+        </div>
+        <div class="lcd-panel cb-log">SOFTWARE ENGINEER @ KRIYATEC · 99.9% UPTIME · +45% THROUGHPUT · -35% PAYLOAD · 20+ PUBLIC REPOS. Switch to INTERVIEW mode in bottom bar for Circuit Breaker Lab, GitHub deep dives &amp; Q&amp;A.</div>
+      </section>
+
+      <!-- 2U Circuit Breaker State-Machine Unit (Interview mode) -->
+      <section class="rack-unit" id="breaker-lab" data-interview-only>
         <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
         <div class="unit-head">
           <span class="engraved">UNIT 02 · BACKEND PROOF: CIRCUIT BREAKER (CLOSED → OPEN → HALF-OPEN)</span>
