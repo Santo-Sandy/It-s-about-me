@@ -4,8 +4,8 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Santhosh G — Software Engineer | Executive Portfolio</title>
-  <meta name="description" content="Focused executive portfolio of Santhosh G — Software Engineer showcasing verified technical skills, shipped projects, and engineering knowledge."/>
-  <meta name="theme-color" content="#f7f9fc"/>
+  <meta name="description" content="Clear, visual executive portfolio of Santhosh G — Software Engineer showcasing skills, projects built, and system design knowledge."/>
+  <meta name="theme-color" content="#f5f8fc"/>
   <link rel="icon" type="image/png" href="../../assets/logo.png"/>
   <script>
     (function () {
@@ -34,8 +34,11 @@
   <header class="exec-nav" id="execNav" role="banner">
     <div class="exec-wrap nav-inner">
       <a class="brand" href="#top">
-        <img src="../../assets/logo-badge.png" alt="" width="28" height="28"/>
-        <span>Santhosh G</span>
+        <span class="brand-ring"><img src="../../assets/logo-badge.png" alt="" width="30" height="30"/></span>
+        <span class="brand-text">
+          <strong>Santhosh G</strong>
+          <small>Software Engineer</small>
+        </span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Portfolio sections">
         <span class="nav-glider" id="navGlider" aria-hidden="true"></span>
@@ -45,8 +48,8 @@
       </nav>
       <button type="button" class="mode-toggle" id="themeToggle" data-theme-toggle aria-pressed="false" aria-label="Switch to Dark theme">
         <span class="mode-icon" aria-hidden="true">
-          <svg class="ico-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="ico-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          <svg class="ico-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="ico-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
         </span>
         <span data-theme-label>Light</span>
       </button>
@@ -54,113 +57,136 @@
   </header>
 
   <main id="top" class="exec-wrap">
-    <!-- Executive Editorial Hero -->
+    <!-- Clean Visual Hero -->
     <section class="hero" aria-label="Portfolio introduction">
       <div class="hero-copy">
         <div class="hero-badge hero-in" style="--hi:0;">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>Software Engineer · Skills, Projects &amp; Knowledge</span>
+          <img src="../../assets/logo-badge.png" alt="" width="18" height="18" class="badge-logo"/>
+          <span>Software Engineer · Skills · Projects · Knowledge</span>
         </div>
         <h1 class="hero-title hero-in" style="--hi:1;">
           Santhosh G<br/>
-          <em>Engineering reliable systems.</em>
+          <em>Simple, reliable software.</em>
         </h1>
         <p class="hero-lead hero-in" style="--hi:2;">
-          Focused portfolio cataloging verified technical capabilities, production mobile/web/backend systems, and architectural decisions across Go 1.24, Spring Boot 3.3 (Java 21), Flutter, Angular 21, PostgreSQL, MongoDB, and Redis.
+          I build mobile apps, clean web dashboards, and fast backend APIs — easy to use, simple to scale.
         </p>
         <div class="hero-actions hero-in" style="--hi:3;">
           <a href="#projects" class="btn-primary">
-            <span>Explore Projects</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>See Projects</span>
           </a>
-          <a href="#knowledge" class="btn-ghost">Engineering Knowledge</a>
+          <a href="#skills" class="btn-ghost">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+            <span>Skills</span>
+          </a>
+          <a href="#knowledge" class="btn-ghost">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            <span>Knowledge</span>
+          </a>
         </div>
-        <div class="hero-stats hero-in" style="--hi:4;" aria-label="Portfolio overview counts">
+
+        <div class="hero-stats hero-in" style="--hi:4;" aria-label="Portfolio overview">
           <a href="#skills" class="h-stat">
-            <strong data-count="5" id="cntSkills">0</strong>
-            <span>Skill Domains</span>
+            <span class="stat-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/></svg></span>
+            <div><strong data-count="5" id="cntSkills">0</strong><span>Skill Areas</span></div>
           </a>
           <a href="#projects" class="h-stat">
-            <strong data-count="8" id="cntProjects">0</strong>
-            <span>Projects Worked</span>
+            <span class="stat-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+            <div><strong data-count="8" id="cntProjects">0</strong><span>Projects Built</span></div>
           </a>
           <a href="#know-repos" class="h-stat">
-            <strong data-count="14" id="cntHeroRepos">0</strong>
-            <span>Verified Repos</span>
+            <span class="stat-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span>
+            <div><strong data-count="14" id="cntHeroRepos">0</strong><span>Open Repos</span></div>
           </a>
           <a href="#know-arch" class="h-stat">
-            <strong data-count="6" id="cntHeroArch">0</strong>
-            <span>Deep Dives</span>
+            <span class="stat-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8z"/></svg></span>
+            <div><strong data-count="6" id="cntHeroArch">0</strong><span>Design Guides</span></div>
           </a>
         </div>
       </div>
 
-      <figure class="hero-portrait-card hero-in" style="--hi:2;">
-        <span class="tick tl" aria-hidden="true"></span>
-        <span class="tick tr" aria-hidden="true"></span>
-        <span class="tick bl" aria-hidden="true"></span>
-        <span class="tick br" aria-hidden="true"></span>
-        <div class="portrait-frame">
-          <img src="../../assets/portraits/executive.jpg" alt="Santhosh G studio portrait" width="420" height="420"/>
-        </div>
-        <figcaption class="portrait-cap">
-          <div>
-            <strong>Santhosh G</strong>
-            <span>Software Engineer</span>
+      <div class="hero-stage hero-in" style="--hi:2;">
+        <div class="orbit-badges" id="orbitBadges" aria-hidden="true"></div>
+        <figure class="hero-portrait-card">
+          <span class="tick tl" aria-hidden="true"></span>
+          <span class="tick tr" aria-hidden="true"></span>
+          <span class="tick bl" aria-hidden="true"></span>
+          <span class="tick br" aria-hidden="true"></span>
+          <div class="portrait-frame">
+            <img src="../../assets/portraits/executive.jpg" alt="Santhosh G studio portrait" width="420" height="420"/>
           </div>
-          <span class="cap-tag">FLUTTER · GO · JAVA 21</span>
-        </figcaption>
-      </figure>
+          <figcaption class="portrait-cap">
+            <div class="cap-id">
+              <img src="../../assets/logo-badge.png" alt="" width="28" height="28" class="cap-logo"/>
+              <div>
+                <strong>Santhosh G</strong>
+                <span>Software Engineer</span>
+              </div>
+            </div>
+            <span class="cap-tag">MOBILE · WEB · API</span>
+          </figcaption>
+        </figure>
+      </div>
     </section>
 
-    <!-- Core Stack Ribbon -->
-    <div class="stack-ribbon" aria-label="Core engineering technologies">
+    <!-- Visual Logo Ribbon -->
+    <div class="stack-ribbon" aria-label="Core technologies">
       <div class="ribbon-track" id="ribbonTrack"></div>
     </div>
 
-    <!-- 01 · Technical Skills -->
+    <!-- 01 · Skills -->
     <section class="exec-sec" id="skills" aria-labelledby="skillsHeading">
       <div class="sec-head reveal-head">
-        <div>
-          <span class="sec-num">01 / Technical Skills</span>
-          <h2 id="skillsHeading">Core Engineering Capabilities</h2>
-          <p class="sec-sub">Select any skill chip to filter matching repositories in the Knowledge section below.</p>
+        <div class="sec-title-row">
+          <span class="sec-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+          <div>
+            <span class="sec-num">01 / Skills</span>
+            <h2 id="skillsHeading">What I Work With</h2>
+            <p class="sec-sub">Tap any tool below to jump straight to matching code repositories.</p>
+          </div>
         </div>
-        <span class="sec-meta" id="skillsMeta">5 Domains · 48 Tools</span>
+        <span class="sec-meta" id="skillsMeta">5 Areas</span>
       </div>
 
-      <div class="domain-meter reveal-head" id="domainMeter" aria-label="Tool distribution across domains"></div>
+      <div class="domain-meter reveal-head" id="domainMeter" aria-label="Tools across skill areas"></div>
       <div class="skills-grid" id="execSkills"></div>
     </section>
 
     <!-- 02 · Projects Worked -->
     <section class="exec-sec" id="projects" aria-labelledby="projectsHeading">
       <div class="sec-head reveal-head">
-        <div>
-          <span class="sec-num">02 / Projects Worked</span>
-          <h2 id="projectsHeading">Production Systems &amp; Builds</h2>
-          <p class="sec-sub">Inspect architecture flows and engineering trade-offs via <strong>Case Brief</strong> on any project.</p>
+        <div class="sec-title-row">
+          <span class="sec-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          <div>
+            <span class="sec-num">02 / Projects Worked</span>
+            <h2 id="projectsHeading">Things I've Built</h2>
+            <p class="sec-sub">Each card shows the visual flow and key result. Click <strong>Read More</strong> for details.</p>
+          </div>
         </div>
-        <div class="filter-bar" id="projFilters" role="tablist" aria-label="Filter projects by domain">
+        <div class="filter-bar" id="projFilters" role="tablist" aria-label="Filter projects">
           <span class="seg-glider" id="projGlider" aria-hidden="true"></span>
         </div>
       </div>
       <div class="proj-grid" id="execProjects"></div>
     </section>
 
-    <!-- 03 · Engineering Knowledge -->
+    <!-- 03 · Knowledge -->
     <section class="exec-sec" id="knowledge" aria-labelledby="knowledgeHeading">
       <div class="sec-head reveal-head">
-        <div>
-          <span class="sec-num">03 / Engineering Knowledge</span>
-          <h2 id="knowledgeHeading">Repositories, Architecture &amp; Technical Q&amp;A</h2>
-          <p class="sec-sub">Deep technical notes grounded directly in inspected source trees and real system trade-offs.</p>
+        <div class="sec-title-row">
+          <span class="sec-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+          <div>
+            <span class="sec-num">03 / Knowledge</span>
+            <h2 id="knowledgeHeading">Code, Design &amp; Answers</h2>
+            <p class="sec-sub">Browse open repositories, simple system patterns, and common technical questions.</p>
+          </div>
         </div>
         <div class="filter-bar know-tabs" id="knowTabs" role="tablist" aria-label="Switch knowledge view">
           <span class="seg-glider" id="knowGlider" aria-hidden="true"></span>
           <button type="button" role="tab" class="filter-btn" data-ktab="all" aria-selected="true">All</button>
           <button type="button" role="tab" class="filter-btn" data-ktab="repos" aria-selected="false">Repos (<span id="cntRepos">14</span>)</button>
-          <button type="button" role="tab" class="filter-btn" data-ktab="arch" aria-selected="false">Architecture (<span id="cntArch">6</span>)</button>
+          <button type="button" role="tab" class="filter-btn" data-ktab="arch" aria-selected="false">Patterns (<span id="cntArch">6</span>)</button>
           <button type="button" role="tab" class="filter-btn" data-ktab="qa" aria-selected="false">Q&amp;A (<span id="cntQa">8</span>)</button>
         </div>
       </div>
@@ -168,26 +194,26 @@
       <div class="sub-block" id="know-repos" data-kpanel="repos">
         <div class="sub-head">
           <div>
-            <h3>Verified Public Repositories</h3>
-            <p class="sub-desc">Source-verified catalog from <code>github.com/Santo-Sandy</code> · <span id="repoCountLabel">Showing 14 of 14</span></p>
+            <h3>Open Source Repositories</h3>
+            <p class="sub-desc">From <code>github.com/Santo-Sandy</code> · <span id="repoCountLabel">Showing 14 of 14</span></p>
           </div>
-          <label class="search-wrap" aria-label="Filter repositories">
+          <label class="search-wrap" aria-label="Search repositories">
             <span class="sr-only">Search repositories</span>
             <svg class="search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <input type="search" id="repoSearch" placeholder="Search Go, Flutter, Java, SQL…" autocomplete="off" spellcheck="false"/>
-            <button type="button" class="search-clear" id="repoClear" aria-label="Clear repository search" hidden>×</button>
+            <button type="button" class="search-clear" id="repoClear" aria-label="Clear search" hidden>×</button>
           </label>
         </div>
-        <div class="stack-chips" id="repoStackChips" aria-label="Quick repository stack filters"></div>
+        <div class="stack-chips" id="repoStackChips" aria-label="Quick stack filters"></div>
         <div class="repo-grid" id="execRepos"></div>
-        <p class="empty-msg" id="repoEmpty" hidden>No repositories match that filter. Clear the search or choose <strong>All</strong> to view all entries.</p>
+        <p class="empty-msg" id="repoEmpty" hidden>No matching repositories found. Clear search or pick <strong>All</strong>.</p>
       </div>
 
       <div class="sub-block" id="know-arch" data-kpanel="arch">
         <div class="sub-head">
           <div>
-            <h3>Architecture Patterns &amp; Trade-Offs</h3>
-            <p class="sub-desc">Concrete design decisions across concurrency, offline-first sync, relational indexing, and security rules.</p>
+            <h3>How I Design Systems</h3>
+            <p class="sub-desc">Six simple engineering patterns I apply across real projects.</p>
           </div>
         </div>
         <div class="arch-grid" id="execArch"></div>
@@ -196,8 +222,8 @@
       <div class="sub-block" id="know-qa" data-kpanel="qa">
         <div class="sub-head">
           <div>
-            <h3>Technical Q&amp;A</h3>
-            <p class="sub-desc">Direct explanations of engineering trade-offs encountered across production codebases.</p>
+            <h3>Quick Technical Q&amp;A</h3>
+            <p class="sub-desc">Clear, short answers to common system and code questions.</p>
           </div>
           <button type="button" class="qa-all-btn" id="qaToggleAll">Expand All</button>
         </div>
@@ -208,7 +234,10 @@
 
   <footer class="exec-footer">
     <div class="exec-wrap footer-inner">
-      <span>Santhosh G — Software Engineer</span>
+      <div class="footer-brand">
+        <img src="../../assets/logo-badge.png" alt="" width="24" height="24"/>
+        <span>Santhosh G — Software Engineer</span>
+      </div>
       <div class="footer-links">
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
@@ -218,7 +247,7 @@
     </div>
   </footer>
 
-  <!-- Interactive Case-Study Slide-Over Drawer -->
+  <!-- Illustrated Case-Study Slide-Over Drawer -->
   <div class="drawer-scrim" id="caseDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
     <div class="drawer-backdrop" data-close-drawer></div>
     <aside class="drawer-panel" id="drawerPanel">
@@ -228,7 +257,7 @@
           <h3 id="drawerTitle">Project Title</h3>
           <div class="drawer-role" id="drawerRole">Role</div>
         </div>
-        <button type="button" class="drawer-close" id="drawerClose" aria-label="Close case brief">
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="Close details">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
