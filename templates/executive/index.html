@@ -4,8 +4,8 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Santhosh G — Software Engineer | Executive Portfolio</title>
-  <meta name="description" content="Focused professional portfolio of Santhosh G — Software Engineer showcasing verified technical skills, shipped projects, and engineering knowledge."/>
-  <meta name="theme-color" content="#f8fafc"/>
+  <meta name="description" content="Focused executive portfolio of Santhosh G — Software Engineer showcasing verified technical skills, shipped projects, and engineering knowledge."/>
+  <meta name="theme-color" content="#f7f9fc"/>
   <link rel="icon" type="image/png" href="../../assets/logo.png"/>
   <script>
     (function () {
@@ -24,98 +24,166 @@
 </head>
 <body>
   <a class="skip-link" href="#skills">Skip to skills</a>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb orb-a"></div>
+    <div class="ambient-orb orb-b"></div>
+  </div>
   <div class="read-bar" id="readBar" aria-hidden="true"></div>
 
-  <header class="exec-nav" role="banner">
+  <header class="exec-nav" id="execNav" role="banner">
     <div class="exec-wrap nav-inner">
       <a class="brand" href="#top">
         <img src="../../assets/logo-badge.png" alt="" width="28" height="28"/>
         <span>Santhosh G</span>
       </a>
-      <nav class="nav-links" aria-label="Portfolio sections">
+      <nav class="nav-links" id="navLinks" aria-label="Portfolio sections">
+        <span class="nav-glider" id="navGlider" aria-hidden="true"></span>
         <a href="#skills" data-nav="skills">Skills</a>
         <a href="#projects" data-nav="projects">Projects</a>
         <a href="#knowledge" data-nav="knowledge">Knowledge</a>
       </nav>
       <button type="button" class="mode-toggle" id="themeToggle" data-theme-toggle aria-pressed="false" aria-label="Switch to Dark theme">
-        <span class="mode-dot" aria-hidden="true"></span>
+        <span class="mode-icon" aria-hidden="true">
+          <svg class="ico-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="ico-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        </span>
         <span data-theme-label>Light</span>
       </button>
     </div>
   </header>
 
   <main id="top" class="exec-wrap">
-    <!-- Minimal Identity Masthead -->
-    <section class="identity reveal" aria-label="Portfolio owner">
-      <div class="id-main">
-        <img class="id-photo" src="../../assets/portraits/executive.jpg" alt="Santhosh G studio portrait" width="88" height="88"/>
-        <div class="id-copy">
-          <span class="eyebrow">Professional Portfolio · Software Engineering</span>
-          <h1>Santhosh G</h1>
-          <p class="id-role">Software Engineer · Flutter, Angular 21, Go 1.24, Spring Boot 3.3 (Java 21), PostgreSQL &amp; Redis</p>
+    <!-- Executive Editorial Hero -->
+    <section class="hero" aria-label="Portfolio introduction">
+      <div class="hero-copy">
+        <div class="hero-badge hero-in" style="--hi:0;">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Software Engineer · Skills, Projects &amp; Knowledge</span>
+        </div>
+        <h1 class="hero-title hero-in" style="--hi:1;">
+          Santhosh G<br/>
+          <em>Engineering reliable systems.</em>
+        </h1>
+        <p class="hero-lead hero-in" style="--hi:2;">
+          Focused portfolio cataloging verified technical capabilities, production mobile/web/backend systems, and architectural decisions across Go 1.24, Spring Boot 3.3 (Java 21), Flutter, Angular 21, PostgreSQL, MongoDB, and Redis.
+        </p>
+        <div class="hero-actions hero-in" style="--hi:3;">
+          <a href="#projects" class="btn-primary">
+            <span>Explore Projects</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#knowledge" class="btn-ghost">Engineering Knowledge</a>
+        </div>
+        <div class="hero-stats hero-in" style="--hi:4;" aria-label="Portfolio overview counts">
+          <a href="#skills" class="h-stat">
+            <strong data-count="5" id="cntSkills">0</strong>
+            <span>Skill Domains</span>
+          </a>
+          <a href="#projects" class="h-stat">
+            <strong data-count="8" id="cntProjects">0</strong>
+            <span>Projects Worked</span>
+          </a>
+          <a href="#know-repos" class="h-stat">
+            <strong data-count="14" id="cntHeroRepos">0</strong>
+            <span>Verified Repos</span>
+          </a>
+          <a href="#know-arch" class="h-stat">
+            <strong data-count="6" id="cntHeroArch">0</strong>
+            <span>Deep Dives</span>
+          </a>
         </div>
       </div>
-      <div class="id-index" aria-label="Content overview">
-        <a href="#skills" class="idx-pill"><strong id="cntSkills">5</strong><span>Skill Domains</span></a>
-        <a href="#projects" class="idx-pill"><strong id="cntProjects">8</strong><span>Projects Worked</span></a>
-        <a href="#knowledge" class="idx-pill"><strong id="cntKnowledge">28</strong><span>Knowledge Entries</span></a>
-      </div>
+
+      <figure class="hero-portrait-card hero-in" style="--hi:2;">
+        <span class="tick tl" aria-hidden="true"></span>
+        <span class="tick tr" aria-hidden="true"></span>
+        <span class="tick bl" aria-hidden="true"></span>
+        <span class="tick br" aria-hidden="true"></span>
+        <div class="portrait-frame">
+          <img src="../../assets/portraits/executive.jpg" alt="Santhosh G studio portrait" width="420" height="420"/>
+        </div>
+        <figcaption class="portrait-cap">
+          <div>
+            <strong>Santhosh G</strong>
+            <span>Software Engineer</span>
+          </div>
+          <span class="cap-tag">FLUTTER · GO · JAVA 21</span>
+        </figcaption>
+      </figure>
     </section>
 
+    <!-- Core Stack Ribbon -->
+    <div class="stack-ribbon" aria-label="Core engineering technologies">
+      <div class="ribbon-track" id="ribbonTrack"></div>
+    </div>
+
     <!-- 01 · Technical Skills -->
-    <section class="exec-sec reveal" id="skills" aria-labelledby="skillsHeading">
-      <div class="sec-head">
+    <section class="exec-sec" id="skills" aria-labelledby="skillsHeading">
+      <div class="sec-head reveal-head">
         <div>
           <span class="sec-num">01 / Technical Skills</span>
           <h2 id="skillsHeading">Core Engineering Capabilities</h2>
+          <p class="sec-sub">Select any skill chip to filter matching repositories in the Knowledge section below.</p>
         </div>
-        <span class="sec-meta" id="skillsMeta">5 Domains</span>
+        <span class="sec-meta" id="skillsMeta">5 Domains · 48 Tools</span>
       </div>
+
+      <div class="domain-meter reveal-head" id="domainMeter" aria-label="Tool distribution across domains"></div>
       <div class="skills-grid" id="execSkills"></div>
     </section>
 
     <!-- 02 · Projects Worked -->
-    <section class="exec-sec reveal" id="projects" aria-labelledby="projectsHeading">
-      <div class="sec-head">
+    <section class="exec-sec" id="projects" aria-labelledby="projectsHeading">
+      <div class="sec-head reveal-head">
         <div>
           <span class="sec-num">02 / Projects Worked</span>
           <h2 id="projectsHeading">Production Systems &amp; Builds</h2>
+          <p class="sec-sub">Inspect architecture flows and engineering trade-offs via <strong>Case Brief</strong> on any project.</p>
         </div>
-        <div class="filter-bar" id="projFilters" role="tablist" aria-label="Filter projects by domain"></div>
+        <div class="filter-bar" id="projFilters" role="tablist" aria-label="Filter projects by domain">
+          <span class="seg-glider" id="projGlider" aria-hidden="true"></span>
+        </div>
       </div>
       <div class="proj-grid" id="execProjects"></div>
     </section>
 
     <!-- 03 · Engineering Knowledge -->
-    <section class="exec-sec reveal" id="knowledge" aria-labelledby="knowledgeHeading">
-      <div class="sec-head">
+    <section class="exec-sec" id="knowledge" aria-labelledby="knowledgeHeading">
+      <div class="sec-head reveal-head">
         <div>
           <span class="sec-num">03 / Engineering Knowledge</span>
           <h2 id="knowledgeHeading">Repositories, Architecture &amp; Technical Q&amp;A</h2>
+          <p class="sec-sub">Deep technical notes grounded directly in inspected source trees and real system trade-offs.</p>
         </div>
-        <div class="know-jumps" aria-label="Knowledge subsections">
-          <a href="#know-repos">Repos (<span id="cntRepos">14</span>)</a>
-          <a href="#know-arch">Architecture (<span id="cntArch">6</span>)</a>
-          <a href="#know-qa">Q&amp;A (<span id="cntQa">8</span>)</a>
+        <div class="filter-bar know-tabs" id="knowTabs" role="tablist" aria-label="Switch knowledge view">
+          <span class="seg-glider" id="knowGlider" aria-hidden="true"></span>
+          <button type="button" role="tab" class="filter-btn" data-ktab="all" aria-selected="true">All</button>
+          <button type="button" role="tab" class="filter-btn" data-ktab="repos" aria-selected="false">Repos (<span id="cntRepos">14</span>)</button>
+          <button type="button" role="tab" class="filter-btn" data-ktab="arch" aria-selected="false">Architecture (<span id="cntArch">6</span>)</button>
+          <button type="button" role="tab" class="filter-btn" data-ktab="qa" aria-selected="false">Q&amp;A (<span id="cntQa">8</span>)</button>
         </div>
       </div>
 
-      <div class="sub-block" id="know-repos">
+      <div class="sub-block" id="know-repos" data-kpanel="repos">
         <div class="sub-head">
           <div>
             <h3>Verified Public Repositories</h3>
-            <p class="sub-desc">Grounded directly in inspected <code>github.com/Santo-Sandy</code> source trees and deployment configs.</p>
+            <p class="sub-desc">Source-verified catalog from <code>github.com/Santo-Sandy</code> · <span id="repoCountLabel">Showing 14 of 14</span></p>
           </div>
           <label class="search-wrap" aria-label="Filter repositories">
             <span class="sr-only">Search repositories</span>
-            <input type="search" id="repoSearch" placeholder="Filter by stack or keyword…" autocomplete="off" spellcheck="false"/>
+            <svg class="search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="repoSearch" placeholder="Search Go, Flutter, Java, SQL…" autocomplete="off" spellcheck="false"/>
+            <button type="button" class="search-clear" id="repoClear" aria-label="Clear repository search" hidden>×</button>
           </label>
         </div>
+        <div class="stack-chips" id="repoStackChips" aria-label="Quick repository stack filters"></div>
         <div class="repo-grid" id="execRepos"></div>
-        <p class="empty-msg" id="repoEmpty" hidden>No repositories match that filter. Clear the search box to view all entries.</p>
+        <p class="empty-msg" id="repoEmpty" hidden>No repositories match that filter. Clear the search or choose <strong>All</strong> to view all entries.</p>
       </div>
 
-      <div class="sub-block" id="know-arch">
+      <div class="sub-block" id="know-arch" data-kpanel="arch">
         <div class="sub-head">
           <div>
             <h3>Architecture Patterns &amp; Trade-Offs</h3>
@@ -125,12 +193,13 @@
         <div class="arch-grid" id="execArch"></div>
       </div>
 
-      <div class="sub-block" id="know-qa">
+      <div class="sub-block" id="know-qa" data-kpanel="qa">
         <div class="sub-head">
           <div>
             <h3>Technical Q&amp;A</h3>
-            <p class="sub-desc">Concise explanations of real engineering trade-offs encountered across shipped systems.</p>
+            <p class="sub-desc">Direct explanations of engineering trade-offs encountered across production codebases.</p>
           </div>
+          <button type="button" class="qa-all-btn" id="qaToggleAll">Expand All</button>
         </div>
         <div class="qa-list" id="execQa"></div>
       </div>
@@ -149,7 +218,34 @@
     </div>
   </footer>
 
-  <button type="button" class="to-top" id="toTopBtn" aria-label="Back to top" hidden>↑ Top</button>
+  <!-- Interactive Case-Study Slide-Over Drawer -->
+  <div class="drawer-scrim" id="caseDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <aside class="drawer-panel" id="drawerPanel">
+      <div class="drawer-head">
+        <div>
+          <span class="sec-num" id="drawerKicker">#01 · Project Brief</span>
+          <h3 id="drawerTitle">Project Title</h3>
+          <div class="drawer-role" id="drawerRole">Role</div>
+        </div>
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="Close case brief">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- Circular Progress Back-to-Top Button -->
+  <button type="button" class="to-top" id="toTopBtn" aria-label="Back to top" hidden>
+    <svg class="ring-svg" viewBox="0 0 40 40" aria-hidden="true">
+      <circle class="ring-track" cx="20" cy="20" r="17"/>
+      <circle class="ring-fill" id="ringFill" cx="20" cy="20" r="17"/>
+    </svg>
+    <svg class="ring-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <div class="exec-toast" id="execToast" role="status" aria-live="polite"></div>
 
   <script defer src="../../assets/portfolio-data.js"></script>
   <script defer src="app.js"></script>
