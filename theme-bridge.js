@@ -1,15 +1,15 @@
 /**
- * Shared Light/Dark theme, template-switching, and HR/Interview audience-mode
- * bridge loaded inside each template iframe so the host controls, each
- * template's own toggles, and interactive terminals stay synchronized.
+ * Shared Light/Dark theme and template-switching bridge loaded inside each
+ * template iframe so the host Themes picker, each template's own toggle, and
+ * interactive terminals stay synchronized.
  */
 (function (global) {
   const VALID_TEMPLATES = [
     'cyber', 'dossier', 'atelier', 'toon', 'scraper',
     'unix', 'blueprint', 'bento', 'zine',
     'clay', 'glass', 'neo', 'skeuo', 'liquid',
+    'executive',
   ];
-  const VALID_AUDIENCES = ['hr', 'interview'];
   const TEMPLATE_LABELS = {
     cyber:     'Cyber (Neon Obsidian / Alabaster)',
     dossier:   'Dossier (Swiss Monochrome / Oxblood)',
@@ -25,6 +25,7 @@
     neo:       'Neu (Tactile Hardware Neumorphism)',
     skeuo:     'Skeuo (Brushed Metal Skeuomorphism)',
     liquid:    'Liquid (Spatial Acrylic Morphism)',
+    executive: 'Executive (Skills, Projects & Knowledge)',
   };
 
   function isDarkNow() {
@@ -34,39 +35,10 @@
     return !document.documentElement.classList.contains('light');
   }
 
-  function currentAudience() {
-    const a = document.documentElement.getAttribute('data-audience');
-    if (VALID_AUDIENCES.includes(a)) return a;
-    try {
-      const q = new URLSearchParams(global.location.search).get('mode');
-      if (VALID_AUDIENCES.includes(q)) return q;
-      const saved = localStorage.getItem('portfolio_mode');
-      if (VALID_AUDIENCES.includes(saved)) return saved;
-    } catch (_) {}
-    return 'hr';
-  }
-
   function postTheme() {
     if (global.parent && global.parent !== global) {
       global.parent.postMessage({ type: 'portfolio:theme', dark: isDarkNow() }, '*');
     }
-  }
-
-  function postAudience(mode) {
-    if (global.parent && global.parent !== global) {
-      global.parent.postMessage({ type: 'portfolio:audience', mode }, '*');
-    }
-  }
-
-  function applyAudience(mode, notifyParent = false) {
-    const next = VALID_AUDIENCES.includes(String(mode || '').toLowerCase())
-      ? String(mode).toLowerCase()
-      : 'hr';
-    document.documentElement.setAttribute('data-audience', next);
-    try { localStorage.setItem('portfolio_mode', next); } catch (_) {}
-    document.dispatchEvent(new CustomEvent('portfolio:audience', { detail: { mode: next } }));
-    if (notifyParent) postAudience(next);
-    return next;
   }
 
   function applyTheme(wantDark) {
@@ -96,8 +68,7 @@
       global.parent.postMessage({ type: 'portfolio:set-template', template: clean }, '*');
     } else {
       const mode = isDarkNow() ? 'dark' : 'light';
-      const aud = currentAudience();
-      global.location.href = `../${clean}/index.html?theme=${mode}&mode=${aud}`;
+      global.location.href = `../${clean}/index.html?theme=${mode}`;
     }
     return true;
   }
@@ -111,22 +82,15 @@
     const arg = String(rawArg || '').trim().toLowerCase();
     const curMode = isDarkNow() ? 'dark' : 'light';
     const curTpl = currentTemplate();
-    const curAud = currentAudience();
 
     if (!arg || arg === 'status' || arg === 'list') {
       return {
         ok: true,
         text:
-          `Active template: ${curTpl} | Color: ${curMode} | Portfolio view: ${curAud.toUpperCase()}\n` +
+          `Active template: ${curTpl} | Color: ${curMode}\n` +
           `Color modes    : theme light | theme dark | theme toggle\n` +
-          `Portfolio view : theme hr | theme interview\n` +
           `Templates      : theme ${VALID_TEMPLATES.join(' | ')}`,
       };
-    }
-
-    if (arg === 'hr' || arg === 'interview') {
-      applyAudience(arg, true);
-      return { ok: true, text: `Switched portfolio view to ${arg === 'hr' ? 'HR / Recruiter' : 'Technical Interview'} mode.` };
     }
 
     if (arg === 'light' || arg === 'dark' || arg === 'toggle') {
@@ -143,25 +107,14 @@
 
     return {
       ok: false,
-      text: `Unknown option "${arg}". Try: light, dark, toggle, hr, interview, ${VALID_TEMPLATES.join(', ')}.`,
+      text: `Unknown option "${arg}". Try: light, dark, toggle, ${VALID_TEMPLATES.join(', ')}.`,
     };
   }
 
-  // Apply initial audience synchronously so CSS hides the inactive mode immediately
-  applyAudience(currentAudience(), false);
-
   global.PortfolioThemeBridge = {
     VALID_TEMPLATES,
-    VALID_AUDIENCES,
     TEMPLATE_LABELS,
     isDark: isDarkNow,
-    getAudience: currentAudience,
-    setAudience(mode) {
-      const m = String(mode || '').toLowerCase();
-      if (m === 'toggle') return applyAudience(currentAudience() === 'hr' ? 'interview' : 'hr', true);
-      if (VALID_AUDIENCES.includes(m)) return applyAudience(m, true);
-      return currentAudience();
-    },
     currentTemplate,
     setTheme(mode) {
       const m = String(mode || '').toLowerCase();
@@ -189,21 +142,16 @@
   global.addEventListener('message', (e) => {
     if (!e.data) return;
     if (e.data.type === 'portfolio:set-theme') applyTheme(Boolean(e.data.dark));
-    if (e.data.type === 'portfolio:set-audience') applyAudience(e.data.mode, false);
   });
 
   if (document.readyState === 'complete') {
     postTheme();
-    postAudience(currentAudience());
   } else {
     global.addEventListener('load', () => {
       postTheme();
       const params = new URLSearchParams(global.location.search);
       const paramTheme = params.get('theme');
       if (paramTheme === 'dark' || paramTheme === 'light') applyTheme(paramTheme === 'dark');
-      const paramMode = params.get('mode');
-      if (VALID_AUDIENCES.includes(paramMode)) applyAudience(paramMode, false);
-      postAudience(currentAudience());
     }, { once: true });
   }
 })(window);

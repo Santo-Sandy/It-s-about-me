@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Santo | Software Engineer Portfolio</title>
-  <meta name="description" content="Multi-template portfolio of Santhosh G (Santo) — Software Engineer at Kriyatec. Switch between 14 distinct designs including Claymorphism, Glassmorphism, Neumorphism, Skeuomorphism, and Liquid Acrylic with interactive backend labs."/>
+  <meta name="description" content="Multi-template portfolio of Santhosh G (Santo) — Software Engineer at Kriyatec. Switch between 15 distinct designs including the focused Executive portfolio, Claymorphism, Glassmorphism, Neumorphism, Skeuomorphism, and Liquid Acrylic."/>
   <link rel="icon" type="image/png" href="assets/logo.png"/>
   <script>
     (function () {
@@ -12,19 +12,16 @@
         var valid = {
           cyber: 1, dossier: 1, atelier: 1, toon: 1, scraper: 1,
           unix: 1, blueprint: 1, bento: 1, zine: 1,
-          clay: 1, glass: 1, neo: 1, skeuo: 1, liquid: 1
+          clay: 1, glass: 1, neo: 1, skeuo: 1, liquid: 1,
+          executive: 1
         };
         var qt = new URLSearchParams(window.location.search).get('template');
         var st = localStorage.getItem('portfolio_template');
         var tpl = valid[qt] ? qt : valid[st] ? st : 'cyber';
         var th = localStorage.getItem('portfolio_theme');
         var dark = th ? th === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var qm = new URLSearchParams(window.location.search).get('mode');
-        var sm = localStorage.getItem('portfolio_mode');
-        var mode = (qm === 'hr' || qm === 'interview') ? qm : (sm === 'hr' || sm === 'interview') ? sm : 'hr';
         document.documentElement.setAttribute('data-template', tpl);
         document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-audience', mode);
       } catch (_) {}
     })();
   </script>
@@ -41,7 +38,7 @@
     allow="clipboard-write"
   ></iframe>
 
-  <!-- Separate On-Demand Theme Trigger + Dedicated HR / Interview Switch -->
+  <!-- Compact On-Demand Theme Trigger -->
   <div class="host-controls" id="hostControls">
     <button
       type="button"
@@ -50,17 +47,12 @@
       aria-haspopup="dialog"
       aria-expanded="false"
       aria-controls="themePopover"
-      title="Choose portfolio visual theme (Alt+M)"
+      title="Choose portfolio theme (Alt+M)"
     >
       <img src="assets/logo.png" alt="" class="launcher-logo" width="22" height="22"/>
       <span class="launcher-label">Themes</span>
       <span class="launcher-active" id="launcherActive">Cyber</span>
     </button>
-
-    <div class="audience-switch" id="audienceSwitch" role="group" aria-label="Portfolio audience view">
-      <button type="button" class="aud-btn" id="audHrBtn" data-audience-btn="hr" aria-pressed="true" title="HR / Recruiter Portfolio View (Alt+H)">HR</button>
-      <button type="button" class="aud-btn" id="audIntBtn" data-audience-btn="interview" aria-pressed="false" title="Technical Interview Portfolio View (Alt+I)">Interview</button>
-    </div>
   </div>
 
   <!-- Hidden-by-Default Popover Picker (Opens only when user clicks Themes) -->
@@ -70,7 +62,7 @@
         <img src="assets/logo.png" alt="" width="24" height="24" class="popover-logo"/>
         <div>
           <div class="popover-title">Portfolio Themes</div>
-          <div class="popover-sub">14 layouts · Alt+1–9 · theme &lt;name&gt;</div>
+          <div class="popover-sub">15 layouts · Alt+1–9 · theme &lt;name&gt;</div>
         </div>
       </div>
       <div class="popover-head-actions">
@@ -143,6 +135,10 @@
       <button type="button" class="dock-tpl-btn" data-tpl="liquid" aria-pressed="false" title="Liquid (theme liquid)">
         <span class="dock-dot liquid" aria-hidden="true"></span>
         <span class="tpl-meta"><strong>Liquid</strong><small>Spatial Acrylic</small></span>
+      </button>
+      <button type="button" class="dock-tpl-btn" data-tpl="executive" aria-pressed="false" title="Executive (theme executive)">
+        <span class="dock-dot executive" aria-hidden="true"></span>
+        <span class="tpl-meta"><strong>Executive</strong><small>Skills &amp; Work</small></span>
       </button>
     </div>
   </div>

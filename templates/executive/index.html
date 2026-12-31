@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Santhosh G — Software Engineer | Executive Portfolio</title>
+  <meta name="description" content="Focused professional portfolio of Santhosh G — Software Engineer showcasing verified technical skills, shipped projects, and engineering knowledge."/>
+  <meta name="theme-color" content="#f8fafc"/>
+  <link rel="icon" type="image/png" href="../../assets/logo.png"/>
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get('theme');
+        var s = localStorage.getItem('executive_theme') || localStorage.getItem('portfolio_theme');
+        var mode = (q === 'dark' || q === 'light') ? q : (s === 'dark' || s === 'light') ? s : 'light';
+        document.documentElement.setAttribute('data-theme', mode);
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <a class="skip-link" href="#skills">Skip to skills</a>
+  <div class="read-bar" id="readBar" aria-hidden="true"></div>
+
+  <header class="exec-nav" role="banner">
+    <div class="exec-wrap nav-inner">
+      <a class="brand" href="#top">
+        <img src="../../assets/logo-badge.png" alt="" width="28" height="28"/>
+        <span>Santhosh G</span>
+      </a>
+      <nav class="nav-links" aria-label="Portfolio sections">
+        <a href="#skills" data-nav="skills">Skills</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#knowledge" data-nav="knowledge">Knowledge</a>
+      </nav>
+      <button type="button" class="mode-toggle" id="themeToggle" data-theme-toggle aria-pressed="false" aria-label="Switch to Dark theme">
+        <span class="mode-dot" aria-hidden="true"></span>
+        <span data-theme-label>Light</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="exec-wrap">
+    <!-- Minimal Identity Masthead -->
+    <section class="identity reveal" aria-label="Portfolio owner">
+      <div class="id-main">
+        <img class="id-photo" src="../../assets/portraits/executive.jpg" alt="Santhosh G studio portrait" width="88" height="88"/>
+        <div class="id-copy">
+          <span class="eyebrow">Professional Portfolio · Software Engineering</span>
+          <h1>Santhosh G</h1>
+          <p class="id-role">Software Engineer · Flutter, Angular 21, Go 1.24, Spring Boot 3.3 (Java 21), PostgreSQL &amp; Redis</p>
+        </div>
+      </div>
+      <div class="id-index" aria-label="Content overview">
+        <a href="#skills" class="idx-pill"><strong id="cntSkills">5</strong><span>Skill Domains</span></a>
+        <a href="#projects" class="idx-pill"><strong id="cntProjects">8</strong><span>Projects Worked</span></a>
+        <a href="#knowledge" class="idx-pill"><strong id="cntKnowledge">28</strong><span>Knowledge Entries</span></a>
+      </div>
+    </section>
+
+    <!-- 01 · Technical Skills -->
+    <section class="exec-sec reveal" id="skills" aria-labelledby="skillsHeading">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">01 / Technical Skills</span>
+          <h2 id="skillsHeading">Core Engineering Capabilities</h2>
+        </div>
+        <span class="sec-meta" id="skillsMeta">5 Domains</span>
+      </div>
+      <div class="skills-grid" id="execSkills"></div>
+    </section>
+
+    <!-- 02 · Projects Worked -->
+    <section class="exec-sec reveal" id="projects" aria-labelledby="projectsHeading">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">02 / Projects Worked</span>
+          <h2 id="projectsHeading">Production Systems &amp; Builds</h2>
+        </div>
+        <div class="filter-bar" id="projFilters" role="tablist" aria-label="Filter projects by domain"></div>
+      </div>
+      <div class="proj-grid" id="execProjects"></div>
+    </section>
+
+    <!-- 03 · Engineering Knowledge -->
+    <section class="exec-sec reveal" id="knowledge" aria-labelledby="knowledgeHeading">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">03 / Engineering Knowledge</span>
+          <h2 id="knowledgeHeading">Repositories, Architecture &amp; Technical Q&amp;A</h2>
+        </div>
+        <div class="know-jumps" aria-label="Knowledge subsections">
+          <a href="#know-repos">Repos (<span id="cntRepos">14</span>)</a>
+          <a href="#know-arch">Architecture (<span id="cntArch">6</span>)</a>
+          <a href="#know-qa">Q&amp;A (<span id="cntQa">8</span>)</a>
+        </div>
+      </div>
+
+      <div class="sub-block" id="know-repos">
+        <div class="sub-head">
+          <div>
+            <h3>Verified Public Repositories</h3>
+            <p class="sub-desc">Grounded directly in inspected <code>github.com/Santo-Sandy</code> source trees and deployment configs.</p>
+          </div>
+          <label class="search-wrap" aria-label="Filter repositories">
+            <span class="sr-only">Search repositories</span>
+            <input type="search" id="repoSearch" placeholder="Filter by stack or keyword…" autocomplete="off" spellcheck="false"/>
+          </label>
+        </div>
+        <div class="repo-grid" id="execRepos"></div>
+        <p class="empty-msg" id="repoEmpty" hidden>No repositories match that filter. Clear the search box to view all entries.</p>
+      </div>
+
+      <div class="sub-block" id="know-arch">
+        <div class="sub-head">
+          <div>
+            <h3>Architecture Patterns &amp; Trade-Offs</h3>
+            <p class="sub-desc">Concrete design decisions across concurrency, offline-first sync, relational indexing, and security rules.</p>
+          </div>
+        </div>
+        <div class="arch-grid" id="execArch"></div>
+      </div>
+
+      <div class="sub-block" id="know-qa">
+        <div class="sub-head">
+          <div>
+            <h3>Technical Q&amp;A</h3>
+            <p class="sub-desc">Concise explanations of real engineering trade-offs encountered across shipped systems.</p>
+          </div>
+        </div>
+        <div class="qa-list" id="execQa"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="exec-footer">
+    <div class="exec-wrap footer-inner">
+      <span>Santhosh G — Software Engineer</span>
+      <div class="footer-links">
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#knowledge">Knowledge</a>
+        <a href="https://github.com/Santo-Sandy" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="to-top" id="toTopBtn" aria-label="Back to top" hidden>↑ Top</button>
+
+  <script defer src="../../assets/portfolio-data.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="../../theme-bridge.js"></script>
+  <script defer src="../../assets/guard.js"></script>
+</body>
+</html>

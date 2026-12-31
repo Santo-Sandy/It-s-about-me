@@ -1,7 +1,7 @@
 /**
- * Renders the complete HR & Interview portfolio dossier inside any container
- * marked [data-santo-details] (compact & morphism templates) and renders the
- * focused HR Snapshot / Deep Engineering Knowledge panel inside
+ * Renders the complete portfolio dossier inside [data-santo-details]
+ * (compact & morphism templates) and renders the verified GitHub repository
+ * index, architecture deep dives, and technical Q&A inside
  * [data-santo-knowledge] (cyber, dossier, atelier, toon, scraper).
  */
 (function () {
@@ -50,52 +50,19 @@
       .join('');
 
     return (
-      `<section class="sd-panel" id="details-repos" data-interview-only>` +
-      `  <div class="sd-head"><div><span class="sd-kicker">Interview Deep Dive · Verified GitHub</span><h2>Repository Architecture Index (${(D.githubRepos || []).length} Public Repos)</h2></div><span class="sd-period">github.com/Santo-Sandy</span></div>` +
+      `<section class="sd-panel" id="details-repos">` +
+      `  <div class="sd-head"><div><span class="sd-kicker">Verified GitHub</span><h2>Repository Architecture Index (${(D.githubRepos || []).length} Public Repos)</h2></div><span class="sd-period">github.com/Santo-Sandy</span></div>` +
       `  <div class="sd-repo-grid">${repoHtml}</div>` +
       `</section>` +
-      `<section class="sd-panel" id="details-architecture" data-interview-only>` +
-      `  <div class="sd-head"><div><span class="sd-kicker">Interview Deep Dive · System Design</span><h2>Architecture Patterns &amp; Trade-Offs</h2></div><span class="sd-period">6 Deep Dives</span></div>` +
+      `<section class="sd-panel" id="details-architecture">` +
+      `  <div class="sd-head"><div><span class="sd-kicker">System Design</span><h2>Architecture Patterns &amp; Trade-Offs</h2></div><span class="sd-period">${(D.architectureDeepDives || []).length} Deep Dives</span></div>` +
       `  <div class="sd-arch-grid">${archHtml}</div>` +
       `</section>` +
-      `<section class="sd-panel" id="details-qa" data-interview-only>` +
-      `  <div class="sd-head"><div><span class="sd-kicker">Interview Deep Dive · Technical Q&amp;A</span><h2>Engineering Decisions &amp; Discussion Prompts</h2></div><span class="sd-period">${(D.interviewQA || []).length} Topics</span></div>` +
+      `<section class="sd-panel" id="details-qa">` +
+      `  <div class="sd-head"><div><span class="sd-kicker">Technical Q&amp;A</span><h2>Engineering Decisions &amp; Discussion Prompts</h2></div><span class="sd-period">${(D.interviewQA || []).length} Topics</span></div>` +
       `  <div class="sd-qa-list">${qaHtml}</div>` +
       `</section>`
     );
-  }
-
-  function buildHrBannerAndStrengths(D) {
-    const p = D.profile;
-    const hr = D.hrSnapshot || { notice: p.availability, focus: [], strengths: [] };
-    const cards = (hr.strengths || [])
-      .map((s) => `<div class="sd-hr-card"><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div>`)
-      .join('');
-
-    return (
-      `<div class="sd-mode-banner" data-hr-only>` +
-      `  <div><span class="sd-kicker">HR &amp; Recruiter View</span><h3>${esc(hr.notice)}</h3><p>${esc(p.hrPitch)}</p></div>` +
-      `  <button type="button" class="sd-mode-cta" data-switch-audience="interview">Open Interview Mode →</button>` +
-      `</div>` +
-      `<div class="sd-mode-banner" data-interview-only>` +
-      `  <div><span class="sd-kicker">Technical Interview View</span><h3>Architecture deep dives, verified GitHub repos &amp; interactive labs active</h3><p>Includes 14 inspected public repositories (Go 1.24, Spring Boot 3.3 / Java 21, Flutter, Angular 21), system design trade-offs, live labs, and technical Q&amp;A.</p></div>` +
-      `  <button type="button" class="sd-mode-cta" data-switch-audience="hr">Switch to HR View →</button>` +
-      `</div>` +
-      `<section class="sd-panel" data-hr-only>` +
-      `  <div class="sd-head"><div><span class="sd-kicker">Hiring Snapshot</span><h2>Why Teams Hire ${esc(p.shortName)}</h2></div><span class="sd-period">${esc(p.role)}</span></div>` +
-      `  <div class="sd-tags">${(hr.focus || []).map((f) => `<span class="sd-tag">${esc(f)}</span>`).join('')}</div>` +
-      `  <div class="sd-hr-grid">${cards}</div>` +
-      `</section>`
-    );
-  }
-
-  function wireSwitchButtons(rootEl) {
-    rootEl.querySelectorAll('[data-switch-audience]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const mode = btn.getAttribute('data-switch-audience');
-        window.PortfolioThemeBridge?.setAudience(mode);
-      });
-    });
   }
 
   function renderDetails(mount) {
@@ -168,7 +135,6 @@
 
     mount.classList.add('sd-suite');
     mount.innerHTML =
-      buildHrBannerAndStrengths(D) +
       `<section class="sd-panel" id="details-about">` +
       `  <div class="sd-head"><div><span class="sd-kicker">01 · Profile &amp; Impact</span><h2>${esc(p.fullName)} (${esc(p.shortName)}) — ${esc(p.role)}</h2></div><span class="sd-period">${esc(p.availability)}</span></div>` +
       `  <p class="sd-summary">${esc(p.summary)}</p>` +
@@ -203,15 +169,13 @@
       `    <div class="sd-contact-item"><span>Location</span><strong>${esc(p.location)}</strong></div>` +
       `  </div>` +
       `</section>`;
-    wireSwitchButtons(mount);
   }
 
   function renderKnowledgeOnly(mount) {
     const D = window.SANTO_DATA;
     if (!D || !mount) return;
     mount.classList.add('sd-suite', 'sd-knowledge-wrap');
-    mount.innerHTML = buildHrBannerAndStrengths(D) + buildDeepKnowledgeHtml(D);
-    wireSwitchButtons(mount);
+    mount.innerHTML = buildDeepKnowledgeHtml(D);
   }
 
   function boot() {

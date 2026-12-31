@@ -8,7 +8,6 @@
   <link rel="icon" type="image/png" href="../../assets/logo.png"/>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="../../assets/details-section.css"/>
-  <link rel="stylesheet" href="../../assets/audience-mode.css"/>
   <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
@@ -63,25 +62,14 @@
       </div>
     </section>
 
-    <!-- Window 2: HR Summary (HR mode) / ACID Transaction Isolation Lab (Interview mode) -->
+    <!-- Window 2: Backend Proving Lab — ACID Transaction Isolation -->
     <section class="g-win" data-win="acid" style="left: 33%; top: 7%; width: 610px;">
       <div class="win-bar" data-drag>
         <div class="dots"><i class="r"></i><i class="y"></i><i class="g"></i></div>
-        <span data-hr-only>hr-summary.app · recruiter brief</span>
-        <span data-interview-only>acid-isolation-lab.sql · backend proof</span>
+        <span>acid-isolation-lab.sql · backend proof</span>
         <span class="win-hint">drag</span>
       </div>
-      <div class="win-body hr-slot-card" data-hr-only>
-        <h3>Available Software Engineer · Full-Stack, Mobile &amp; Backend</h3>
-        <p>Full-time Software Engineer at Kriyatec delivering reliable Flutter apps, Angular 21 consoles, Go 1.24 &amp; Spring Boot 3.3 (Java 21) backends across 20+ public GitHub repositories.</p>
-        <div class="hr-slot-stats">
-          <div><strong>+45%</strong><span>Throughput</span></div>
-          <div><strong>-35%</strong><span>Payload</span></div>
-          <div><strong>99.9%</strong><span>Uptime</span></div>
-        </div>
-        <p style="font-size:0.78rem;">Switch to <strong>Interview</strong> mode in the bottom bar to unlock the interactive ACID Isolation Lab, 14 GitHub repo deep dives &amp; Q&amp;A.</p>
-      </div>
-      <div class="win-body" data-interview-only>
+      <div class="win-body">
         <div class="acid-controls">
           <label>Isolation Level
             <select id="acidLevel" class="glass-select">

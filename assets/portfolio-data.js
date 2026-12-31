@@ -1,7 +1,7 @@
 /**
- * Canonical portfolio dataset shared across templates so HR and Interview modes
- * stay accurate, grounded in verified GitHub repositories, and consistently
- * scoped to Santhosh G (Santo) — Software Engineer.
+ * Canonical portfolio dataset shared across templates so every layout stays
+ * accurate, grounded in verified GitHub repositories, and consistently scoped
+ * to Santhosh G (Santo) — Software Engineer.
  */
 (function (global) {
   global.SANTO_DATA = {
@@ -21,18 +21,6 @@
       availability: 'Open to Full-Stack, Flutter Mobile & Backend Engineer roles',
       summary:
         'Software Engineer at Kriyatec with an M.Sc. in Computer Science (84%). I ship production mobile, web, and backend systems across Flutter, Angular 21, Go (Fiber / pgx), Spring Boot 3.3 (Java 21 Virtual Threads), Node.js, .NET Core, PostgreSQL, MongoDB, and Redis — focused on offline-first sync, RBAC API gateways, query tuning (+45% throughput), and lean REST contracts (-35% payload).',
-      hrPitch:
-        'Product-minded Software Engineer delivering reliable web, mobile, and backend software from requirement to release. Proven measurable outcomes at Kriyatec (+45% API throughput, -35% payload overhead, 99.9% uptime) backed by an M.Sc. in Computer Science (84%) and state-level engineering awards.',
-    },
-
-    hrSnapshot: {
-      notice: 'Available for Software Engineer opportunities · Immediate / Notice-negotiable',
-      focus: ['Full-Stack Delivery', 'Flutter Mobile Apps', 'Go & Java Backends', 'SQL Performance'],
-      strengths: [
-        { title: 'End-to-End Ownership', text: 'Delivers features across Flutter mobile apps, Angular 21 dashboards, REST/microservice APIs, and SQL databases with minimal handoff friction.' },
-        { title: 'Measurable Business Impact', text: 'Improved query and service throughput by 45%, trimmed API payload sizes by 35%, and maintained 99.9% uptime on mission-critical field platforms.' },
-        { title: 'Fast Root-Cause Execution', text: '1st Place Inter-College Code Debugging winner — resolves production defects systematically across client state, build tooling, and database layers.' },
-      ],
     },
 
     highlights: [
@@ -205,7 +193,7 @@
       },
     ],
 
-    /* Verified GitHub repository deep-dive catalog (Interview Mode) */
+    /* Verified GitHub repository deep-dive catalog */
     githubRepos: [
       {
         name: 'App_Hub',

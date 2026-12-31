@@ -8,7 +8,6 @@
   <link rel="icon" type="image/png" href="../../assets/logo.png"/>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="../../assets/details-section.css"/>
-  <link rel="stylesheet" href="../../assets/audience-mode.css"/>
   <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
@@ -41,23 +40,8 @@
       </div>
     </section>
 
-    <!-- Pane 2 (HR Mode): Recruiter Summary -->
-    <section class="pane p-lab" data-hr-only>
-      <div class="p-head"><span>pane 02 · hr summary &amp; outcomes</span><span>AVAILABLE</span></div>
-      <div class="hr-slot-card" style="padding:0.8rem;">
-        <h3>End-to-end Software Engineer</h3>
-        <p>Ships production Flutter mobile apps, Angular 21 consoles, Go microservices, and Spring Boot 3.3 (Java 21) backends with measurable speed and reliability gains.</p>
-        <div class="hr-slot-stats">
-          <div><strong>+45%</strong><span>Throughput</span></div>
-          <div><strong>-35%</strong><span>Payload</span></div>
-          <div><strong>99.9%</strong><span>Uptime</span></div>
-        </div>
-        <p style="font-size:0.74rem;color:var(--muted);">Switch to <strong>Interview</strong> mode in the bottom bar for live webhook/DLQ lab, 14 GitHub repo deep dives &amp; Q&amp;A.</p>
-      </div>
-    </section>
-
-    <!-- Pane 2 (Interview Mode): Idempotent Webhook & Dead-Letter Queue Backend Lab -->
-    <section class="pane p-lab" data-interview-only>
+    <!-- Pane 2: Idempotent Webhook & Dead-Letter Queue Backend Lab -->
+    <section class="pane p-lab">
       <div class="p-head"><span>pane 02 · backend proof: idempotency &amp; dlq worker</span><span id="uxStat">READY</span></div>
       <div class="lab-btns">
         <button type="button" class="wm-btn" id="uxSendNew">POST /webhook (New Key)</button>
