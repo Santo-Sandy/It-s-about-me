@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Santhosh G — Software Engineer | Executive Portfolio</title>
-  <meta name="description" content="Clear, visual executive portfolio of Santhosh G — Software Engineer showcasing skills, projects built, and system design knowledge."/>
+  <meta name="description" content="Clear, visual executive portfolio of Santhosh G — Software Engineer showcasing skills, projects built, and engineering knowledge."/>
   <meta name="theme-color" content="#f5f8fc"/>
   <link rel="icon" type="image/png" href="../../assets/logo.png"/>
   <script>
@@ -26,8 +26,8 @@
   <a class="skip-link" href="#skills">Skip to skills</a>
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-grid"></div>
-    <div class="ambient-orb orb-a"></div>
-    <div class="ambient-orb orb-b"></div>
+    <div class="ambient-orb orb-a" id="orbA"></div>
+    <div class="ambient-orb orb-b" id="orbB"></div>
   </div>
   <div class="read-bar" id="readBar" aria-hidden="true"></div>
 
@@ -66,10 +66,10 @@
         </div>
         <h1 class="hero-title hero-in" style="--hi:1;">
           Santhosh G<br/>
-          <em>Simple, reliable software.</em>
+          <em>Building <span class="word-rotator" id="wordRotator">mobile apps.</span></em>
         </h1>
         <p class="hero-lead hero-in" style="--hi:2;">
-          I build mobile apps, clean web dashboards, and fast backend APIs — easy to use, simple to scale.
+          Clean apps, clear dashboards, and fast backend APIs — built simply to last.
         </p>
         <div class="hero-actions hero-in" style="--hi:3;">
           <a href="#projects" class="btn-primary">
@@ -106,7 +106,7 @@
         </div>
       </div>
 
-      <div class="hero-stage hero-in" style="--hi:2;">
+      <div class="hero-stage hero-in" id="heroStage" style="--hi:2;">
         <div class="orbit-badges" id="orbitBadges" aria-hidden="true"></div>
         <figure class="hero-portrait-card">
           <span class="tick tl" aria-hidden="true"></span>
@@ -135,6 +135,31 @@
       <div class="ribbon-track" id="ribbonTrack"></div>
     </div>
 
+    <!-- 3-Pillar At-a-Glance Strip -->
+    <section class="pillars-strip reveal-head" aria-label="What I build at a glance">
+      <a href="#projects" class="pillar-card spot-card" data-pillar-filter="Mobile">
+        <span class="pillar-ico blue" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/></svg></span>
+        <div>
+          <strong>01 · Mobile Apps</strong>
+          <span>Flutter apps that work offline too.</span>
+        </div>
+      </a>
+      <a href="#projects" class="pillar-card spot-card" data-pillar-filter="Web">
+        <span class="pillar-ico indigo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M7 14l2 2 4-4"/></svg></span>
+        <div>
+          <strong>02 · Web Portals</strong>
+          <span>Fast Angular dashboards and charts.</span>
+        </div>
+      </a>
+      <a href="#projects" class="pillar-card spot-card" data-pillar-filter="Backend">
+        <span class="pillar-ico teal" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></span>
+        <div>
+          <strong>03 · Fast APIs</strong>
+          <span>Go, Java 21, SQL &amp; Redis backends.</span>
+        </div>
+      </a>
+    </section>
+
     <!-- 01 · Skills -->
     <section class="exec-sec" id="skills" aria-labelledby="skillsHeading">
       <div class="sec-head reveal-head">
@@ -143,14 +168,37 @@
           <div>
             <span class="sec-num">01 / Skills</span>
             <h2 id="skillsHeading">What I Work With</h2>
-            <p class="sec-sub">Tap any tool below to jump straight to matching code repositories.</p>
+            <p class="sec-sub">Switch between grouped areas or the big logo wall. Tap any icon to find matching repos.</p>
           </div>
         </div>
-        <span class="sec-meta" id="skillsMeta">5 Areas</span>
+        <div class="filter-bar" id="skillViewTabs" role="tablist" aria-label="Skills display view">
+          <span class="seg-glider" id="skillGlider" aria-hidden="true"></span>
+          <button type="button" role="tab" class="filter-btn" data-sview="areas" aria-selected="true">By Area</button>
+          <button type="button" role="tab" class="filter-btn" data-sview="logos" aria-selected="false">Logo Wall</button>
+        </div>
       </div>
 
-      <div class="domain-meter reveal-head" id="domainMeter" aria-label="Tools across skill areas"></div>
-      <div class="skills-grid" id="execSkills"></div>
+      <!-- Illustrated End-to-End Workbench Banner -->
+      <div class="visual-banner reveal-head">
+        <div class="vb-copy">
+          <span class="vb-tag">FULL STACK AT A GLANCE</span>
+          <h3>From phone screen to database</h3>
+          <p>One clean flow connecting mobile apps, web dashboards, API servers, and safe storage.</p>
+          <div class="vb-flow" id="vbFlow"></div>
+        </div>
+        <div class="vb-art shimmer-wrap">
+          <img src="images/skill-overview.jpg" alt="Smartphone, web dashboard, API servers, and database diagram" loading="lazy"/>
+        </div>
+      </div>
+
+      <div id="skillAreasPane">
+        <div class="domain-meter reveal-head" id="domainMeter" aria-label="Tools across skill areas"></div>
+        <div class="skills-grid" id="execSkills"></div>
+      </div>
+
+      <div id="skillLogosPane" hidden>
+        <div class="logo-wall" id="logoWall"></div>
+      </div>
     </section>
 
     <!-- 02 · Projects Worked -->
@@ -161,7 +209,7 @@
           <div>
             <span class="sec-num">02 / Projects Worked</span>
             <h2 id="projectsHeading">Things I've Built</h2>
-            <p class="sec-sub">Each card shows the visual flow and key result. Click <strong>Read More</strong> for details.</p>
+            <p class="sec-sub">Clear visual cards showing what each project does, how it flows, and the result.</p>
           </div>
         </div>
         <div class="filter-bar" id="projFilters" role="tablist" aria-label="Filter projects">
@@ -179,7 +227,7 @@
           <div>
             <span class="sec-num">03 / Knowledge</span>
             <h2 id="knowledgeHeading">Code, Design &amp; Answers</h2>
-            <p class="sec-sub">Browse open repositories, simple system patterns, and common technical questions.</p>
+            <p class="sec-sub">Explore public repositories, visual design patterns, and quick technical answers.</p>
           </div>
         </div>
         <div class="filter-bar know-tabs" id="knowTabs" role="tablist" aria-label="Switch knowledge view">
@@ -191,12 +239,21 @@
         </div>
       </div>
 
+      <!-- Open Source Repositories -->
       <div class="sub-block" id="know-repos" data-kpanel="repos">
-        <div class="sub-head">
-          <div>
-            <h3>Open Source Repositories</h3>
-            <p class="sub-desc">From <code>github.com/Santo-Sandy</code> · <span id="repoCountLabel">Showing 14 of 14</span></p>
+        <div class="visual-banner compact reveal-head">
+          <div class="vb-copy">
+            <span class="vb-tag">OPEN SOURCE CODE</span>
+            <h3>Verified Public Repositories</h3>
+            <p>Browse real projects on <code>github.com/Santo-Sandy</code> — <strong id="repoCountLabel">Showing 14 of 14</strong>.</p>
           </div>
+          <div class="vb-art shimmer-wrap">
+            <img src="images/knowledge-repos.jpg" alt="Modular code repository tree illustration" loading="lazy"/>
+          </div>
+        </div>
+
+        <div class="repo-controls">
+          <div class="stack-chips" id="repoStackChips" aria-label="Quick stack filters"></div>
           <label class="search-wrap" aria-label="Search repositories">
             <span class="sr-only">Search repositories</span>
             <svg class="search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -204,29 +261,42 @@
             <button type="button" class="search-clear" id="repoClear" aria-label="Clear search" hidden>×</button>
           </label>
         </div>
-        <div class="stack-chips" id="repoStackChips" aria-label="Quick stack filters"></div>
+
         <div class="repo-grid" id="execRepos"></div>
         <p class="empty-msg" id="repoEmpty" hidden>No matching repositories found. Clear search or pick <strong>All</strong>.</p>
       </div>
 
+      <!-- Design Patterns -->
       <div class="sub-block" id="know-arch" data-kpanel="arch">
         <div class="sub-head">
           <div>
             <h3>How I Design Systems</h3>
-            <p class="sub-desc">Six simple engineering patterns I apply across real projects.</p>
+            <p class="sub-desc">Six simple engineering patterns behind reliable apps and APIs.</p>
           </div>
+        </div>
+        <div class="pattern-hero-row reveal-head">
+          <figure class="pat-art-card spot-card">
+            <div class="pat-img shimmer-wrap"><img src="images/pattern-api.jpg" alt="Secure API gateway routing to balanced services" loading="lazy"/></div>
+            <figcaption><strong>Safe, Fast APIs</strong><span>Check input once, cache hot reads, protect every route.</span></figcaption>
+          </figure>
+          <figure class="pat-art-card spot-card">
+            <div class="pat-img shimmer-wrap"><img src="images/pattern-offline.jpg" alt="Phone local queue syncing safely to cloud hub" loading="lazy"/></div>
+            <figcaption><strong>Offline-Safe Mobile</strong><span>Save locally first, sync smoothly when signal returns.</span></figcaption>
+          </figure>
         </div>
         <div class="arch-grid" id="execArch"></div>
       </div>
 
+      <!-- Quick Q&A -->
       <div class="sub-block" id="know-qa" data-kpanel="qa">
         <div class="sub-head">
           <div>
             <h3>Quick Technical Q&amp;A</h3>
-            <p class="sub-desc">Clear, short answers to common system and code questions.</p>
+            <p class="sub-desc">Filter by topic for fast, simple answers.</p>
           </div>
           <button type="button" class="qa-all-btn" id="qaToggleAll">Expand All</button>
         </div>
+        <div class="stack-chips" id="qaTopicChips" aria-label="Filter Q&A by topic"></div>
         <div class="qa-list" id="execQa"></div>
       </div>
     </section>
@@ -263,6 +333,13 @@
       </div>
       <div class="drawer-body" id="drawerBody"></div>
     </aside>
+  </div>
+
+  <!-- Full-size Artwork Lightbox -->
+  <div class="lightbox" id="imgLightbox" role="dialog" aria-modal="true" aria-label="Artwork preview" hidden>
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close image preview">×</button>
+    <img id="lbImg" alt=""/>
+    <p id="lbCap"></p>
   </div>
 
   <!-- Circular Progress Back-to-Top Button -->

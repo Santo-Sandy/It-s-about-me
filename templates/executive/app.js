@@ -8,11 +8,12 @@
       .replace(/"/g, '&quot;');
 
   const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const canTilt = !prefersReduced && window.matchMedia?.('(pointer: fine)').matches;
 
-  /* Clean inline SVG brand/technology marks (sharp offline, theme-safe) */
-  function techLogo(label) {
+  /* Expanded inline SVG brand & engineering icon library (100% offline-safe) */
+  function techLogo(label, big = false) {
     const k = String(label || '').toLowerCase();
-    let svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
+    let svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
     if (k.includes('flutter')) {
       svg = '<svg viewBox="0 0 24 24"><path d="M14.3 2 3 13.3l3.5 3.5L21.3 2h-7z" fill="#38bdf8"/><path d="M14.2 11.4 8.2 17.4l3.5 3.5 2.5-2.5L21.2 11.4h-7z" fill="#0284c7"/><path d="M11.7 20.9 14.2 23.4h7l-6-6-3.5 3.5z" fill="#1e3a8a"/></svg>';
     } else if (k.includes('dart')) {
@@ -27,14 +28,16 @@
       svg = '<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#2563eb"/><text x="12.5" y="16.5" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="sans-serif">TS</text></svg>';
     } else if (k.includes('javascript') || k === 'js') {
       svg = '<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#eab308"/><text x="12.5" y="16.5" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b" font-family="sans-serif">JS</text></svg>';
-    } else if (k.includes('postgres') || k.includes('sql') || k.includes('mysql') || k.includes('bun')) {
+    } else if (k.includes('postgres') || k.includes('sql') || k.includes('mysql') || k.includes('bun') || k.includes('dbeaver')) {
       svg = '<svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="8" ry="3" fill="#2563eb"/><path d="M4 6v12c0 1.66 3.58 3 8 3s8-1.34 8-3V6" fill="#3b82f6" fill-opacity=".22" stroke="#2563eb" stroke-width="1.8"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" stroke="#2563eb" stroke-width="1.8"/></svg>';
+    } else if (k.includes('hive')) {
+      svg = '<svg viewBox="0 0 24 24"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7" fill="#f59e0b" fill-opacity=".22" stroke="#d97706" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#d97706"/></svg>';
     } else if (k.includes('redis')) {
       svg = '<svg viewBox="0 0 24 24"><path d="M12 13 3 17.5 12 22l9-4.5L12 13z" fill="#b91c1c"/><path d="M12 8.5 3 13l9 4.5 9-4.5-9-4.5z" fill="#dc2626"/><path d="M12 4 3 8.5 12 13l9-4.5L12 4z" fill="#ef4444"/></svg>';
     } else if (k.includes('mongo')) {
       svg = '<svg viewBox="0 0 24 24"><path d="M12 2c2.8 3.6 5.5 6.8 5.5 11.1 0 3.7-2.4 6.2-5 7.4L12 22l-.5-1.5c-2.6-1.2-5-3.7-5-7.4C6.5 8.8 9.2 5.6 12 2z" fill="#16a34a"/><path d="M12 6v15" stroke="#bbf7d0" stroke-width="1.4"/></svg>';
     } else if (k.includes('node') || k.includes('express')) {
-      svg = '<svg viewBox="0 0 24 24"><path d="M12 2 20.5 7v10L12 22l-8.5-5V7L12 2z" fill="#15803d"/><text x="12" y="15" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" font-family="sans-serif">JS</text></svg>';
+      svg = '<svg viewBox="0 0 24 24"><path d="M12 2 20.5 7v10L12 22l-8.5-5V7L12 2z" fill="#15803d"/><text x="12" y="15" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" font-family="sans-serif">N</text></svg>';
     } else if (k.includes('firebase') || k.includes('firestore') || k.includes('fcm')) {
       svg = '<svg viewBox="0 0 24 24"><path d="M5 17 8.4 4.2c.2-.8 1.3-.9 1.6-.1L12.5 10 17 6.5c.7-.5 1.7-.1 1.8.8L20 17l-8 4.8L5 17z" fill="#f59e0b"/><path d="M12 21.8 5 17l7.5-7 7.5 7-8 4.8z" fill="#ea580c" fill-opacity=".65"/></svg>';
     } else if (k.includes('docker')) {
@@ -47,6 +50,22 @@
       svg = '<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4" fill="#6366f1"/><text x="12" y="14.8" text-anchor="middle" font-size="7" font-weight="800" fill="#fff" font-family="sans-serif">.NET</text></svg>';
     } else if (k.includes('git')) {
       svg = '<svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2.1" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7M18 8.5a6.5 6.5 0 0 1-6.5 6.5H8.5"/></svg>';
+    } else if (k.includes('dio') || k.includes('rest') || k.includes('api') || k.includes('sse')) {
+      svg = '<svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M14 6l6 6-6 6"/><circle cx="4" cy="12" r="2" fill="#0284c7"/></svg>';
+    } else if (k.includes('gorouter') || k.includes('router')) {
+      svg = '<svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H12a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3"/></svg>';
+    } else if (k.includes('micro')) {
+      svg = '<svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4M12 10v4"/></svg>';
+    } else if (k.includes('swagger') || k.includes('openapi')) {
+      svg = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#16a34a" fill-opacity=".2" stroke="#16a34a" stroke-width="1.8"/><text x="12" y="15.5" text-anchor="middle" font-size="9" font-weight="800" fill="#15803d" font-family="monospace">{}</text></svg>';
+    } else if (k.includes('gradle')) {
+      svg = '<svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round"><path d="M5 18V8l7-4 7 4v10l-7 4-7-4z"/><path d="m9 12 2 2 4-4"/></svg>';
+    } else if (k.includes('formly')) {
+      svg = '<svg viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>';
+    } else if (k.includes('excel')) {
+      svg = '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="#16a34a"/><path d="M8 8h8M8 12h8M8 16h8M12 8v8" stroke="#fff" stroke-width="1.6"/></svg>';
+    } else if (k.includes('pdf')) {
+      svg = '<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2.5" fill="#dc2626"/><text x="12" y="15" text-anchor="middle" font-size="7" font-weight="800" fill="#fff" font-family="sans-serif">PDF</text></svg>';
     } else if (k.includes('android') || k.includes('mobile') || k.includes('ios')) {
       svg = '<svg viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 18h.01"/></svg>';
     } else if (k.includes('rxjs') || k.includes('bloc') || k.includes('riverpod') || k.includes('provider')) {
@@ -62,7 +81,17 @@
     } else if (k.includes('css')) {
       svg = '<svg viewBox="0 0 24 24"><path d="M4 3h16l-1.5 16L12 21l-6.5-2L4 3z" fill="#2563eb"/><path d="M8 8h8l-.4 4H9l.2 2.5L12 15l2.8-.5" stroke="#fff" stroke-width="1.6" fill="none"/></svg>';
     }
-    return `<span class="tlogo" aria-hidden="true">${svg}</span>`;
+    return `<span class="tlogo${big ? ' lg' : ''}" aria-hidden="true">${svg}</span>`;
+  }
+
+  function langAccentColor(lang) {
+    const l = String(lang || '').toLowerCase();
+    if (l.includes('go')) return '#00add8';
+    if (l.includes('java') && !l.includes('javascript')) return '#16a34a';
+    if (l.includes('angular') || l.includes('typescript')) return '#dc2626';
+    if (l.includes('firebase')) return '#f59e0b';
+    if (l.includes('php')) return '#4f46e5';
+    return '#1d4ed8';
   }
 
   const DOMAIN_ICONS = [
@@ -74,93 +103,84 @@
   ];
   const DOMAIN_COLORS = ['#1d4ed8', '#0284c7', '#0f766e', '#334155', '#4f46e5'];
 
+  const CORE_LOGOS = [
+    { name: 'Flutter', sub: 'Mobile UI', q: 'Flutter' },
+    { name: 'Dart', sub: 'App Logic', q: 'Dart' },
+    { name: 'Go 1.24', sub: 'Fast APIs', q: 'Go' },
+    { name: 'Java 21', sub: 'Spring Boot', q: 'Java' },
+    { name: 'Angular 21', sub: 'Web Portals', q: 'Angular' },
+    { name: 'TypeScript', sub: 'Typed Web', q: 'TypeScript' },
+    { name: 'PostgreSQL', sub: 'SQL Storage', q: 'Postgres' },
+    { name: 'Redis', sub: 'Fast Cache', q: 'Redis' },
+    { name: 'MongoDB', sub: 'Doc Storage', q: 'Mongo' },
+    { name: 'Firebase', sub: 'Auth & Push', q: 'Firebase' },
+    { name: 'Docker', sub: 'Containers', q: 'Docker' },
+    { name: 'Git', sub: 'Source Control', q: 'Git' },
+  ];
+
   const SIMPLE_SKILL_NOTE = {
-    'Mobile & Offline': 'Apps that work smoothly even without internet.',
-    'Backend & APIs': 'Fast, secure servers and clean REST endpoints.',
-    'Data & Caching': 'Reliable storage, fast queries, and file vaults.',
-    'Frontend Web': 'Clean dashboards, charts, and responsive forms.',
-    'Systems, Security & Tooling': 'Docker, login security, testing, and docs.',
+    'Mobile & Offline': 'Apps that work smoothly even offline.',
+    'Backend & APIs': 'Fast, secure servers and clean APIs.',
+    'Data & Caching': 'Reliable storage, cache, and file vaults.',
+    'Frontend Web': 'Clean dashboards, charts, and forms.',
+    'Systems, Security & Tooling': 'Docker, login security, testing, docs.',
   };
 
   const PROJECT_MEDIA = {
-    '01': { img: 'images/01-fieldsync.jpg', easy: 'Offline mobile app that saves work safely and syncs once back online.', result: 'Zero lost offline data', flow: [['Flutter', 'App UI'], ['SQLite', 'Local Queue'], ['REST', 'Cloud Sync']] },
-    '02': { img: 'images/02-fleetmatrix.jpg', easy: 'Fast Go backend services behind one secure gateway and Redis cache.', result: '+45% faster API speed', flow: [['Go', 'Gateway'], ['Redis', 'Cache'], ['Postgres', 'Database']] },
-    '03': { img: 'images/03-apphub.jpg', easy: 'Secure app store platform with malware scans and fast cloud downloads.', result: '6-phase modular platform', flow: [['Angular', 'Web UI'], ['Java 21', 'Spring API'], ['MinIO S3', 'APK Vault']] },
-    '04': { img: 'images/04-storelink.jpg', easy: 'Fast admin web dashboard with charts, smart filters, and lean APIs.', result: '-35% smaller responses', flow: [['Angular', 'SSR Web'], ['RxJS', 'Smart Streams'], ['REST', 'Lean JSON']] },
-    '05': { img: 'images/05-freshharvest.jpg', easy: 'Grocery shopping app and Go API with 2-hour delivery slots and OTP.', result: 'Full mobile + Go stack', flow: [['Flutter', 'Store App'], ['Go', 'Fiber API'], ['MongoDB', 'Orders']] },
-    '06': { img: 'images/06-agrimart.jpg', easy: 'Two-sided marketplace where buyers and sellers manage orders easily.', result: 'Unified buyer & seller flow', flow: [['Flutter', 'Buyers'], ['Node', 'Express API'], ['Postgres', 'Ledger']] },
-    '07': { img: 'images/07-idcard.jpg', easy: 'Turns Excel sheets into ready-to-print QR ID cards automatically.', result: 'No manual card editing', flow: [['Excel', 'Sheet Input'], ['Flutter', 'QR Preview'], ['PDF', 'Batch Print']] },
-    '08': { img: 'images/08-letschat.jpg', easy: 'Real-time Android chat app with photos, alerts, and offline queueing.', result: '3rd Place · State Award', flow: [['Android', 'Java UI'], ['Firebase', 'Auth'], ['Firebase', 'Live Chat']] },
+    '01': { img: 'images/01-fieldsync.jpg', easy: 'Offline mobile app that saves edits safely and syncs back online.', result: 'Zero lost offline data', flow: [['Flutter', 'App UI'], ['SQLite', 'Queue'], ['REST', 'Cloud Sync']] },
+    '02': { img: 'images/02-fleetmatrix.jpg', easy: 'Fast Go backend services behind one secure gateway and cache.', result: '+45% faster API speed', flow: [['Go', 'Gateway'], ['Redis', 'Cache'], ['Postgres', 'Database']] },
+    '03': { img: 'images/03-apphub.jpg', easy: 'Secure app marketplace with malware scans and fast downloads.', result: '6-phase modular platform', flow: [['Angular', 'Web UI'], ['Java 21', 'Spring API'], ['MinIO S3', 'APK Vault']] },
+    '04': { img: 'images/04-storelink.jpg', easy: 'Fast admin dashboard with charts, smart filters, and lean APIs.', result: '-35% smaller responses', flow: [['Angular', 'SSR Web'], ['RxJS', 'Streams'], ['REST', 'Lean JSON']] },
+    '05': { img: 'images/05-freshharvest.jpg', easy: 'Grocery shopping app and Go API with 2-hour delivery slots.', result: 'Full mobile + Go stack', flow: [['Flutter', 'Store App'], ['Go', 'Fiber API'], ['MongoDB', 'Orders']] },
+    '06': { img: 'images/06-agrimart.jpg', easy: 'Two-sided marketplace where buyers and sellers track orders.', result: 'Unified buyer & seller flow', flow: [['Flutter', 'Buyers'], ['Node', 'Express API'], ['Postgres', 'Ledger']] },
+    '07': { img: 'images/07-idcard.jpg', easy: 'Turns Excel sheets into ready-to-print QR ID cards automatically.', result: 'No manual card editing', flow: [['Excel', 'Sheet'], ['Flutter', 'QR Cards'], ['PDF', 'Print']] },
+    '08': { img: 'images/08-letschat.jpg', easy: 'Real-time Android chat app with photos and offline queueing.', result: '3rd Place · State Award', flow: [['Android', 'Java UI'], ['Firebase', 'Auth'], ['Firebase', 'Live Chat']] },
   };
 
   const CASE_BRIEFS = {
-    '01': {
-      problem: 'Field teams work in low-signal areas where failed network calls cannot drop updates.',
-      approach: ['Saves edits locally in Hive/SQLite before confirming.', 'Syncs automatically when back online with conflict checks.', 'Separates device data cleanly per logged-in user.'],
-    },
-    '02': {
-      problem: 'Growing traffic needed one auth layer, faster database reads, and cleaner services.',
-      approach: ['Split Go services behind a rate-limited API gateway with RBAC.', 'Added Redis caching and tuned composite PostgreSQL indexes.', 'Enforced strict request caps, recovery, and clean shutdown.'],
-    },
-    '03': {
-      problem: 'App publishing needed high concurrency, session security, and safe file uploads.',
-      approach: ['Used Java 21 virtual threads for responsive I/O.', 'Added JWT + refresh-token rotation, device sessions, and audit logs.', 'Uploads APKs directly to MinIO/S3 with malware scanning.'],
-    },
-    '04': {
-      problem: 'Heavy admin tables caused slow page loads and too many redundant searches.',
-      approach: ['Used Angular SSR with Express for faster initial load.', 'Debounced searches and canceled stale RxJS requests.', 'Trimmed API payloads by 35% with lean DTOs.'],
-    },
-    '05': {
-      problem: 'Fresh-goods delivery needed weight options, delivery windows, and quick returns.',
-      approach: ['Paired a modular Go Fiber backend with a Flutter shopping app.', 'Added pincode checks, 2-hour delivery slots, and OTP handoff.', 'Built 24-hour perishable return submission and FCM alerts.'],
-    },
-    '06': {
-      problem: 'Buyers and merchants needed separate workflows inside one clean marketplace.',
-      approach: ['Built SSO login and instant buyer/merchant account switching.', 'Added requirement forms, response boards, and subscription tiers.', 'Backed order flows with Express and PostgreSQL validation.'],
-    },
-    '07': {
-      problem: 'Creating hundreds of school or office ID cards by hand took hours.',
-      approach: ['Parsed Excel rows cleanly into typed Dart models.', 'Generated live flip-card previews and crisp QR codes.', 'Isolated heavy PDF and image export from the UI layer.'],
-    },
-    '08': {
-      problem: 'Mobile chat needed instant updates, media sharing, and resilience to brief drops.',
-      approach: ['Built native Android screens with Java and XML.', 'Connected Firebase Auth, Realtime DB, and Storage.', 'Earned 3rd Place at the State Android Championship.'],
-    },
+    '01': { problem: 'Field teams work in low-signal areas where failed requests cannot drop updates.', approach: ['Saves edits locally in Hive/SQLite before confirming.', 'Syncs automatically when back online with conflict checks.', 'Separates device data cleanly per logged-in user.'] },
+    '02': { problem: 'Growing traffic needed one auth layer, faster reads, and cleaner services.', approach: ['Split Go services behind a rate-limited API gateway with RBAC.', 'Added Redis caching and tuned composite PostgreSQL indexes.', 'Enforced strict request caps, recovery, and clean shutdown.'] },
+    '03': { problem: 'App publishing needed high concurrency, session security, and safe uploads.', approach: ['Used Java 21 virtual threads for responsive I/O.', 'Added JWT + refresh-token rotation, device sessions, and audit logs.', 'Uploads APKs directly to MinIO/S3 with malware scanning.'] },
+    '04': { problem: 'Heavy admin tables caused slow page loads and redundant searches.', approach: ['Used Angular SSR with Express for faster initial load.', 'Debounced searches and canceled stale RxJS requests.', 'Trimmed API payloads by 35% with lean DTOs.'] },
+    '05': { problem: 'Fresh delivery needed weight options, delivery slots, and quick returns.', approach: ['Paired a modular Go Fiber backend with a Flutter shopping app.', 'Added pincode checks, 2-hour delivery slots, and OTP handoff.', 'Built 24-hour perishable return submission and FCM alerts.'] },
+    '06': { problem: 'Buyers and merchants needed separate workflows inside one marketplace.', approach: ['Built SSO login and instant buyer/merchant account switching.', 'Added requirement forms, response boards, and subscription tiers.', 'Backed order flows with Express and PostgreSQL validation.'] },
+    '07': { problem: 'Creating hundreds of school or office ID cards by hand took hours.', approach: ['Parsed Excel rows cleanly into typed Dart models.', 'Generated live flip-card previews and crisp QR codes.', 'Isolated heavy PDF and image export from the UI layer.'] },
+    '08': { problem: 'Mobile chat needed instant updates, media sharing, and offline safety.', approach: ['Built native Android screens with Java and XML.', 'Connected Firebase Auth, Realtime DB, and Storage.', 'Earned 3rd Place at the State Android Championship.'] },
   };
 
   const SIMPLE_REPO_COPY = {
-    'App_Hub': 'Android app marketplace with Java 21, Angular 21, Redis, MongoDB, and S3 uploads.',
-    'access_hub': 'Secure Go REST API with PostgreSQL migrations, JWT auth, and Docker Compose.',
-    'hema-fruits-go': 'Quick-commerce Go Fiber backend for carts, orders, payments, and push alerts.',
-    'hema-fruits-flutter': 'Mobile grocery app with login, weight picks, live tracking, and returns.',
-    'idcard': 'Flutter tool that converts Excel sheets into QR-coded printable ID cards.',
-    'firebase_circle': 'Social feed app with realtime posts, compressed uploads, and security rules.',
-    'rest_catalog': 'Clean Flutter catalog using Dio timeouts, pagination, and retry states.',
-    'cmp': 'Buyer and merchant marketplace with SSO login and account switching.',
-    'flutter_modules': 'Reusable logistics UI screens for hubs, depots, routes, and stores.',
-    'StoreLink': 'Angular 21 SSR enterprise portal with Material UI and Chart.js dashboards.',
-    'Store-link-web': 'Flutter Web build configured with service worker caching and manifest.',
-    'trainx': 'Flutter lab comparing BLoC, Provider, GoRouter, Dio, Hive, and camera.',
-    'TESM & GASCRKNagar': 'Modular Angular 21 and RxJS web apps with clean strict TypeScript.',
-    'E-com': 'Classic PHP and MySQL online store with cart, checkout, and admin tools.',
+    'App_Hub': 'App marketplace with Java 21, Angular 21, Redis, MongoDB, and S3 uploads.',
+    'access_hub': 'Secure Go REST API with PostgreSQL, JWT auth, and Docker Compose.',
+    'hema-fruits-go': 'Quick-commerce Go Fiber API for carts, orders, payments, and alerts.',
+    'hema-fruits-flutter': 'Grocery app with login, weight picks, live tracking, and returns.',
+    'idcard': 'Flutter tool turning Excel sheets into QR-coded printable ID cards.',
+    'firebase_circle': 'Social feed with realtime posts, uploads, and security rules.',
+    'rest_catalog': 'Flutter catalog using Dio timeouts, pagination, and retry states.',
+    'cmp': 'Buyer and merchant marketplace with SSO and account switching.',
+    'flutter_modules': 'Reusable logistics screens for hubs, depots, routes, and stores.',
+    'StoreLink': 'Angular 21 SSR portal with Material UI and Chart.js dashboards.',
+    'Store-link-web': 'Flutter Web build configured with service worker caching.',
+    'trainx': 'Flutter lab comparing BLoC, Provider, GoRouter, Dio, and Hive.',
+    'TESM & GASCRKNagar': 'Modular Angular 21 and RxJS web apps with strict TypeScript.',
+    'E-com': 'PHP and MySQL online store with cart, checkout, and admin tools.',
   };
 
   const SIMPLE_PATTERNS = [
-    { title: 'Safe Go APIs', icon: 'go', flow: [['Request', 'JSON'], ['Go', 'Checks'], ['Postgres', 'SQL']], pts: ['Strict JSON decoding and body limits.', 'Clean error recovery and safe shutdown.', 'Foreign keys and checks at DB edge.'] },
-    { title: 'Fast Java 21 Services', icon: 'java', flow: [['Client', 'Web'], ['Java 21', 'Threads'], ['MinIO S3', 'Files']], pts: ['Virtual threads handle heavy I/O cheaply.', 'Rotated refresh tokens track device sessions.', 'Files upload straight to S3 storage.'] },
+    { title: 'Safe Go APIs', icon: 'go', flow: [['API', 'JSON'], ['Go', 'Checks'], ['Postgres', 'SQL']], pts: ['Strict JSON decoding and body limits.', 'Clean error recovery and safe shutdown.', 'Foreign keys and checks at DB edge.'] },
+    { title: 'Fast Java 21 Services', icon: 'java', flow: [['Angular', 'Web'], ['Java 21', 'Threads'], ['MinIO S3', 'Files']], pts: ['Virtual threads handle heavy I/O cheaply.', 'Rotated refresh tokens track device sessions.', 'Files upload straight to S3 storage.'] },
     { title: 'Offline-First Mobile', icon: 'flutter', flow: [['Flutter', 'Edit'], ['SQLite', 'Queue'], ['REST', 'Sync']], pts: ['Writes save locally before UI confirms.', 'Version checks stop silent data loss.', 'Per-user keys keep shared phones isolated.'] },
     { title: 'Fast SQL & Caching', icon: 'postgres', flow: [['API', 'Read'], ['Redis', 'Cache'], ['Postgres', 'Index']], pts: ['Index equality columns before sort columns.', 'Cache hot reads safely in Redis.', 'Use transactions for balance/stock writes.'] },
-    { title: 'Clean Flutter State', icon: 'dart', flow: [['Dio', 'API'], ['Riverpod', 'State'], ['UI', 'Screen']], pts: ['Pick Provider, Riverpod, or BLoC by size.', 'Centralize timeouts and friendly error text.', 'Keep heavy PDF exports off UI thread.'] },
-    { title: 'Defense-in-Depth Auth', icon: 'security', flow: [['Auth', 'JWT'], ['Rules', 'RBAC'], ['Redis', 'Replay']], pts: ['Enforce Firestore and Storage rules server-side.', 'Hash passwords with bcrypt and validate JWT.', 'Deduplicate webhooks using Idempotency Keys.'] },
+    { title: 'Clean Flutter State', icon: 'dart', flow: [['Dio', 'API'], ['Riverpod', 'State'], ['Flutter', 'Screen']], pts: ['Pick Provider, Riverpod, or BLoC by size.', 'Centralize timeouts and friendly error text.', 'Keep heavy PDF exports off UI thread.'] },
+    { title: 'Defense-in-Depth Auth', icon: 'security', flow: [['JWT', 'Auth'], ['Rules', 'RBAC'], ['Redis', 'Replay']], pts: ['Enforce Firestore and Storage rules server-side.', 'Hash passwords with bcrypt and validate JWT.', 'Deduplicate webhooks using Idempotency Keys.'] },
   ];
 
+  const QA_TOPIC_MAP = ['Offline', 'API', 'Database', 'API', 'Security', 'API', 'API', 'Database'];
   const ORBIT_ITEMS = [
     { pos: 'p1', label: 'Flutter' },
     { pos: 'p2', label: 'Go' },
     { pos: 'p3', label: 'Java 21' },
     { pos: 'p4', label: 'Angular' },
   ];
-
   const RIBBON_ITEMS = [
     'Flutter', 'Dart', 'Go 1.24', 'Java 21', 'Angular 21', 'TypeScript',
     'PostgreSQL', 'Redis', 'MongoDB', 'Node.js', 'Firebase', 'Docker', 'MinIO S3', 'Git',
@@ -180,9 +200,7 @@
 
   function renderFlowNodes(nodes) {
     const conn = '<svg class="f-conn" viewBox="0 0 24 12" aria-hidden="true"><line class="flow-dash" x1="1" y1="6" x2="19" y2="6"/><polyline points="16 2.5 20.5 6 16 9.5" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    return nodes
-      .map(([logoKey, text], i) => `${i > 0 ? conn : ''}<span class="f-node">${techLogo(logoKey)}${esc(text)}</span>`)
-      .join('');
+    return nodes.map(([logoKey, text], i) => `${i > 0 ? conn : ''}<span class="f-node">${techLogo(logoKey)}${esc(text)}</span>`).join('');
   }
 
   let toastTimer = null;
@@ -201,21 +219,32 @@
     glider.style.transform = `translate3d(${activeEl.offsetLeft - 3}px, 0, 0)`;
   }
 
-  function bindSpotlights(scope = document) {
+  function bindSpotlightsAndTilt(scope = document) {
     if (prefersReduced) return;
     scope.querySelectorAll('.spot-card').forEach((card) => {
       if (card.dataset.spotBound) return;
       card.dataset.spotBound = '1';
       let raf = 0;
+      const tiltable = canTilt && card.classList.contains('tilt-card');
       card.addEventListener('pointermove', (e) => {
         if (raf) return;
         raf = requestAnimationFrame(() => {
           const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-          card.style.setProperty('--my', `${e.clientY - r.top}px`);
+          const px = e.clientX - r.left;
+          const py = e.clientY - r.top;
+          card.style.setProperty('--mx', `${px}px`);
+          card.style.setProperty('--my', `${py}px`);
+          if (tiltable) {
+            const rx = ((py / r.height) - 0.5) * -4.2;
+            const ry = ((px / r.width) - 0.5) * 4.2;
+            card.style.transform = `perspective(920px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+          }
           raf = 0;
         });
       });
+      if (tiltable) {
+        card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+      }
     });
   }
 
@@ -229,26 +258,33 @@
       return;
     }
     const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) {
-            en.target.classList.add('in-view');
-            io.unobserve(en.target);
-          }
-        });
-      },
-      { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
+      (entries) => entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('in-view'); io.unobserve(en.target); }
+      }),
+      { threshold: 0.05, rootMargin: '0px 0px -18px 0px' }
     );
     els.forEach((el) => io.observe(el));
+  }
+
+  function initWordRotator() {
+    const el = document.getElementById('wordRotator');
+    if (!el || prefersReduced) return;
+    const words = ['mobile apps.', 'web portals.', 'backend APIs.'];
+    let i = 0;
+    setInterval(() => {
+      el.classList.add('swap');
+      setTimeout(() => {
+        i = (i + 1) % words.length;
+        el.textContent = words[i];
+        el.classList.remove('swap');
+      }, 280);
+    }, 2900);
   }
 
   function runCounters() {
     document.querySelectorAll('[data-count]').forEach((el) => {
       const target = Number(el.dataset.count || 0);
-      if (prefersReduced || target <= 0) {
-        el.textContent = String(target);
-        return;
-      }
+      if (prefersReduced || target <= 0) { el.textContent = String(target); return; }
       const start = performance.now();
       const step = (now) => {
         const p = Math.min(1, (now - start) / 850);
@@ -274,25 +310,25 @@
     btn?.addEventListener('click', () => apply(document.documentElement.getAttribute('data-theme') !== 'dark'));
   }
 
-  function renderHeroBadgesAndRibbon() {
+  function renderHeroAndBanner() {
     const orbit = document.getElementById('orbitBadges');
-    if (orbit) {
-      orbit.innerHTML = ORBIT_ITEMS.map(
-        (b) => `<span class="orbit-chip ${b.pos}">${techLogo(b.label)}<span>${esc(b.label)}</span></span>`
-      ).join('');
-    }
+    if (orbit) orbit.innerHTML = ORBIT_ITEMS.map((b) => `<span class="orbit-chip ${b.pos}">${techLogo(b.label)}<span>${esc(b.label)}</span></span>`).join('');
     const track = document.getElementById('ribbonTrack');
     if (track) {
       const pills = RIBBON_ITEMS.map((t) => `<span class="ribbon-pill">${techLogo(t)}${esc(t)}</span>`).join('');
       track.innerHTML = pills + pills;
     }
+    const vbFlow = document.getElementById('vbFlow');
+    if (vbFlow) vbFlow.innerHTML = renderFlowNodes([['Flutter', 'App'], ['Angular', 'Web'], ['Go', 'APIs'], ['Postgres', 'Data']]);
   }
 
   let applyRepoFilterExternal = () => {};
+  let applyProjectFilterExternal = () => {};
 
   function renderSkills() {
     const mount = document.getElementById('execSkills');
     const meter = document.getElementById('domainMeter');
+    const logoWall = document.getElementById('logoWall');
     const skills = D.skills || [];
     if (!mount) return;
     const totalTools = skills.reduce((sum, s) => sum + s.items.length, 0);
@@ -301,8 +337,7 @@
       meter.innerHTML =
         `<div class="meter-bar">` +
         skills.map((sk, i) => `<div class="meter-seg" style="width:${(sk.items.length / totalTools) * 100}%;background:${DOMAIN_COLORS[i % DOMAIN_COLORS.length]};"></div>`).join('') +
-        `</div>` +
-        `<div class="meter-legend">` +
+        `</div><div class="meter-legend">` +
         skills.map((sk, i) => `<span class="meter-leg-item"><i style="background:${DOMAIN_COLORS[i % DOMAIN_COLORS.length]}"></i>${esc(sk.domain)} (${sk.items.length})</span>`).join('') +
         `</div>`;
     }
@@ -316,25 +351,72 @@
           `    <span class="skill-count">${sk.items.length} tools</span>` +
           `  </div>` +
           `  <p>${esc(SIMPLE_SKILL_NOTE[sk.domain] || sk.note)}</p>` +
-          `  <div class="tag-row">${sk.items.map((it) => `<button type="button" class="tag" data-skill-q="${esc(it)}" title="Filter repos using ${esc(it)}">${techLogo(it)}<span>${esc(it)}</span></button>`).join('')}</div>` +
+          `  <div class="tag-row">${sk.items.map((it) => `<button type="button" class="tag" data-skill-q="${esc(it)}" title="Find repos using ${esc(it)}">${techLogo(it)}<span>${esc(it)}</span></button>`).join('')}</div>` +
           `</article>`
       )
       .join('');
 
-    mount.querySelectorAll('[data-skill-q]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const term = btn.dataset.skillQ.split('(')[0].trim().replace(/\s+\d+(\.\d+)?$/i, '').split('/')[0].trim();
-        applyRepoFilterExternal(term);
-        document.getElementById('know-repos')?.scrollIntoView({ behavior: 'smooth' });
-        showToast(`Filtered repos for "${term}"`);
+    if (logoWall) {
+      logoWall.innerHTML = CORE_LOGOS.map(
+        (c, idx) =>
+          `<button type="button" class="core-tile spot-card tilt-card" data-skill-q="${esc(c.q)}" style="--rd:${idx * 30}ms;">` +
+          `  ${techLogo(c.name, true)}` +
+          `  <strong>${esc(c.name)}</strong>` +
+          `  <small>${esc(c.sub)}</small>` +
+          `</button>`
+      ).join('');
+      bindSpotlightsAndTilt(logoWall);
+    }
+
+    [mount, logoWall].filter(Boolean).forEach((box) => {
+      box.querySelectorAll('[data-skill-q]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const term = btn.dataset.skillQ.split('(')[0].trim().replace(/\s+\d+(\.\d+)?$/i, '').split('/')[0].trim();
+          applyRepoFilterExternal(term);
+          document.getElementById('know-repos')?.scrollIntoView({ behavior: 'smooth' });
+          showToast(`Showing repos using "${term}"`);
+        });
       });
     });
 
+    const viewTabs = Array.from(document.querySelectorAll('[data-sview]'));
+    const glider = document.getElementById('skillGlider');
+    const areasPane = document.getElementById('skillAreasPane');
+    const logosPane = document.getElementById('skillLogosPane');
+    viewTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const v = btn.dataset.sview;
+        viewTabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.sview === v)));
+        moveGlider(glider, btn);
+        if (areasPane) areasPane.hidden = v !== 'areas';
+        if (logosPane) logosPane.hidden = v !== 'logos';
+      });
+    });
+    requestAnimationFrame(() => moveGlider(glider, viewTabs[0]));
+    window.addEventListener('resize', () => moveGlider(glider, viewTabs.find((b) => b.getAttribute('aria-selected') === 'true') || viewTabs[0]));
+
     const cntEl = document.getElementById('cntSkills');
     if (cntEl) cntEl.dataset.count = String(skills.length);
-    document.getElementById('skillsMeta').textContent = `${skills.length} Areas · ${totalTools} Tools`;
-    bindSpotlights(mount);
+    bindSpotlightsAndTilt(mount);
     observeReveals(mount);
+  }
+
+  /* Lightbox preview */
+  function openLightbox(src, alt) {
+    const lb = document.getElementById('imgLightbox');
+    const img = document.getElementById('lbImg');
+    const cap = document.getElementById('lbCap');
+    if (!lb || !img) return;
+    img.src = src;
+    img.alt = alt;
+    if (cap) cap.textContent = alt;
+    lb.hidden = false;
+  }
+  function closeLightbox() {
+    const lb = document.getElementById('imgLightbox');
+    const img = document.getElementById('lbImg');
+    if (lb) lb.hidden = true;
+    img?.removeAttribute('src');
   }
 
   let lastTrigger = null;
@@ -351,13 +433,15 @@
     document.getElementById('drawerRole').textContent = pr.role;
 
     body.innerHTML =
-      (media.img ? `<div class="dr-img-wrap"><img src="${esc(media.img)}" alt="${esc(pr.title)} illustration"/></div>` : '') +
+      (media.img ? `<button type="button" class="dr-img-btn" id="drZoomBtn" title="Click to enlarge"><img src="${esc(media.img)}" alt="${esc(pr.title)} diagram"/></button>` : '') +
       `<div class="dr-block"><h4>How It Flows</h4><div class="dr-flow">${renderFlowNodes(media.flow)}</div></div>` +
       `<div class="dr-block"><h4>The Problem</h4><p>${esc(brief.problem)}</p></div>` +
       `<div class="dr-block"><h4>How I Built It</h4><ul class="dr-list">${brief.approach.map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul></div>` +
       `<div class="dr-block"><h4>Tools Used</h4><div class="tag-row">${pr.stack.map((st) => `<span class="tag">${techLogo(st)}<span>${esc(st)}</span></span>`).join('')}</div></div>` +
       `<div class="dr-block"><h4>Key Result</h4><div class="dr-outcome">✓ ${esc(pr.outcome)}</div></div>` +
       `<a class="dr-cta" href="${esc(pr.repo)}" target="_blank" rel="noopener noreferrer">${pr.repo.includes('github.com/Santo-Sandy/') ? 'Open Code on GitHub ↗' : 'View GitHub Profile ↗'}</a>`;
+
+    document.getElementById('drZoomBtn')?.addEventListener('click', () => openLightbox(media.img, `${pr.title} — Visual Architecture`));
 
     scrim.hidden = false;
     document.body.classList.add('drawer-open');
@@ -380,9 +464,7 @@
     const glider = document.getElementById('projGlider');
     if (!mount || !filterBar) return;
 
-    const cats = ['All', 'Mobile', 'Backend', 'Full-Stack', 'Web'].filter(
-      (c) => c === 'All' || projects.some((p) => p.bucket === c)
-    );
+    const cats = ['All', 'Mobile', 'Backend', 'Full-Stack', 'Web'].filter((c) => c === 'All' || projects.some((p) => p.bucket === c));
     let active = 'All';
 
     function draw() {
@@ -391,9 +473,9 @@
         .map((pr, idx) => {
           const media = PROJECT_MEDIA[pr.num] || { img: 'images/01-fieldsync.jpg', easy: pr.summary, result: pr.outcome, flow: [] };
           return (
-            `<article class="proj-card spot-card reveal-item" style="--rd:${idx * 45}ms;">` +
-            `  <div class="proj-art-wrap">` +
-            `    <img class="proj-art" src="${esc(media.img)}" alt="${esc(pr.title)} visual" loading="lazy"/>` +
+            `<article class="proj-card spot-card tilt-card" style="--rd:${idx * 45}ms;">` +
+            `  <div class="proj-art-wrap shimmer-wrap">` +
+            `    <img class="proj-art" src="${esc(media.img)}" alt="${esc(pr.title)} illustration" loading="lazy"/>` +
             `    <span class="proj-art-badge">#${esc(pr.num)} · ${esc(pr.bucket)}</span>` +
             `    <span class="proj-art-year">${esc(pr.year)}</span>` +
             `  </div>` +
@@ -419,9 +501,7 @@
           if (found) openCaseDrawer(found, btn);
         });
       });
-
-      bindSpotlights(mount);
-      requestAnimationFrame(() => observeReveals(mount));
+      bindSpotlightsAndTilt(mount);
     }
 
     filterBar.insertAdjacentHTML(
@@ -433,12 +513,21 @@
     );
 
     const fButtons = Array.from(filterBar.querySelectorAll('.filter-btn'));
-    fButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        active = btn.dataset.cat;
-        fButtons.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.cat === active)));
-        moveGlider(glider, btn);
-        draw();
+    const pickCat = (cat) => {
+      active = cat;
+      const target = fButtons.find((b) => b.dataset.cat === active) || fButtons[0];
+      fButtons.forEach((b) => b.setAttribute('aria-selected', String(b === target)));
+      moveGlider(glider, target);
+      draw();
+    };
+    fButtons.forEach((btn) => btn.addEventListener('click', () => pickCat(btn.dataset.cat)));
+    applyProjectFilterExternal = pickCat;
+
+    document.querySelectorAll('[data-pillar-filter]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        pickCat(el.dataset.pillarFilter);
+        document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
       });
     });
 
@@ -473,7 +562,7 @@
       repoMount.innerHTML = list
         .map(
           (r, idx) =>
-            `<article class="repo-card spot-card reveal-item in-view" style="--rd:${Math.min(idx * 25, 200)}ms;">` +
+            `<article class="repo-card spot-card" style="--rd:${Math.min(idx * 24, 180)}ms;--lang-c:${langAccentColor(r.lang)};">` +
             `  <div class="repo-top">` +
             `    <div class="repo-id">${techLogo(r.lang)}<a class="repo-name" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)} ↗</a></div>` +
             `    <span class="repo-lang">${esc(r.lang)}</span>` +
@@ -486,30 +575,20 @@
 
       if (emptyMsg) emptyMsg.hidden = list.length > 0;
       if (countLabel) countLabel.textContent = `Showing ${list.length} of ${repos.length}`;
-      bindSpotlights(repoMount);
+      bindSpotlightsAndTilt(repoMount);
     }
 
     if (chipWrap) {
-      chipWrap.innerHTML = QUICK.map(
-        (c) => `<button type="button" class="q-chip${c === 'All' ? ' active' : ''}" data-qchip="${esc(c)}">${c === 'All' ? '' : techLogo(c)}<span>${esc(c)}</span></button>`
-      ).join('');
+      chipWrap.innerHTML = QUICK.map((c) => `<button type="button" class="q-chip${c === 'All' ? ' active' : ''}" data-qchip="${esc(c)}">${c === 'All' ? '' : techLogo(c)}<span>${esc(c)}</span></button>`).join('');
       const chips = Array.from(chipWrap.querySelectorAll('.q-chip'));
       const syncChips = (val) => chips.forEach((b) => b.classList.toggle('active', b.dataset.qchip.toLowerCase() === (val || 'all').toLowerCase()));
-      chips.forEach((b) => {
-        b.addEventListener('click', () => {
-          const q = b.dataset.qchip === 'All' ? '' : b.dataset.qchip;
-          if (search) search.value = q;
-          syncChips(b.dataset.qchip);
-          drawRepos(q);
-        });
-      });
-
-      applyRepoFilterExternal = (term) => {
-        setKnowledgeTab('all');
-        if (search) search.value = term;
-        syncChips(term);
-        drawRepos(term);
-      };
+      chips.forEach((b) => b.addEventListener('click', () => {
+        const q = b.dataset.qchip === 'All' ? '' : b.dataset.qchip;
+        if (search) search.value = q;
+        syncChips(b.dataset.qchip);
+        drawRepos(q);
+      }));
+      applyRepoFilterExternal = (term) => { setKnowledgeTab('all'); if (search) search.value = term; syncChips(term); drawRepos(term); };
       search?.addEventListener('input', () => { syncChips(search.value.trim() || 'All'); drawRepos(search.value); });
       clearBtn?.addEventListener('click', () => { if (search) search.value = ''; syncChips('All'); drawRepos(''); search?.focus(); });
     }
@@ -526,19 +605,26 @@
           `  <ul>${a.pts.map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul>` +
           `</article>`
       ).join('');
-      bindSpotlights(archMount);
+      bindSpotlightsAndTilt(archMount);
       observeReveals(archMount);
     }
 
+    /* Q&A with topic filters */
     const qaMount = document.getElementById('execQa');
+    const qaTopics = document.getElementById('qaTopicChips');
     const qaToggleAll = document.getElementById('qaToggleAll');
-    if (qaMount) {
-      qaMount.innerHTML = qa
+    const taggedQa = qa.map((item, idx) => ({ ...item, idx, topic: QA_TOPIC_MAP[idx] || 'API' }));
+    let curTopic = 'All';
+
+    function drawQa() {
+      if (!qaMount) return;
+      const list = curTopic === 'All' ? taggedQa : taggedQa.filter((q) => q.topic === curTopic);
+      qaMount.innerHTML = list
         .map(
-          (item, idx) =>
-            `<div class="qa-item reveal-item" data-open="${idx === 0 ? 'true' : 'false'}" style="--rd:${idx * 35}ms;">` +
-            `  <button type="button" class="qa-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}">` +
-            `    <span class="qa-num">0${idx + 1}</span>` +
+          (item, i) =>
+            `<div class="qa-item" data-open="${i === 0 ? 'true' : 'false'}" style="--rd:${i * 30}ms;">` +
+            `  <button type="button" class="qa-trigger" aria-expanded="${i === 0 ? 'true' : 'false'}">` +
+            `    <span class="qa-num">0${item.idx + 1}</span>` +
             `    <span class="qa-q-text">${esc(item.q)}</span>` +
             `    <span class="qa-plus" aria-hidden="true"></span>` +
             `  </button>` +
@@ -546,9 +632,8 @@
             `</div>`
         )
         .join('');
-
       const items = Array.from(qaMount.querySelectorAll('.qa-item'));
-      const syncLabel = () => { if (qaToggleAll) qaToggleAll.textContent = items.every((el) => el.dataset.open === 'true') ? 'Collapse All' : 'Expand All'; };
+      const syncLabel = () => { if (qaToggleAll) qaToggleAll.textContent = items.length && items.every((el) => el.dataset.open === 'true') ? 'Collapse All' : 'Expand All'; };
       items.forEach((it) => {
         const trig = it.querySelector('.qa-trigger');
         trig?.addEventListener('click', () => {
@@ -558,14 +643,26 @@
           syncLabel();
         });
       });
-      qaToggleAll?.addEventListener('click', () => {
-        const openAll = !items.every((el) => el.dataset.open === 'true');
-        items.forEach((it) => { it.dataset.open = String(openAll); it.querySelector('.qa-trigger')?.setAttribute('aria-expanded', String(openAll)); });
-        syncLabel();
-      });
       syncLabel();
-      observeReveals(qaMount);
     }
+
+    if (qaTopics) {
+      const topics = ['All', 'Offline', 'API', 'Database', 'Security'];
+      qaTopics.innerHTML = topics.map((t) => `<button type="button" class="q-chip${t === 'All' ? ' active' : ''}" data-qatopic="${t}">${t}</button>`).join('');
+      const tBtns = Array.from(qaTopics.querySelectorAll('[data-qatopic]'));
+      tBtns.forEach((b) => b.addEventListener('click', () => {
+        curTopic = b.dataset.qatopic;
+        tBtns.forEach((x) => x.classList.toggle('active', x.dataset.qatopic === curTopic));
+        drawQa();
+      }));
+    }
+    qaToggleAll?.addEventListener('click', () => {
+      const items = Array.from(qaMount.querySelectorAll('.qa-item'));
+      const openAll = !items.every((el) => el.dataset.open === 'true');
+      items.forEach((it) => { it.dataset.open = String(openAll); it.querySelector('.qa-trigger')?.setAttribute('aria-expanded', String(openAll)); });
+      if (qaToggleAll) qaToggleAll.textContent = openAll ? 'Collapse All' : 'Expand All';
+    });
+    drawQa();
 
     const kTabs = Array.from(document.querySelectorAll('[data-ktab]'));
     const kGlider = document.getElementById('knowGlider');
@@ -594,6 +691,8 @@
     const toTop = document.getElementById('toTopBtn');
     const ringFill = document.getElementById('ringFill');
     const navGlider = document.getElementById('navGlider');
+    const orbA = document.getElementById('orbA');
+    const orbB = document.getElementById('orbB');
     const navLinks = Array.from(document.querySelectorAll('#navLinks a'));
     const sections = ['skills', 'projects', 'knowledge'].map((id) => document.getElementById(id)).filter(Boolean);
     const CIRC = 106.8;
@@ -606,6 +705,10 @@
       if (ringFill) ringFill.style.strokeDashoffset = String(CIRC * (1 - frac));
       if (nav) nav.classList.toggle('scrolled', y > 24);
       if (toTop) toTop.hidden = y < 340;
+      if (!prefersReduced) {
+        if (orbA) orbA.style.transform = `translate3d(0, ${(y * 0.08).toFixed(1)}px, 0)`;
+        if (orbB) orbB.style.transform = `translate3d(0, ${(y * -0.06).toFixed(1)}px, 0)`;
+      }
       let activeId = 'skills';
       for (const sec of sections) if (y + 180 >= sec.offsetTop) activeId = sec.id;
       navLinks.forEach((a) => a.classList.toggle('active', a.dataset.nav === activeId));
@@ -620,13 +723,21 @@
 
   function boot() {
     initTheme();
-    renderHeroBadgesAndRibbon();
+    renderHeroAndBanner();
     renderSkills();
     renderProjects();
     renderKnowledge();
+    initWordRotator();
     document.getElementById('drawerClose')?.addEventListener('click', closeCaseDrawer);
     document.querySelector('[data-close-drawer]')?.addEventListener('click', closeCaseDrawer);
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCaseDrawer(); });
+    document.getElementById('lbClose')?.addEventListener('click', closeLightbox);
+    document.getElementById('imgLightbox')?.addEventListener('click', (e) => { if (e.target.id === 'imgLightbox') closeLightbox(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!document.getElementById('imgLightbox')?.hidden) closeLightbox();
+        else closeCaseDrawer();
+      }
+    });
     initScrollUi();
     observeReveals(document);
     runCounters();
